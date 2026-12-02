@@ -69,7 +69,7 @@ class AuthController extends Controller
     public function guestLogin(Request $request)
     {
         $user = User::firstOrCreate(
-            ['email' => 'tamu@afrianjmk48.local'],
+            ['email' => 'tamu@savepoint.local'],
             [
                 'name' => 'Tamu',
                 'password' => Str::random(32),

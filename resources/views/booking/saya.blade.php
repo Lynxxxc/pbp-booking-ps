@@ -43,7 +43,7 @@
                     $pay = $payments->get((string) $b->_id);
                     $durasi = $b->start_time->diffInHours($b->end_time);
                 @endphp
-                <div class="flex flex-col gap-4 rounded-2xl border border-pink-300/15 bg-white/[0.04] p-5 backdrop-blur md:flex-row md:items-center md:justify-between">
+                <div class="flex flex-col gap-4 rounded-2xl sticker p-5 backdrop-blur md:flex-row md:items-center md:justify-between">
                     <div>
                         <p class="text-lg font-bold text-white">{{ $unit->name ?? 'Unit' }}</p>
                         <p class="mt-0.5 text-sm text-slate-400">
@@ -73,10 +73,10 @@
                     </div>
                 </div>
             @empty
-                <div class="rounded-2xl border border-pink-300/15 bg-white/[0.04] px-5 py-12 text-center text-slate-500 backdrop-blur">
+                <div class="rounded-2xl sticker px-5 py-12 text-center text-slate-500 backdrop-blur">
                     <p class="text-3xl">🎮</p>
                     <p class="mt-2">Kamu belum punya booking.</p>
-                    <a href="{{ route('home') }}#paket" data-goto class="mt-4 inline-block rounded-xl bg-gradient-to-r from-pink-500 to-pink-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-pink-600/30 transition hover:from-pink-400 hover:to-pink-500">
+                    <a href="{{ route('home') }}#paket" data-goto class="mt-4 inline-block rounded-xl bg-pink-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-pink-500">
                         Lihat Katalog Unit
                     </a>
                 </div>
@@ -87,9 +87,9 @@
 
 @push('scripts')
 <script>
-    // AFRIAN_AUTO_REFRESH: halaman dimuat ulang otomatis tiap 5 detik (hanya saat tab terlihat)
+    // AFRIAN_AUTO_REFRESH: halaman dimuat ulang otomatis tiap 30 detik (hanya saat tab terlihat)
     setInterval(function () {
         if (!document.hidden) { location.reload(); }
-    }, 5000);
+    }, 30000);
 </script>
 @endpush

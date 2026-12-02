@@ -7,7 +7,8 @@
   <title>Save Point PlayStation - Rental PS4 &amp; PS5</title>
 
   <script>
-    // Terapkan tema tersimpan sebelum halaman digambar (biar tidak kedip)
+    // Terapkan tema tersimpan sebelum halaman digambar (biar tidak kedip).
+    // Tema hanya memengaruhi halaman dalam; landing ini bergaya tetap (tiffin).
     try {
       var savedTheme = localStorage.getItem('afrian-jmk48-theme');
       if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
@@ -16,225 +17,585 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
 
   @vite(['resources/css/app.css', 'resources/js/app.js'])
 
   <style>
-    body { background: radial-gradient(ellipse at 50% 0%, var(--bg-glow, #3a0a22) 0%, #12040b 55%, #090208 100%); }
+    :root { --font-display: 'Bricolage Grotesque', 'Inter', ui-sans-serif, system-ui, sans-serif; }
+    body { background-color: #0b2ea6; }
+    .mat-grid {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 46px 46px;
+    }
+    .sticker {
+      background: #ffffff;
+      border: 3px solid #10131a;
+      box-shadow: 7px 7px 0 #10131a;
+    }
+    .chip {
+      border: 2.5px solid #10131a;
+      box-shadow: 4px 4px 0 #10131a;
+    }
+    .btn-hard {
+      border: 3px solid #10131a;
+      box-shadow: 5px 5px 0 #10131a;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn-hard:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 #10131a; }
+    .btn-hard:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #10131a; }
+    @keyframes floaty2 {
+      0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+      50% { transform: translateY(-9px) rotate(var(--r, 0deg)); }
+    }
+    .floaty { animation: floaty2 5s ease-in-out infinite; }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    .orbit-ring { animation: spinSlow 48s linear infinite; }
+    .orbit-item { animation: spinSlow 48s linear infinite reverse; }
+    .font-script { font-family: 'Caveat', cursive; }
+    .font-receipt { font-family: 'JetBrains Mono', monospace; }
   </style>
 </head>
 
 <body class="min-h-screen font-sans text-white antialiased overflow-x-hidden">
 
-  <div id="loader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-night transition-opacity duration-500">
+  <div id="loader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0b2ea6] transition-opacity duration-500">
     <div class="relative h-24 w-24">
-      <div class="absolute inset-0 rounded-full border-4 border-pink-300/15"></div>
-      <div class="absolute inset-0 animate-spin rounded-full border-4 border-transparent border-t-pink-400 border-r-pink-500"></div>
+      <div class="absolute inset-0 rounded-full border-4 border-white/20"></div>
+      <div class="absolute inset-0 animate-spin rounded-full border-4 border-transparent border-t-[#ffd21f] border-r-[#ff4b2e]"></div>
       <div class="absolute inset-0 flex items-center justify-center text-3xl animate-floaty">🎮</div>
     </div>
-    <p id="loader-text" class="mt-6 font-display text-xl tracking-[0.3em] text-pink-200">MEMUAT...</p>
+    <p id="loader-text" class="mt-6 font-display text-xl font-bold tracking-[0.3em] text-white">MEMUAT...</p>
     <div class="mt-4 flex gap-2">
-      <span class="h-3 w-3 rounded-full bg-pink-400 animate-bounceDot [animation-delay:-0.32s]"></span>
-      <span class="h-3 w-3 rounded-full bg-pink-400 animate-bounceDot [animation-delay:-0.16s]"></span>
-      <span class="h-3 w-3 rounded-full bg-pink-400 animate-bounceDot"></span>
+      <span class="h-3 w-3 rounded-full bg-[#ffd21f] animate-bounceDot [animation-delay:-0.32s]"></span>
+      <span class="h-3 w-3 rounded-full bg-[#ffd21f] animate-bounceDot [animation-delay:-0.16s]"></span>
+      <span class="h-3 w-3 rounded-full bg-[#ffd21f] animate-bounceDot"></span>
     </div>
   </div>
 
-  <div id="stars" class="pointer-events-none fixed inset-0 -z-0"></div>
-
-  <header class="relative z-20">
-    <nav class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-6 md:flex-row">
-
-      <a href="{{ route('home') }}" class="text-center leading-tight md:text-left">
-        <div class="font-display text-3xl font-bold uppercase tracking-wide text-pink-300">Save Point</div>
-        <div class="text-[11px] font-semibold uppercase tracking-[0.45em] text-pink-100/90">PlayStation</div>
+  {{-- NAVBAR — pola tiffin: logo berbintang + pil menu transparan + tombol merah. --}}
+  <header class="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3">
+      <a href="{{ route('home') }}" class="flex items-center gap-2.5">
+        <span class="chip flex h-10 w-10 items-center justify-center rounded-full bg-[#ffd21f] text-lg font-black text-[#10131a]">✦</span>
+        <span class="font-display text-lg font-extrabold uppercase leading-none tracking-tight text-white sm:text-xl">
+          Save Point <span class="text-[#ffd21f]">PlayStation</span>
+        </span>
       </a>
 
-      <ul class="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-base font-medium">
-        <li><a href="{{ route('home') }}" class="text-pink-300">Beranda</a></li>
-        <li><a href="#tentang" class="text-white/90 transition hover:text-pink-300">Tentang</a></li>
-        <li><a href="#paket" class="text-white/90 transition hover:text-pink-300">Paket</a></li>
-        <li><a href="#cara-sewa" class="text-white/90 transition hover:text-pink-300">Cara Sewa</a></li>
-        <li><a href="#paket" class="font-bold text-pink-400 transition hover:text-pink-300">Pesan Sekarang</a></li>
-        <li>
-          @auth
-            <a href="{{ route(auth()->user()->role === 'admin' ? 'dashboard.admin' : (auth()->user()->role === 'pegawai' ? 'dashboard.pegawai' : 'dashboard.pengguna')) }}" data-goto
-               class="font-semibold text-pink-200 underline-offset-4 transition hover:text-pink-300 hover:underline">Dashboard</a>
-          @else
-            <a href="{{ route('login') }}" data-goto
-               class="font-semibold text-pink-200 underline-offset-4 transition hover:text-pink-300 hover:underline">Login</a>
-          @endauth
-        </li>
-      </ul>
-    </nav>
+      <nav class="flex items-center gap-2 sm:gap-3">
+        <ul class="flex items-center gap-1 overflow-x-auto whitespace-nowrap rounded-full border border-white/25 bg-white/10 p-1.5 text-sm font-semibold backdrop-blur" style="scrollbar-width:none">
+          <li><a href="{{ route('home') }}" class="block rounded-full bg-white px-4 py-1.5 font-bold text-[#10131a]">Beranda</a></li>
+          <li class="hidden sm:block"><a href="#tentang" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Tentang</a></li>
+          <li><a href="#paket" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Paket</a></li>
+          <li class="hidden sm:block"><a href="#cara-sewa" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Cara Sewa</a></li>
+          <li>
+            @auth
+              <a href="{{ route(auth()->user()->role === 'admin' ? 'dashboard.admin' : (auth()->user()->role === 'pegawai' ? 'dashboard.pegawai' : 'dashboard.pengguna')) }}" data-goto
+                 class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Dashboard</a>
+            @else
+              <a href="{{ route('login') }}" data-goto
+                 class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Login</a>
+            @endauth
+          </li>
+        </ul>
+        <a href="#paket" class="btn-hard hidden rounded-full bg-[#ff4b2e] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-white md:block">Booking</a>
+      </nav>
+    </div>
   </header>
 
-  <main id="beranda" class="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-6 pb-24 pt-10 text-center">
-
-    <span class="inline-flex items-center gap-2 rounded-full border border-pink-300/30 bg-white/5 px-6 py-2.5 text-lg font-medium text-pink-200 backdrop-blur">
-      <span></span> #1 Rental PlayStation Terpercaya
-    </span>
-
-    <h1 class="mt-10 font-display text-6xl font-bold uppercase leading-none tracking-wide sm:text-8xl lg:text-9xl">
-      <span class="text-white">Rental</span>
-      <span class="text-pink-300">PS4</span>
-      <span class="text-white">&amp;</span>
-      <span class="text-pink-500 text-glow">PS5</span>
-    </h1>
-
-    <p class="mt-10 max-w-3xl text-xl leading-relaxed text-white/70 sm:text-2xl">
-      Nikmati pengalaman gaming terbaik tanpa harus membeli. Koleksi game lengkap, kondisi prima, harga bersahabat.
-    </p>
-
-    <div class="mt-12 flex flex-col gap-4 sm:flex-row">
-      <a href="#paket"
-         class="flex items-center justify-center gap-3 rounded-xl bg-pink-500 px-10 py-5 text-xl font-bold shadow-xl shadow-pink-600/40 transition hover:-translate-y-0.5 hover:bg-pink-400">
-        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor"><path d="M6 8a5 5 0 00-5 5v1a4 4 0 004 4c1.3 0 2-.7 2.8-1.5.5-.5 1-.5 1.7-.5h5c.7 0 1.2 0 1.7.5.8.8 1.5 1.5 2.8 1.5a4 4 0 004-4v-1a5 5 0 00-5-5H6zm1 3h1.5v1.5H10V14H8.5v1.5H7V14H5.5v-1.5H7V11zm8.5.5a1 1 0 110 2 1 1 0 010-2zm2.5 1.5a1 1 0 110 2 1 1 0 010-2z"/></svg>
-        Pesan Sekarang
-      </a>
-      <a href="#paket"
-         class="flex items-center justify-center gap-3 rounded-xl border-2 border-pink-300/70 px-10 py-5 text-xl font-bold text-pink-200 transition hover:-translate-y-0.5 hover:bg-pink-300/10">
-        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4a2 2 0 012-2h7.2a2 2 0 011.4.6l8.8 8.8a2 2 0 010 2.8l-6.6 6.6a2 2 0 01-2.8 0L3.2 12.2A2 2 0 012 10.8V4zm5 1.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/></svg>
-        Lihat Paket
-      </a>
+  {{-- HERO — pola tiffin: papan stiker di atas alas bergrid, headline besar
+       dengan kata berganti di dalam pil stiker. --}}
+  <main id="beranda" class="mat-grid relative z-10 overflow-hidden pb-24 pt-32 sm:pt-40">
+    {{-- Stiker-stiker penghias hero --}}
+    <div aria-hidden="true" class="pointer-events-none absolute right-[6%] top-32 hidden lg:block">
+      <div class="sticker floaty rounded-3xl p-4" style="--r:-8deg">
+        <svg class="h-24 w-36" viewBox="0 0 240 170" fill="none">
+          <path d="M45 38 C45 22 58 14 78 14 H162 C182 14 195 22 195 38 L206 108 C208 128 196 142 180 140 C166 138 158 126 150 112 H90 C82 126 74 138 60 140 C44 142 32 128 34 108 Z" fill="#ffffff" stroke="#10131a" stroke-width="6"/>
+          <rect x="100" y="26" width="40" height="26" rx="6" fill="#dfe6ee" stroke="#10131a" stroke-width="4"/>
+          <rect x="92" y="58" width="56" height="30" rx="10" fill="#10131a"/>
+          <circle cx="104" cy="100" r="11" fill="#10131a"/><circle cx="136" cy="100" r="11" fill="#10131a"/>
+          <path d="M60 52 h12 v8 h8 v12 h-8 v8 h-12 v-8 h-8 v-12 h8 Z" fill="#10131a"/>
+          <circle cx="174" cy="52" r="5.5" fill="#5ce8b5" stroke="#10131a" stroke-width="2"/>
+          <circle cx="186" cy="64" r="5.5" fill="#ff7ac1" stroke="#10131a" stroke-width="2"/>
+          <circle cx="174" cy="76" r="5.5" fill="#54c8ff" stroke="#10131a" stroke-width="2"/>
+          <circle cx="162" cy="64" r="5.5" fill="#ffd21f" stroke="#10131a" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-40 left-[4%] hidden lg:block">
+      <div class="chip floaty flex h-16 w-16 items-center justify-center rounded-2xl bg-[#54c8ff]" style="--r:10deg">
+        <svg class="h-9 w-9" viewBox="0 0 100 100" fill="none" stroke="#10131a" stroke-width="6" stroke-linejoin="round"><polygon points="50,12 88,84 12,84"/></svg>
+      </div>
+    </div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-24 right-[10%] hidden rotate-6 lg:block">
+      <div class="sticker floaty rounded-2xl p-4 font-receipt text-[11px] font-medium leading-relaxed text-[#10131a]" style="--r:6deg">
+        <div class="font-bold tracking-widest">SAVE POINT PLAYSTATION</div>
+        <div class="my-1.5 border-t-2 border-dashed border-[#10131a]/30"></div>
+        <div>RENTAL PS4 &amp; PS5 — PER JAM</div>
+        <div>BAYAR: TUNAI / QRIS / E-WALLET</div>
+        <div class="my-1.5 border-t-2 border-dashed border-[#10131a]/30"></div>
+        <div class="font-bold">BOOKING ONLINE ✓</div>
+      </div>
+    </div>
+    <div aria-hidden="true" class="pointer-events-none absolute left-[38%] top-28 hidden xl:block">
+      <div class="chip floaty flex h-14 w-14 items-center justify-center rounded-full bg-[#ff7ac1]" style="--r:-12deg">
+        <svg class="h-8 w-8" viewBox="0 0 100 100" fill="none" stroke="#10131a" stroke-width="6"><circle cx="50" cy="50" r="36"/></svg>
+      </div>
+    </div>
+    {{-- Klaster konsol di sisi kanan hero: TV stiker + konsol mini + stik arkade --}}
+    <div aria-hidden="true" class="pointer-events-none absolute right-[13%] top-[350px] hidden lg:block">
+      <div class="sticker floaty relative rounded-3xl p-3" style="--r:3deg">
+        <svg class="w-60" viewBox="0 0 560 380" fill="none">
+          <defs>
+            <linearGradient id="gameGradHero" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3a2a7a"/><stop offset="55%" stop-color="#7a2a6e"/><stop offset="100%" stop-color="#ff7a3d"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="10" width="540" height="300" rx="20" fill="#10131a"/>
+          <rect x="26" y="26" width="508" height="268" rx="12" fill="url(#gameGradHero)"/>
+          <circle cx="452" cy="82" r="26" fill="#ffd21f"/>
+          <polygon points="26,294 180,150 310,294" fill="#241350" opacity="0.6"/>
+          <polygon points="230,294 385,168 534,294" fill="#1b0e42" opacity="0.6"/>
+          <polygon points="252,294 308,294 292,208 268,208" fill="#10131a" opacity="0.85"/>
+          <rect x="250" y="240" width="60" height="24" rx="11" fill="#ff4b2e" stroke="#10131a" stroke-width="4"/>
+          <circle cx="264" cy="266" r="6" fill="#10131a"/><circle cx="296" cy="266" r="6" fill="#10131a"/>
+          <rect x="262" y="310" width="36" height="26" fill="#10131a"/>
+          <rect x="210" y="336" width="140" height="12" rx="6" fill="#10131a"/>
+        </svg>
+        <div class="chip absolute -bottom-5 -left-7 flex w-12 rotate-[-8deg] items-center justify-center rounded-2xl bg-white p-1.5">
+          <svg viewBox="0 0 150 300" class="w-full">
+            <rect x="58" y="14" width="34" height="272" rx="10" fill="#10131a"/>
+            <path d="M58 14 C34 30 28 90 30 200 C31 250 36 280 44 292 L58 286 Z" fill="#ffffff" stroke="#10131a" stroke-width="7"/>
+            <path d="M92 14 C116 30 122 90 120 200 C119 250 114 280 106 292 L92 286 Z" fill="#ffffff" stroke="#10131a" stroke-width="7"/>
+            <line x1="75" y1="34" x2="75" y2="256" stroke="#54c8ff" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="chip absolute -right-5 -top-5 rotate-6 rounded-full bg-[#ffd21f] px-3.5 py-1.5 font-display text-xs font-extrabold uppercase tracking-wide text-[#10131a]">4K • 120Hz</div>
+      </div>
+    </div>
+    <div aria-hidden="true" class="pointer-events-none absolute right-[31%] top-[300px] hidden lg:block">
+      <div class="chip floaty flex h-16 w-16 items-center justify-center rounded-2xl bg-[#ff4b2e]" style="--r:8deg">
+        <svg class="h-10 w-10" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="22" r="12" fill="#ffffff" stroke="#10131a" stroke-width="5"/>
+          <line x1="50" y1="34" x2="50" y2="58" stroke="#10131a" stroke-width="6" stroke-linecap="round"/>
+          <path d="M18 82 L26 58 H74 L82 82 Z" fill="#ffffff" stroke="#10131a" stroke-width="5" stroke-linejoin="round"/>
+          <circle cx="38" cy="70" r="4.5" fill="#ffd21f" stroke="#10131a" stroke-width="2.5"/>
+          <circle cx="54" cy="70" r="4.5" fill="#54c8ff" stroke="#10131a" stroke-width="2.5"/>
+          <circle cx="68" cy="70" r="4.5" fill="#5ce8b5" stroke="#10131a" stroke-width="2.5"/>
+        </svg>
+      </div>
+    </div>
+    <div aria-hidden="true" class="pointer-events-none absolute right-[27%] top-[540px] hidden xl:block">
+      <div class="chip floaty flex h-14 w-14 items-center justify-center rounded-2xl bg-[#ffd21f]" style="--r:-9deg">
+        <svg class="h-8 w-8" viewBox="0 0 100 100" fill="none" stroke="#10131a" stroke-width="7" stroke-linecap="round"><path d="M26 26 L74 74 M74 26 L26 74"/></svg>
+      </div>
+    </div>
+    <div aria-hidden="true" class="pointer-events-none absolute right-[4%] top-[480px] hidden xl:block">
+      <div class="chip floaty flex h-14 w-14 items-center justify-center rounded-2xl bg-[#5ce8b5]" style="--r:11deg">
+        <svg class="h-8 w-8" viewBox="0 0 100 100" fill="none" stroke="#10131a" stroke-width="6"><rect x="16" y="16" width="68" height="68"/></svg>
+      </div>
     </div>
 
-    <div class="mt-20 grid w-full max-w-3xl grid-cols-3 gap-6">
-      <div>
-        <div class="font-display text-6xl font-bold text-pink-300 sm:text-7xl">500</div>
-        <div class="text-2xl text-white">+</div>
-        <div class="mt-1 text-lg text-white/60">Pelanggan Puas</div>
+    <div class="relative mx-auto max-w-7xl px-6">
+      <div class="chip inline-flex -rotate-3 items-center gap-2 rounded-full bg-[#ffd21f] px-4 py-1.5 font-display text-xs font-extrabold uppercase tracking-widest text-[#10131a]">
+        ★ Rental PS4 &amp; PS5 per jam
       </div>
-      <div>
-        <div class="font-display text-6xl font-bold text-pink-300 sm:text-7xl">50</div>
-        <div class="text-2xl text-white">+</div>
-        <div class="mt-1 text-lg text-white/60">Game Tersedia</div>
+
+      <h1 class="mt-7 font-display font-extrabold uppercase leading-[0.95] tracking-tight">
+        <span class="block text-7xl sm:text-8xl lg:text-9xl">Main</span>
+        <span class="mt-3 inline-block -rotate-2 rounded-[1.2rem] border-[3px] border-[#10131a] bg-[#5ce8b5] px-6 py-1 text-6xl text-[#10131a] shadow-[7px_7px_0_#10131a] sm:text-7xl lg:text-8xl"><span id="rotWord">PS5</span></span>
+        <span class="mt-3 block text-7xl sm:text-8xl lg:text-9xl">Tanpa Ribet<span class="text-[#ffd21f]">.</span></span>
+      </h1>
+
+      @if ($units->count() && $units->min('price_per_hour'))
+        <p class="mt-7 max-w-xl text-lg font-medium leading-relaxed text-white/85">
+          {{ $units->count() }} unit PS4 &amp; PS5 siap main, mulai Rp{{ number_format($units->min('price_per_hour'), 0, ',', '.') }}/jam.
+          Booking online, datang, langsung main — tanpa harus beli konsol.
+        </p>
+      @endif
+
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a href="#paket" class="btn-hard rounded-full bg-[#ffd21f] px-8 py-3.5 font-display text-lg font-extrabold text-[#10131a]">Booking Sekarang →</a>
+        <a href="#cara-sewa" class="btn-hard rounded-full bg-white px-8 py-3.5 font-display text-lg font-extrabold text-[#10131a]">Cara Sewa</a>
       </div>
-      <div>
-        <div class="font-display text-6xl font-bold text-pink-300 sm:text-7xl">5</div>
-        <div class="text-2xl text-white">★</div>
-        <div class="mt-1 text-lg text-white/60">Rating</div>
+
+      <div class="mt-14 flex flex-wrap gap-4">
+        <div class="sticker -rotate-1 rounded-2xl px-5 py-3.5 text-[#10131a]">
+          <span class="font-display text-3xl font-extrabold">{{ $units->count() }}</span>
+          <span class="ml-1.5 font-semibold text-[#10131a]/60">unit PS4 &amp; PS5</span>
+        </div>
+        <div class="sticker rotate-1 rounded-2xl px-5 py-3.5 text-[#10131a]">
+          <span class="font-display text-3xl font-extrabold">{{ $units->min('price_per_hour') ? number_format($units->min('price_per_hour') / 1000, 0) : 0 }}rb</span>
+          <span class="ml-1.5 font-semibold text-[#10131a]/60">mulai per jam</span>
+        </div>
+        <div class="sticker -rotate-1 rounded-2xl px-5 py-3.5 text-[#10131a]">
+          <span class="font-display text-3xl font-extrabold">3</span>
+          <span class="ml-1.5 font-semibold text-[#10131a]/60">cara bayar: tunai, QRIS, e-wallet</span>
+        </div>
       </div>
     </div>
   </main>
 
-  <section id="tentang" class="relative z-10 mx-auto max-w-5xl px-6 py-16">
-    <h2 class="text-center font-display text-4xl font-bold uppercase tracking-wide text-white sm:text-5xl">
-      Tentang <span class="text-pink-400">Kami</span>
-    </h2>
-    <p class="mx-auto mt-6 max-w-3xl text-center text-lg leading-relaxed text-white/70">
-      Save Point PlayStation adalah layanan rental PlayStation per jam. Kamu bisa memainkan PS4 dan PS5
-      tanpa harus membeli konsolnya — cukup pilih unit yang tersedia, tentukan jadwal, dan datang untuk bermain.
-      Koleksi game lengkap, kondisi unit prima, dan harga bersahabat per jamnya.
-    </p>
+  {{-- SUSUN SETUP — pola tiffin: scroll merakit setup main lapis demi lapis,
+       ditutup momen zoom "Siap Main?" yang dikelilingi stiker mengorbit. --}}
+  <section id="susun" class="relative z-10">
+    <div id="asmStage" class="relative h-[320vh]">
+      <div id="asmSticky" class="mat-grid sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden">
+        <p class="absolute inset-x-0 top-24 text-center font-display text-xs font-extrabold uppercase tracking-[0.35em] text-white/70 sm:top-28">Terus scroll — setup-nya ke-rakit sendiri</p>
+
+        <div id="asmScene" class="relative w-[min(680px,94vw)]">
+          {{-- Strip LED di atas TV --}}
+          <div id="layerLed" class="absolute -top-7 left-1/2 h-2.5 w-3/4 -translate-x-1/2 rounded-full bg-gradient-to-r from-[#ff7ac1] via-[#ffd21f] to-[#54c8ff] opacity-0 shadow-[0_0_24px_rgba(255,210,31,0.65)]"></div>
+
+          {{-- Lapisan 1: TV --}}
+          <div id="layerTv" class="relative z-10 mx-auto w-[86%] opacity-0">
+            <svg viewBox="0 0 560 380" class="w-full drop-shadow-[0_18px_30px_rgba(0,0,0,0.35)]">
+              <defs>
+                <linearGradient id="gameGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3a2a7a"/><stop offset="55%" stop-color="#7a2a6e"/><stop offset="100%" stop-color="#ff7a3d"/>
+                </linearGradient>
+              </defs>
+              <rect x="10" y="10" width="540" height="300" rx="20" fill="#10131a"/>
+              <rect x="26" y="26" width="508" height="268" rx="12" fill="url(#gameGrad)"/>
+              <circle cx="452" cy="82" r="26" fill="#ffd21f"/>
+              <polygon points="26,294 180,150 310,294" fill="#241350" opacity="0.6"/>
+              <polygon points="230,294 385,168 534,294" fill="#1b0e42" opacity="0.6"/>
+              <polygon points="252,294 308,294 292,208 268,208" fill="#10131a" opacity="0.85"/>
+              <rect x="250" y="240" width="60" height="24" rx="11" fill="#ff4b2e" stroke="#10131a" stroke-width="4"/>
+              <circle cx="264" cy="266" r="6" fill="#10131a"/><circle cx="296" cy="266" r="6" fill="#10131a"/>
+              <rect x="262" y="310" width="36" height="26" fill="#10131a"/>
+              <rect x="210" y="336" width="140" height="12" rx="6" fill="#10131a"/>
+            </svg>
+          </div>
+
+          {{-- Lapisan 4: sofa (di belakang stik, di bawah TV) --}}
+          <div id="layerSofa" class="relative z-0 mx-auto -mt-[13%] w-[96%] opacity-0">
+            <svg viewBox="0 0 640 210" class="w-full">
+              <rect x="40" y="26" width="560" height="112" rx="36" fill="#232c5e" stroke="#10131a" stroke-width="6"/>
+              <rect x="72" y="46" width="228" height="74" rx="22" fill="#2d3870"/>
+              <rect x="340" y="46" width="228" height="74" rx="22" fill="#2d3870"/>
+              <rect x="56" y="112" width="528" height="54" rx="22" fill="#2d3870" stroke="#10131a" stroke-width="6"/>
+              <rect x="14" y="82" width="58" height="100" rx="24" fill="#1b2350" stroke="#10131a" stroke-width="6"/>
+              <rect x="568" y="82" width="58" height="100" rx="24" fill="#1b2350" stroke="#10131a" stroke-width="6"/>
+              <rect x="70" y="180" width="26" height="16" fill="#10131a"/><rect x="544" y="180" width="26" height="16" fill="#10131a"/>
+            </svg>
+          </div>
+
+          {{-- Lapisan 2: konsol PS5 --}}
+          <div id="layerConsole" class="absolute bottom-[16%] right-[1%] z-20 w-[19%] opacity-0">
+            <svg viewBox="0 0 150 300" class="w-full drop-shadow-[0_14px_22px_rgba(0,0,0,0.35)]">
+              <rect x="58" y="14" width="34" height="272" rx="10" fill="#10131a"/>
+              <path d="M58 14 C34 30 28 90 30 200 C31 250 36 280 44 292 L58 286 Z" fill="#ffffff" stroke="#10131a" stroke-width="6"/>
+              <path d="M92 14 C116 30 122 90 120 200 C119 250 114 280 106 292 L92 286 Z" fill="#ffffff" stroke="#10131a" stroke-width="6"/>
+              <line x1="75" y1="34" x2="75" y2="256" stroke="#54c8ff" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="75" cy="293" rx="46" ry="7" fill="#10131a"/>
+            </svg>
+          </div>
+
+          {{-- Lapisan 3: stik DualSense --}}
+          <div id="layerPad" class="absolute bottom-[6%] left-1/2 z-30 w-[46%] opacity-0" style="transform: translateX(-50%);">
+            <svg viewBox="0 0 240 170" class="w-full drop-shadow-[0_16px_26px_rgba(0,0,0,0.4)]">
+              <path d="M45 38 C45 22 58 14 78 14 H162 C182 14 195 22 195 38 L206 108 C208 128 196 142 180 140 C166 138 158 126 150 112 H90 C82 126 74 138 60 140 C44 142 32 128 34 108 Z" fill="#ffffff" stroke="#10131a" stroke-width="6"/>
+              <rect x="100" y="26" width="40" height="26" rx="6" fill="#dfe6ee" stroke="#10131a" stroke-width="4"/>
+              <rect x="92" y="58" width="56" height="30" rx="10" fill="#10131a"/>
+              <circle cx="104" cy="100" r="11" fill="#10131a"/><circle cx="136" cy="100" r="11" fill="#10131a"/>
+              <path d="M60 52 h12 v8 h8 v12 h-8 v8 h-12 v-8 h-8 v-12 h8 Z" fill="#10131a"/>
+              <circle cx="174" cy="52" r="5.5" fill="#5ce8b5" stroke="#10131a" stroke-width="2"/>
+              <circle cx="186" cy="64" r="5.5" fill="#ff7ac1" stroke="#10131a" stroke-width="2"/>
+              <circle cx="174" cy="76" r="5.5" fill="#54c8ff" stroke="#10131a" stroke-width="2"/>
+              <circle cx="162" cy="64" r="5.5" fill="#ffd21f" stroke="#10131a" stroke-width="2"/>
+            </svg>
+          </div>
+
+          {{-- Bintang-bintang penutup rakitan --}}
+          <div id="layerSpark" class="absolute -top-4 right-[6%] z-30 opacity-0">
+            <svg class="h-10 w-10" viewBox="0 0 24 24"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9 Z" fill="#ffd21f" stroke="#10131a" stroke-width="1.6"/></svg>
+          </div>
+          <div id="layerSpark2" class="absolute bottom-[38%] left-[2%] z-30 opacity-0">
+            <svg class="h-7 w-7" viewBox="0 0 24 24"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9 Z" fill="#ff7ac1" stroke="#10131a" stroke-width="1.6"/></svg>
+          </div>
+        </div>
+
+        {{-- Momen penutup: "Siap Main?" + orbit stiker --}}
+        <div id="asmFinale" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center opacity-0">
+          <div aria-hidden="true" class="orbit-ring absolute left-1/2 top-1/2 h-[min(560px,92vw)] w-[min(560px,92vw)] -translate-x-1/2 -translate-y-1/2">
+            <div class="orbit-item chip absolute left-1/2 top-0 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-[#54c8ff]">
+              <svg class="h-8 w-8" viewBox="0 0 100 100" fill="none" stroke="#10131a" stroke-width="6" stroke-linejoin="round"><polygon points="50,12 88,84 12,84"/></svg>
+            </div>
+            <div class="orbit-item chip absolute right-0 top-1/2 flex h-14 w-14 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full bg-[#ff7ac1]">
+              <svg class="h-8 w-8" viewBox="0 0 100 100" fill="none" stroke="#10131a" stroke-width="6"><circle cx="50" cy="50" r="34"/></svg>
+            </div>
+            <div class="orbit-item chip absolute bottom-0 left-1/2 flex h-14 w-14 -translate-x-1/2 translate-y-1/2 items-center justify-center rounded-2xl bg-[#ffd21f]">
+              <svg class="h-8 w-8" viewBox="0 0 100 100" fill="none" stroke="#10131a" stroke-width="7" stroke-linecap="round"><path d="M26 26 L74 74 M74 26 L26 74"/></svg>
+            </div>
+            <div class="orbit-item chip absolute left-0 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-[#5ce8b5]">
+              <svg class="h-8 w-8" viewBox="0 0 100 100" fill="none" stroke="#10131a" stroke-width="6"><rect x="16" y="16" width="68" height="68"/></svg>
+            </div>
+            <div class="orbit-item chip absolute right-[12%] top-[12%] flex h-14 w-14 items-center justify-center rounded-2xl bg-white p-1.5">
+              <svg viewBox="0 0 240 170" class="w-full" fill="none">
+                <path d="M45 38 C45 22 58 14 78 14 H162 C182 14 195 22 195 38 L206 108 C208 128 196 142 180 140 C166 138 158 126 150 112 H90 C82 126 74 138 60 140 C44 142 32 128 34 108 Z" fill="#ffffff" stroke="#10131a" stroke-width="9"/>
+                <circle cx="104" cy="100" r="12" fill="#10131a"/><circle cx="136" cy="100" r="12" fill="#10131a"/>
+              </svg>
+            </div>
+            <div class="orbit-item chip absolute bottom-[12%] left-[12%] flex h-14 w-14 items-center justify-center rounded-2xl bg-[#ffd21f]">
+              <svg class="h-8 w-8" viewBox="0 0 48 48" fill="none" stroke="#10131a" stroke-width="3">
+                <path d="M14 5 h20 v9 a10 10 0 0 1 -20 0 Z" fill="#ffd21f"/>
+                <path d="M14 8 H7 a7 7 0 0 0 7 9 M34 8 h7 a7 7 0 0 1 -7 9"/>
+                <rect x="21" y="26" width="6" height="7" fill="#10131a"/><rect x="14" y="35" width="20" height="5" rx="2" fill="#10131a"/>
+              </svg>
+            </div>
+          </div>
+          <h2 class="relative text-center font-display font-extrabold uppercase leading-[0.9] tracking-tight">
+            <span class="block text-7xl sm:text-8xl lg:text-9xl">Siap</span>
+            <span class="font-script block text-8xl normal-case text-[#ffd21f] sm:text-9xl lg:text-[10rem]">Main?</span>
+          </h2>
+          <a href="#paket" class="btn-hard pointer-events-auto relative mt-9 rounded-full bg-[#ff4b2e] px-9 py-4 font-display text-lg font-extrabold uppercase tracking-wide text-white">Booking Sekarang →</a>
+        </div>
+
+        <div id="asmHint" class="absolute inset-x-0 bottom-8 flex flex-col items-center gap-2 text-white/50 transition-opacity duration-300">
+          <span class="text-[11px] font-bold uppercase tracking-[0.35em]">Scroll</span>
+          <span class="block h-10 w-px animate-pulse bg-gradient-to-b from-[#ffd21f] to-transparent"></span>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section id="paket" class="relative z-10 mx-auto max-w-7xl px-6 py-16">
-    <h2 class="text-center font-display text-4xl font-bold uppercase tracking-wide text-white sm:text-5xl">
-      Pilih <span class="text-pink-400">Unit</span> Kamu
-    </h2>
-    <p class="mx-auto mt-4 max-w-2xl text-center text-white/60">
-      Daftar unit di bawah ini tampil langsung dari data rental kami. Pilih unit yang tersedia, lalu pesan.
-    </p>
+  <script>
+    // Kata berganti di pil headline (pola tiffin): PS5 -> PS4 -> VIP Room.
+    (function () {
+      var el = document.getElementById('rotWord');
+      if (!el) return;
+      var words = ['PS5', 'PS4', 'VIP Room'];
+      var i = 0;
+      setInterval(function () {
+        i = (i + 1) % words.length;
+        el.textContent = words[i];
+        el.animate(
+          [{ transform: 'translateY(10px) scale(0.92)', opacity: 0 }, { transform: 'translateY(0) scale(1)', opacity: 1 }],
+          { duration: 300, easing: 'cubic-bezier(.2,.9,.3,1.4)' }
+        );
+      }, 2200);
+    })();
+  </script>
 
-    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+  <script>
+    // Susun Setup: tiap lapisan melayang masuk mengikuti posisi scroll,
+    // ditutup momen zoom "Siap Main?" dengan stiker mengorbit.
+    (function () {
+      var stage = document.getElementById('asmStage');
+      if (!stage) return;
+      var sticky = document.getElementById('asmSticky');
+      var scene = document.getElementById('asmScene');
+      var finale = document.getElementById('asmFinale');
+      var hint = document.getElementById('asmHint');
+      var L = {
+        tv: document.getElementById('layerTv'),
+        console: document.getElementById('layerConsole'),
+        pad: document.getElementById('layerPad'),
+        sofa: document.getElementById('layerSofa'),
+        led: document.getElementById('layerLed'),
+        spark: document.getElementById('layerSpark'),
+        spark2: document.getElementById('layerSpark2')
+      };
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) {
+        // Tanpa animasi: semua lapisan langsung terakit, penutup tampil statis di bawahnya.
+        stage.style.height = 'auto';
+        sticky.classList.remove('sticky', 'h-screen', 'overflow-hidden');
+        sticky.classList.add('relative', 'py-24');
+        Object.keys(L).forEach(function (k) { if (L[k]) { L[k].style.opacity = '1'; L[k].style.transform = k === 'pad' ? 'translateX(-50%)' : 'none'; } });
+        finale.classList.remove('absolute', 'opacity-0', 'pointer-events-none');
+        finale.classList.add('relative', 'mt-16');
+        finale.style.opacity = '1';
+        if (hint) hint.style.display = 'none';
+        return;
+      }
+      function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+      function win(p, a, b) { return clamp01((p - a) / (b - a)); }
+      function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+      function easeBack(t) { var c = 1.2; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
+      function setLayer(el, t, from, ease) {
+        if (!el) return;
+        var e = (ease || easeOut)(t);
+        el.style.opacity = t.toFixed(3);
+        el.style.transform =
+          'translate(' + (from.x * (1 - e)).toFixed(2) + from.unit + ', ' + (from.y * (1 - e)).toFixed(2) + from.unit + ') ' +
+          'rotate(' + (from.r * (1 - e)).toFixed(2) + 'deg) scale(' + (from.s + (1 - from.s) * e).toFixed(3) + ')';
+      }
+      var ticking = false;
+      function render() {
+        ticking = false;
+        var rect = stage.getBoundingClientRect();
+        var total = rect.height - window.innerHeight;
+        var p = total > 0 ? clamp01(-rect.top / total) : 0;
+
+        setLayer(L.tv, win(p, 0.02, 0.22), { x: 0, y: -46, unit: 'vh', r: -5, s: 1 });
+        setLayer(L.console, win(p, 0.24, 0.44), { x: 42, y: 0, unit: 'vw', r: 6, s: 1 });
+        // Stik: pertahankan centering translateX(-50%) dari markup
+        var pt = win(p, 0.46, 0.64), pe = easeBack(pt);
+        if (L.pad) {
+          L.pad.style.opacity = pt.toFixed(3);
+          L.pad.style.transform = 'translateX(-50%) translateY(' + (-54 * (1 - pe)).toFixed(2) + 'vh) rotate(' + (12 * (1 - pe)).toFixed(2) + 'deg) scale(' + (0.6 + 0.4 * pe).toFixed(3) + ')';
+        }
+        setLayer(L.sofa, win(p, 0.64, 0.80), { x: 0, y: 26, unit: 'vh', r: 0, s: 1 });
+        var lt = win(p, 0.76, 0.88);
+        if (L.led) L.led.style.opacity = lt.toFixed(3);
+        setLayer(L.spark, lt, { x: 0, y: 0, unit: 'vh', r: 40, s: 0.3 });
+        setLayer(L.spark2, lt, { x: 0, y: 0, unit: 'vh', r: -40, s: 0.3 });
+
+        var ft = win(p, 0.86, 0.99), fe = easeOut(ft);
+        scene.style.opacity = (1 - fe * 0.88).toFixed(3);
+        scene.style.transform = 'scale(' + (1 - fe * 0.15).toFixed(3) + ')';
+        finale.style.opacity = fe.toFixed(3);
+        finale.style.transform = 'scale(' + (0.75 + 0.25 * fe).toFixed(3) + ')';
+        finale.style.pointerEvents = ft > 0.6 ? 'auto' : 'none';
+        if (hint) hint.style.opacity = p > 0.04 ? '0' : '1';
+      }
+      function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(render); } }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      render();
+    })();
+  </script>
+
+  {{-- KATALOG — kartu stiker putih di atas alas biru; data asli dari database. --}}
+  <section id="paket" class="relative z-10 scroll-mt-28 mx-auto max-w-7xl px-6 py-24">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <h2 class="font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
+          Pilih <span class="text-[#ffd21f]">Unit</span> Kamu
+        </h2>
+        <p class="mt-3 max-w-xl font-medium text-white/75">
+          Daftar unit di bawah ini tampil langsung dari data rental kami. Pilih unit yang tersedia, lalu pesan.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2.5" id="unitFilters">
+        <button type="button" data-filter="all" class="filter-pill btn-hard rounded-full bg-[#ffd21f] px-5 py-2 text-sm font-extrabold text-[#10131a]">Semua</button>
+        <button type="button" data-filter="ps4" class="filter-pill btn-hard rounded-full bg-white px-5 py-2 text-sm font-extrabold text-[#10131a]">PS4</button>
+        <button type="button" data-filter="ps5" class="filter-pill btn-hard rounded-full bg-white px-5 py-2 text-sm font-extrabold text-[#10131a]">PS5</button>
+        <button type="button" data-filter="vip" class="filter-pill btn-hard rounded-full bg-white px-5 py-2 text-sm font-extrabold text-[#10131a]">VIP</button>
+        <button type="button" data-filter="available" class="filter-pill btn-hard rounded-full bg-white px-5 py-2 text-sm font-extrabold text-[#10131a]">Tersedia</button>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4" id="unitGrid">
       @forelse ($units as $unit)
-        <div class="flex flex-col rounded-3xl border border-pink-300/15 bg-white/[0.04] p-6 shadow-2xl shadow-black/40 backdrop-blur-xl">
+        @php
+          $label = strtolower($unit->name . ' ' . $unit->type);
+          $console = \Illuminate\Support\Str::contains($label, 'ps5') ? 'ps5' : (\Illuminate\Support\Str::contains($label, 'ps4') ? 'ps4' : 'other');
+          $isVip = \Illuminate\Support\Str::contains($label, 'vip') ? '1' : '0';
+        @endphp
+        <div class="unit-card sticker flex flex-col rounded-3xl p-6 text-[#10131a] transition duration-300 hover:-translate-y-1.5 hover:-rotate-1"
+             data-console="{{ $console }}" data-vip="{{ $isVip }}" data-status="{{ $unit->status }}">
           <div class="flex items-center justify-between gap-2">
-            <span class="rounded-full bg-pink-500/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-pink-300">{{ $unit->type }}</span>
+            <span class="chip rounded-full bg-[#5ce8b5] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#10131a]">{{ $unit->type }}</span>
             @if ($unit->status === 'available')
-              <span class="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300">Tersedia</span>
+              <span class="chip rounded-full bg-[#2ee66b] px-3 py-1 text-xs font-extrabold text-[#10131a]">Tersedia</span>
             @else
-              <span class="rounded-full bg-rose-500/15 px-3 py-1 text-xs font-bold text-rose-300">Sedang Dipakai</span>
+              <span class="chip rounded-full bg-[#ff6b5e] px-3 py-1 text-xs font-extrabold text-[#10131a]">Sedang Dipakai</span>
             @endif
           </div>
 
-          <h3 class="mt-4 font-display text-2xl font-semibold uppercase tracking-wide text-white">{{ $unit->name }}</h3>
-          <p class="mt-2 flex-1 text-sm leading-relaxed text-white/60">{{ $unit->description }}</p>
+          <h3 class="mt-4 font-display text-2xl font-extrabold uppercase tracking-tight">{{ $unit->name }}</h3>
+          <p class="mt-2 flex-1 text-sm font-medium leading-relaxed text-[#10131a]/60">{{ $unit->description }}</p>
 
-          <div class="mt-5 font-display text-3xl font-bold text-pink-300">
-            Rp{{ number_format($unit->price_per_hour, 0, ',', '.') }}<span class="text-sm font-medium normal-case text-white/50">/jam</span>
+          <div class="mt-5 border-t-2 border-dashed border-[#10131a]/20 pt-5 font-display text-3xl font-extrabold">
+            Rp{{ number_format($unit->price_per_hour, 0, ',', '.') }}<span class="text-sm font-bold normal-case text-[#10131a]/45">/jam</span>
           </div>
 
           @if ($unit->status === 'available')
             @guest
               <a href="{{ route('login') }}" data-goto
-                 class="mt-5 flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-pink-500 to-pink-600 px-5 py-3 font-bold text-white shadow-lg shadow-pink-600/40 transition hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.99]">
+                 class="btn-hard mt-5 flex w-full items-center justify-center rounded-full bg-[#ffd21f] px-5 py-3 font-display font-extrabold text-[#10131a]">
                 Pesan Unit Ini
               </a>
             @else
               @if (auth()->user()->role === 'pengguna')
                 <a href="{{ route('booking.create', $unit) }}" data-goto
-                   class="mt-5 flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-pink-500 to-pink-600 px-5 py-3 font-bold text-white shadow-lg shadow-pink-600/40 transition hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.99]">
+                   class="btn-hard mt-5 flex w-full items-center justify-center rounded-full bg-[#ffd21f] px-5 py-3 font-display font-extrabold text-[#10131a]">
                   Pesan Unit Ini
                 </a>
               @else
                 <a href="{{ route(auth()->user()->role === 'admin' ? 'dashboard.admin' : 'dashboard.pegawai') }}"
-                   class="mt-5 flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-pink-500 to-pink-600 px-5 py-3 font-bold text-white shadow-lg shadow-pink-600/40 transition hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.99]">
+                   class="btn-hard mt-5 flex w-full items-center justify-center rounded-full bg-[#ffd21f] px-5 py-3 font-display font-extrabold text-[#10131a]">
                   Pesan Unit Ini
                 </a>
               @endif
             @endguest
           @else
             <button type="button" disabled
-                    class="mt-5 w-full cursor-not-allowed rounded-xl border border-white/10 bg-white/5 px-5 py-3 font-bold text-white/40">
+                    class="mt-5 w-full cursor-not-allowed rounded-full border-[3px] border-[#10131a]/25 bg-[#10131a]/5 px-5 py-3 font-display font-extrabold text-[#10131a]/35">
               Tidak Tersedia
             </button>
           @endif
         </div>
       @empty
-        <p class="col-span-full text-center text-white/60">Belum ada unit yang terdaftar saat ini.</p>
+        <p class="col-span-full text-center font-medium text-white/75">Belum ada unit yang terdaftar saat ini.</p>
       @endforelse
     </div>
+    <p id="filterEmpty" class="mt-10 hidden text-center font-medium text-white/75">Tidak ada unit yang cocok dengan filter ini.</p>
   </section>
 
-  <section id="cara-sewa" class="relative z-10 mx-auto max-w-7xl px-6 py-16">
-    <h2 class="text-center font-display text-4xl font-bold uppercase tracking-wide text-white sm:text-5xl">
-      Cara <span class="text-pink-400">Sewa</span>
+  {{-- CARA SEWA — empat kartu stiker bernomor warna-warni. --}}
+  <section id="cara-sewa" class="relative z-10 scroll-mt-28 mx-auto max-w-7xl px-6 py-20">
+    <h2 class="font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
+      Cara <span class="text-[#ffd21f]">Sewa</span>
     </h2>
 
-    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="rounded-3xl border border-pink-300/15 bg-white/[0.04] p-6 text-center backdrop-blur-xl">
-        <div class="font-display text-5xl font-bold text-pink-500">1</div>
-        <h3 class="mt-3 font-display text-xl font-semibold uppercase tracking-wide text-white">Pilih Unit</h3>
-        <p class="mt-2 text-sm leading-relaxed text-white/60">Lihat katalog unit di atas, pilih PS4 atau PS5 yang statusnya tersedia.</p>
+    <div class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="sticker -rotate-1 rounded-3xl p-6 text-[#10131a]">
+        <span class="chip flex h-12 w-12 items-center justify-center rounded-full bg-[#ffd21f] font-display text-xl font-extrabold">1</span>
+        <h3 class="mt-5 font-display text-xl font-extrabold uppercase tracking-tight">Pilih Unit</h3>
+        <p class="mt-2 text-sm font-medium leading-relaxed text-[#10131a]/60">Lihat katalog unit di atas, pilih PS4 atau PS5 yang statusnya tersedia.</p>
       </div>
-      <div class="rounded-3xl border border-pink-300/15 bg-white/[0.04] p-6 text-center backdrop-blur-xl">
-        <div class="font-display text-5xl font-bold text-pink-500">2</div>
-        <h3 class="mt-3 font-display text-xl font-semibold uppercase tracking-wide text-white">Tentukan Jadwal</h3>
-        <p class="mt-2 text-sm leading-relaxed text-white/60">Tentukan tanggal, jam mulai, dan durasi sewa sesuai kebutuhanmu.</p>
+      <div class="sticker rotate-1 rounded-3xl p-6 text-[#10131a]">
+        <span class="chip flex h-12 w-12 items-center justify-center rounded-full bg-[#54c8ff] font-display text-xl font-extrabold">2</span>
+        <h3 class="mt-5 font-display text-xl font-extrabold uppercase tracking-tight">Tentukan Jadwal</h3>
+        <p class="mt-2 text-sm font-medium leading-relaxed text-[#10131a]/60">Tentukan tanggal, jam mulai, dan durasi sewa sesuai kebutuhanmu.</p>
       </div>
-      <div class="rounded-3xl border border-pink-300/15 bg-white/[0.04] p-6 text-center backdrop-blur-xl">
-        <div class="font-display text-5xl font-bold text-pink-500">3</div>
-        <h3 class="mt-3 font-display text-xl font-semibold uppercase tracking-wide text-white">Lakukan Pembayaran</h3>
-        <p class="mt-2 text-sm leading-relaxed text-white/60">Bayar dengan tunai, QRIS, atau e-wallet sesuai total harga sewamu.</p>
+      <div class="sticker -rotate-1 rounded-3xl p-6 text-[#10131a]">
+        <span class="chip flex h-12 w-12 items-center justify-center rounded-full bg-[#5ce8b5] font-display text-xl font-extrabold">3</span>
+        <h3 class="mt-5 font-display text-xl font-extrabold uppercase tracking-tight">Lakukan Pembayaran</h3>
+        <p class="mt-2 text-sm font-medium leading-relaxed text-[#10131a]/60">Bayar dengan tunai, QRIS, atau e-wallet sesuai total harga sewamu.</p>
       </div>
-      <div class="rounded-3xl border border-pink-300/15 bg-white/[0.04] p-6 text-center backdrop-blur-xl">
-        <div class="font-display text-5xl font-bold text-pink-500">4</div>
-        <h3 class="mt-3 font-display text-xl font-semibold uppercase tracking-wide text-white">Datang &amp; Main</h3>
-        <p class="mt-2 text-sm leading-relaxed text-white/60">Datang sesuai jadwal yang dipesan — unitmu sudah siap dimainkan.</p>
+      <div class="sticker rotate-1 rounded-3xl p-6 text-[#10131a]">
+        <span class="chip flex h-12 w-12 items-center justify-center rounded-full bg-[#ff7ac1] font-display text-xl font-extrabold">4</span>
+        <h3 class="mt-5 font-display text-xl font-extrabold uppercase tracking-tight">Datang &amp; Main</h3>
+        <p class="mt-2 text-sm font-medium leading-relaxed text-[#10131a]/60">Datang sesuai jadwal yang dipesan — unitmu sudah siap dimainkan.</p>
       </div>
     </div>
   </section>
 
-  <footer class="relative z-10 border-t border-pink-300/10 py-8 text-center">
-    <div class="font-display text-xl font-bold uppercase tracking-wide text-pink-300">Save Point</div>
-    <div class="text-[10px] font-semibold uppercase tracking-[0.45em] text-pink-100/70">PlayStation</div>
-    <p class="mt-3 text-sm text-white/40">© 2026 Save Point PlayStation — Rental PS4 &amp; PS5 per jam.</p>
+  {{-- TENTANG — foto ruangan dalam bingkai stiker miring. --}}
+  <section id="tentang" class="relative z-10 scroll-mt-28 mx-auto max-w-6xl px-6 py-20">
+    <div class="grid items-center gap-12 sm:grid-cols-2 sm:gap-14">
+      <div>
+        <h2 class="font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
+          Tentang <span class="text-[#ffd21f]">Kami</span>
+        </h2>
+        <p class="mt-5 text-lg font-medium leading-relaxed text-white/85">
+          Save Point PlayStation adalah layanan rental PlayStation per jam. Kamu bisa memainkan PS4 dan PS5
+          tanpa harus membeli konsolnya — cukup pilih unit yang tersedia, tentukan jadwal, dan datang untuk bermain.
+          Koleksi game lengkap, kondisi unit prima, dan harga bersahabat per jamnya.
+        </p>
+        <a href="#paket" class="btn-hard mt-8 inline-block rounded-full bg-[#ffd21f] px-7 py-3 font-display font-extrabold text-[#10131a]">Lihat Unit →</a>
+      </div>
+      <figure class="sticker relative rotate-2 rounded-[1.6rem] p-3">
+        <img src="{{ asset('images/rooms/ruangan-lounge.jpg') }}" alt="Suasana ruangan main PlayStation dengan sofa dan TV besar" class="h-full w-full rounded-[1.1rem] object-cover" />
+        <span class="chip absolute -bottom-5 -left-4 -rotate-6 rounded-full bg-[#ffd21f] px-4 py-1.5 font-display text-sm font-extrabold uppercase tracking-wide text-[#10131a]">★ Ruang VIP</span>
+      </figure>
+    </div>
+  </section>
+
+  <footer class="relative z-10 border-t-2 border-white/15 py-10 text-center">
+    <div class="font-display text-xl font-extrabold uppercase tracking-wide text-white">Save Point <span class="text-[#ffd21f]">PlayStation</span></div>
+    <p class="mt-3 text-sm font-medium text-white/55">© 2026 Save Point PlayStation — Rental PS4 &amp; PS5 per jam.</p>
   </footer>
 
   <script>
-    (function () {
-      const wrap = document.getElementById('stars');
-      for (let i = 0; i < 70; i++) {
-        const s = document.createElement('span');
-        const size = Math.random() * 3 + 1;
-        s.className = 'absolute rounded-full bg-pink-300 animate-twinkle';
-        s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2 + Math.random()*3}s`;
-        wrap.appendChild(s);
-      }
-    })();
 
     const loader = document.getElementById('loader');
     const loaderText = document.getElementById('loader-text');
@@ -269,53 +630,42 @@
     });
   </script>
 
-  <!-- Pemilih tema warna -->
-  <div class="fixed bottom-5 right-5 z-[90] flex items-center gap-2 rounded-full border border-white/15 bg-black/50 px-4 py-2.5 shadow-2xl backdrop-blur-xl">
-    <span class="text-[11px] font-bold uppercase tracking-widest text-white/60">Tema</span>
-    <button type="button" data-set-theme="pink" title="Pink" aria-label="Tema Pink" class="theme-dot h-6 w-6 rounded-full border border-white/40 transition hover:scale-110" style="background:#ff2d87"></button>
-    <button type="button" data-set-theme="ungu" title="Ungu" aria-label="Tema Ungu" class="theme-dot h-6 w-6 rounded-full border border-white/40 transition hover:scale-110" style="background:#8b2dff"></button>
-    <button type="button" data-set-theme="biru" title="Biru" aria-label="Tema Biru" class="theme-dot h-6 w-6 rounded-full border border-white/40 transition hover:scale-110" style="background:#2d7dff"></button>
-    <button type="button" data-set-theme="hijau" title="Hijau" aria-label="Tema Hijau" class="theme-dot h-6 w-6 rounded-full border border-white/40 transition hover:scale-110" style="background:#2dff6a"></button>
-    <button type="button" data-set-theme="oranye" title="Oranye" aria-label="Tema Oranye" class="theme-dot h-6 w-6 rounded-full border border-white/40 transition hover:scale-110" style="background:#ff6a1a"></button>
-    <button type="button" data-set-theme="emas" title="Emas" aria-label="Tema Emas" class="theme-dot h-6 w-6 rounded-full border border-white/40 transition hover:scale-110" style="background:#d99e13"></button>
-    <button type="button" data-set-theme="silver" title="Silver" aria-label="Tema Silver" class="theme-dot h-6 w-6 rounded-full border border-white/40 transition hover:scale-110" style="background:#8b9bb3"></button>
-  </div>
-
   <script>
-    // Pemilih tema: mengganti variabel warna pink-* lewat atribut data-theme di <html>
+    // Filter katalog unit: Semua / PS4 / PS5 / VIP / Tersedia.
+    // Murni sisi klien — data unit tetap dari server, filter hanya menyembunyikan kartu.
     (function () {
-      const KEY = 'afrian-jmk48-theme';
-      const rootEl = document.documentElement;
-      const dots = document.querySelectorAll('[data-set-theme]');
-      const markActive = () => {
-        const cur = rootEl.getAttribute('data-theme') || 'pink';
-        dots.forEach((b) => {
-          const on = b.getAttribute('data-set-theme') === cur;
-          b.classList.toggle('ring-2', on);
-          b.classList.toggle('ring-white', on);
-          b.classList.toggle('scale-110', on);
-        });
-      };
-      dots.forEach((b) => {
-        b.addEventListener('click', () => {
-          const t = b.getAttribute('data-set-theme');
-          try {
-            if (t === 'pink') {
-              rootEl.removeAttribute('data-theme');
-              localStorage.removeItem(KEY);
-            } else {
-              rootEl.setAttribute('data-theme', t);
-              localStorage.setItem(KEY, t);
-            }
-          } catch (e) {}
-          markActive();
+      const pills = document.querySelectorAll('#unitFilters .filter-pill');
+      const cards = document.querySelectorAll('#unitGrid .unit-card');
+      const emptyNote = document.getElementById('filterEmpty');
+      if (!pills.length || !cards.length) return;
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          pills.forEach((p) => {
+            p.classList.remove('bg-[#ffd21f]');
+            p.classList.add('bg-white');
+          });
+          pill.classList.add('bg-[#ffd21f]');
+          pill.classList.remove('bg-white');
+          const f = pill.getAttribute('data-filter');
+          let shown = 0;
+          cards.forEach((card) => {
+            const match =
+              f === 'all' ||
+              (f === 'ps4' && card.dataset.console === 'ps4') ||
+              (f === 'ps5' && card.dataset.console === 'ps5') ||
+              (f === 'vip' && card.dataset.vip === '1') ||
+              (f === 'available' && card.dataset.status === 'available');
+            card.classList.toggle('hidden', !match);
+            if (match) shown++;
+          });
+          if (emptyNote) emptyNote.classList.toggle('hidden', shown > 0);
         });
       });
-      markActive();
     })();
   </script>
+
   <script>
-    // AFRIAN_AUTO_REFRESH: ketersediaan unit dimuat ulang otomatis tiap 5 detik (hanya saat tab terlihat), posisi scroll dijaga
+    // AFRIAN_AUTO_REFRESH: ketersediaan unit dimuat ulang otomatis tiap 30 detik (hanya saat tab terlihat), posisi scroll dijaga
     (function () {
       var KEY = 'afrianLandingScrollY';
       var y = sessionStorage.getItem(KEY);
@@ -330,7 +680,7 @@
           sessionStorage.setItem(KEY, String(window.scrollY));
           location.reload();
         }
-      }, 5000);
+      }, 30000);
     })();
   </script>
 </body>

@@ -31,21 +31,39 @@ class DashboardController extends Controller
     public function pegawai()
     {
         $units = PsUnit::orderBy('price_per_hour')->get();
+        $usersById = User::all()->keyBy(fn ($u) => (string) $u->_id);
+        $unitsById = $units->keyBy(fn ($u) => (string) $u->_id);
+
+        $ringkas = fn ($b) => (object) [
+            'nama' => $usersById->get((string) $b->user_id)->name ?? 'Pengguna',
+            'unit' => $unitsById->get((string) $b->ps_unit_id)->name ?? 'Unit',
+            'paket' => $b->start_time->diffInHours($b->end_time) . ' jam',
+            'mulai' => $b->start_time,
+            'selesai' => $b->end_time,
+        ];
 
         return view('dashboard.pegawai', [
             'jumlahUnit' => $units->count(),
             'jumlahBooking' => Booking::count(),
             'stats' => [
-                // Model antar/ambil (pengantaran unit ke rumah) tidak dipakai di
-                // rental ini — penyewaan berlangsung di tempat, jadi dua angka
-                // ini memang 0. Operasional booking ada di halaman Kelola Booking.
-                'antar' => 0,
-                'ambil' => 0,
+                'berlangsung' => Booking::where('status', 'active')->count(),
+                'selesaiHariIni' => Booking::where('status', 'done')
+                    ->where('end_time', '>=', now()->startOfDay())
+                    ->where('end_time', '<=', now()->endOfDay())
+                    ->count(),
                 'pending' => Booking::where('status', 'pending')->count(),
                 'tersedia' => $units->where('status', 'available')->count(),
             ],
-            'deliveries' => collect(),
-            'returns' => collect(),
+            'menunggu' => Booking::where('status', 'pending')
+                ->orderBy('start_time')
+                ->limit(5)
+                ->get()
+                ->map($ringkas),
+            'berlangsungList' => Booking::where('status', 'active')
+                ->orderBy('end_time')
+                ->limit(5)
+                ->get()
+                ->map($ringkas),
             'units' => $units->map(fn ($u) => (object) [
                 'nama' => $u->name,
                 'status' => $u->status,

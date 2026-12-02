@@ -17,6 +17,18 @@ class BookingController extends Controller
 
     public function store(Request $request, PsUnit $unit)
     {
+        // Akun tamu bersama hanya untuk melihat-lihat: form boleh dibuka,
+        // tapi menyelesaikan booking wajib akun sendiri. Sesi tamu diakhiri
+        // dan pengguna diarahkan ke halaman login dengan pesan penjelasan.
+        if (auth()->user()->email === 'tamu@savepoint.local') {
+            auth()->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')
+                ->withErrors(['email' => 'Kamu masuk sebagai tamu. Silakan login atau daftar dengan akun sendiri untuk membuat booking.']);
+        }
+
         $data = $request->validate([
             'tanggal' => ['required', 'date'],
             'jam_mulai' => ['required', 'date_format:H:i'],

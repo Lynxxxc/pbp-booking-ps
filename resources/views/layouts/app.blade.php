@@ -7,7 +7,8 @@
     <title>@yield('title', 'Save Point PlayStation')</title>
 
     <script>
-        // Terapkan tema tersimpan sebelum halaman digambar (biar tidak kedip)
+        // Terapkan tema tersimpan sebelum halaman digambar (biar tidak kedip).
+        // Tema lama hanya tersisa sebagai atribut; gaya visual kini tetap (tiffin).
         try {
             var savedTheme = localStorage.getItem('afrian-jmk48-theme');
             if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
@@ -16,98 +17,163 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
-        body { background: radial-gradient(ellipse at 50% 0%, var(--bg-glow, #3a0a22) 0%, #12040b 55%, #090208 100%); }
+        :root { --font-display: 'Bricolage Grotesque', 'Inter', ui-sans-serif, system-ui, sans-serif; }
+        body {
+            background-color: #0b2ea6;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+            background-size: 46px 46px;
+        }
+        .mat-grid {
+            background-image:
+                linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+            background-size: 46px 46px;
+        }
+        .sticker {
+            background: #ffffff;
+            border: 3px solid #10131a;
+            box-shadow: 7px 7px 0 #10131a;
+        }
+        .chip {
+            border: 2.5px solid #10131a;
+            box-shadow: 4px 4px 0 #10131a;
+        }
+        .btn-hard {
+            border: 3px solid #10131a;
+            box-shadow: 5px 5px 0 #10131a;
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+        .btn-hard:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 #10131a; }
+        .btn-hard:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #10131a; }
+
+        /* ===== Lapisan penyesuaian gaya tiffin untuk view-view lama =====
+           Tombol utama pink menjadi stiker kuning; aksen pink di atas alas biru
+           menjadi kuning; di dalam kartu stiker (putih), teks terang menjadi
+           tinta gelap dan aksen pink menjadi biru. */
+        .text-pink-300, .text-pink-400 { color: #ffd21f; }
+        .bg-pink-600 {
+            background-color: #ffd21f !important; color: #10131a !important;
+            border: 3px solid #10131a !important; box-shadow: 4px 4px 0 #10131a !important;
+        }
+        .hover\:bg-pink-500:hover { background-color: #ffdf4d !important; }
+        .bg-pink-500 {
+            background-color: #ff4b2e !important; color: #ffffff !important;
+            border: 3px solid #10131a !important; box-shadow: 4px 4px 0 #10131a !important;
+        }
+        .hover\:bg-pink-400:hover { background-color: #ff6a4d !important; }
+        .sticker .text-white, .sticker .text-white\/90 { color: #10131a !important; }
+        .sticker .text-white\/80, .sticker .text-white\/75, .sticker .text-white\/70,
+        .sticker .text-white\/60, .sticker .text-white\/50, .sticker .text-white\/45,
+        .sticker .text-white\/40, .sticker .text-slate-400, .sticker .text-slate-500 { color: rgba(16,19,26,0.62) !important; }
+        .sticker .text-pink-200, .sticker .text-pink-300, .sticker .text-pink-400 { color: #0b2ea6 !important; }
+        .sticker .border-white\/10, .sticker .border-white\/15, .sticker .border-white\/20 { border-color: rgba(16,19,26,0.16) !important; }
+        .sticker .bg-white\/5, .sticker .bg-white\/10 { background-color: rgba(16,19,26,0.05) !important; }
+        .sticker .bg-pink-500\/15, .sticker .bg-pink-500\/10 { background-color: rgba(11,46,166,0.10) !important; }
+        .sticker .text-emerald-300, .sticker .text-emerald-400 { color: #0a7a3d !important; }
+        .sticker .text-rose-300, .sticker .text-rose-400, .sticker .text-red-300 { color: #b3261e !important; }
+        .sticker .text-amber-200, .sticker .text-amber-300, .sticker .text-amber-400 { color: #8a5a00 !important; }
+        .sticker .text-sky-300, .sticker .text-sky-400 { color: #0b5e86 !important; }
+        .sticker .text-slate-100, .sticker .text-slate-200 { color: #10131a !important; }
+        .sticker .text-slate-300 { color: rgba(16,19,26,0.75) !important; }
+        .sticker .text-pink-100\/85 { color: #0b2ea6 !important; }
+        .sticker .text-white\/55 { color: rgba(16,19,26,0.62) !important; }
+        .sticker .border-slate-600, .sticker .border-slate-500 { border-color: rgba(16,19,26,0.35) !important; }
+        .sticker input, .sticker select, .sticker textarea { color: #10131a; }
     </style>
 </head>
 <body class="flex min-h-screen flex-col overflow-x-hidden font-sans text-white antialiased">
 
-    <div id="loader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-night transition-opacity duration-500">
+    <div id="loader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0b2ea6] transition-opacity duration-500">
         <div class="relative h-24 w-24">
-            <div class="absolute inset-0 rounded-full border-4 border-pink-300/15"></div>
-            <div class="absolute inset-0 animate-spin rounded-full border-4 border-transparent border-t-pink-400 border-r-pink-500"></div>
+            <div class="absolute inset-0 rounded-full border-4 border-white/20"></div>
+            <div class="absolute inset-0 animate-spin rounded-full border-4 border-transparent border-t-[#ffd21f] border-r-[#ff4b2e]"></div>
             <div class="absolute inset-0 flex items-center justify-center text-3xl animate-floaty">🎮</div>
         </div>
-        <p id="loader-text" class="mt-6 font-display text-xl tracking-[0.3em] text-pink-200">MEMUAT...</p>
+        <p id="loader-text" class="mt-6 font-display text-xl font-bold tracking-[0.3em] text-white">MEMUAT...</p>
         <div class="mt-4 flex gap-2">
-            <span class="h-3 w-3 rounded-full bg-pink-400 animate-bounceDot [animation-delay:-0.32s]"></span>
-            <span class="h-3 w-3 rounded-full bg-pink-400 animate-bounceDot [animation-delay:-0.16s]"></span>
-            <span class="h-3 w-3 rounded-full bg-pink-400 animate-bounceDot"></span>
+            <span class="h-3 w-3 rounded-full bg-[#ffd21f] animate-bounceDot [animation-delay:-0.32s]"></span>
+            <span class="h-3 w-3 rounded-full bg-[#ffd21f] animate-bounceDot [animation-delay:-0.16s]"></span>
+            <span class="h-3 w-3 rounded-full bg-[#ffd21f] animate-bounceDot"></span>
         </div>
     </div>
 
-    {{-- Popup konfirmasi kustom --}}
-    <div id="confirm-modal" class="fixed inset-0 z-[110] hidden bg-black/70 opacity-0 backdrop-blur-sm transition-opacity duration-200">
+    {{-- Popup konfirmasi kustom — kartu stiker putih --}}
+    <div id="confirm-modal" class="fixed inset-0 z-[110] hidden bg-black/60 opacity-0 transition-opacity duration-200">
         <div class="flex min-h-full items-center justify-center p-4">
-            <div class="w-full max-w-sm rounded-3xl border border-pink-300/25 bg-[#170b28] p-6 shadow-[0_0_60px_rgba(255,45,135,0.25)]">
-                <p class="font-display text-lg font-bold tracking-wide text-pink-200">KONFIRMASI</p>
-                <p id="confirm-text" class="mt-3 text-sm leading-relaxed text-white/80"></p>
+            <div class="sticker w-full max-w-sm rounded-3xl p-6 text-[#10131a]">
+                <p class="font-display text-lg font-extrabold uppercase tracking-wide">Konfirmasi</p>
+                <p id="confirm-text" class="mt-3 text-sm font-medium leading-relaxed text-[#10131a]/70"></p>
                 <div class="mt-6 flex gap-3">
-                    <button id="confirm-no" type="button" class="flex-1 rounded-xl border border-white/20 px-4 py-2.5 text-sm font-semibold text-white/80 transition hover:bg-white/10">Batal</button>
-                    <button id="confirm-yes" type="button" class="flex-1 rounded-xl bg-pink-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-pink-400">Ya, Lanjutkan</button>
+                    <button id="confirm-no" type="button" class="btn-hard flex-1 rounded-full bg-white px-4 py-2.5 text-sm font-extrabold text-[#10131a]">Batal</button>
+                    <button id="confirm-yes" type="button" class="btn-hard flex-1 rounded-full bg-[#ff4b2e] px-4 py-2.5 text-sm font-extrabold text-white">Ya, Lanjutkan</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="stars" class="pointer-events-none fixed inset-0 z-0"></div>
+    {{-- Dekorasi latar: simbol PlayStation raksasa samar di tepi-tepi halaman --}}
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <svg class="absolute -right-16 top-24 h-72 w-72 opacity-[0.07]" viewBox="0 0 100 100" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"><polygon points="50,8 92,86 8,86"/></svg>
+        <svg class="absolute -left-20 bottom-24 h-80 w-80 opacity-[0.06]" viewBox="0 0 100 100" fill="none" stroke="#ffffff" stroke-width="2.5"><circle cx="50" cy="50" r="40"/></svg>
+        <svg class="absolute -right-10 bottom-40 hidden h-52 w-52 opacity-[0.05] lg:block" viewBox="0 0 100 100" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"><path d="M22 22 L78 78 M78 22 L22 78"/></svg>
+        <svg class="absolute left-[38%] top-1/2 hidden h-40 w-40 opacity-[0.04] xl:block" viewBox="0 0 100 100" fill="none" stroke="#ffffff" stroke-width="2.5"><rect x="12" y="12" width="76" height="76"/></svg>
+    </div>
 
-    <header class="relative z-20 border-b border-pink-300/10 bg-black/20 backdrop-blur">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-            <a href="{{ route('home') }}" data-goto class="leading-tight">
-                <div class="font-display text-2xl font-bold uppercase tracking-wide text-pink-300">Save Point</div>
-                <div class="text-[10px] font-semibold uppercase tracking-[0.45em] text-pink-100/90">PlayStation</div>
+    {{-- NAVBAR — pola tiffin: logo berbintang + pil menu transparan + tombol merah. --}}
+    <header class="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-3">
+            <a href="{{ route('home') }}" data-goto class="flex items-center gap-2.5">
+                <span class="chip flex h-10 w-10 items-center justify-center rounded-full bg-[#ffd21f] text-lg font-black text-[#10131a]">✦</span>
+                <span class="font-display text-lg font-extrabold uppercase leading-none tracking-tight text-white sm:text-xl">
+                    Save Point <span class="text-[#ffd21f]">PlayStation</span>
+                </span>
             </a>
-            <nav class="flex items-center gap-3 text-sm">
-                <a href="{{ route('home') }}" data-goto class="text-white/85 transition hover:text-pink-300">Beranda</a>
-                @auth
-                    @if (auth()->user()->role === 'admin')
-                        <a href="{{ route('dashboard.admin') }}" class="text-white/85 transition hover:text-pink-300">Dashboard</a>
-                        <a href="{{ route('pegawai.booking') }}" class="text-white/85 transition hover:text-pink-300">Kelola Booking</a>
-                    @elseif (auth()->user()->role === 'pegawai')
-                        <a href="{{ route('dashboard.pegawai') }}" class="text-white/85 transition hover:text-pink-300">Dashboard</a>
-                        <a href="{{ route('pegawai.booking') }}" class="text-white/85 transition hover:text-pink-300">Kelola Booking</a>
+            <nav class="flex items-center gap-2 sm:gap-3">
+                <ul class="flex items-center gap-1 overflow-x-auto whitespace-nowrap rounded-full border border-white/25 bg-white/10 p-1.5 text-sm font-semibold backdrop-blur" style="scrollbar-width:none">
+                    <li><a href="{{ route('home') }}" data-goto class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Beranda</a></li>
+                    @auth
+                        @if (auth()->user()->role === 'admin')
+                            <li><a href="{{ route('dashboard.admin') }}" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Dashboard</a></li>
+                            <li><a href="{{ route('pegawai.booking') }}" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Kelola Booking</a></li>
+                        @elseif (auth()->user()->role === 'pegawai')
+                            <li><a href="{{ route('dashboard.pegawai') }}" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Dashboard</a></li>
+                            <li><a href="{{ route('pegawai.booking') }}" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Kelola Booking</a></li>
+                        @else
+                            <li><a href="{{ route('dashboard.pengguna') }}" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Dashboard</a></li>
+                            <li><a href="{{ route('booking.saya') }}" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Booking Saya</a></li>
+                        @endif
                     @else
-                        <a href="{{ route('dashboard.pengguna') }}" class="text-white/85 transition hover:text-pink-300">Dashboard</a>
-                        <a href="{{ route('booking.saya') }}" class="text-white/85 transition hover:text-pink-300">Booking Saya</a>
-                    @endif
+                        <li><a href="{{ route('login') }}" data-goto class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Masuk</a></li>
+                    @endauth
+                </ul>
+                @auth
                     <form method="POST" action="{{ route('logout') }}" data-loading="SAMPAI JUMPA..." class="inline">
                         @csrf
-                        <button type="submit" class="rounded-xl bg-gradient-to-r from-pink-500 to-pink-600 px-4 py-2 font-semibold text-white shadow-lg shadow-pink-600/30 transition hover:from-pink-400 hover:to-pink-500">Keluar</button>
+                        <button type="submit" class="btn-hard rounded-full bg-[#ff4b2e] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-white">Keluar</button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" data-goto class="text-white/85 transition hover:text-pink-300">Masuk</a>
-                    <a href="{{ route('register') }}" data-goto class="rounded-xl bg-gradient-to-r from-pink-500 to-pink-600 px-4 py-2 font-semibold text-white shadow-lg shadow-pink-600/30 transition hover:from-pink-400 hover:to-pink-500">Daftar</a>
+                    <a href="{{ route('register') }}" data-goto class="btn-hard hidden rounded-full bg-[#ff4b2e] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-white sm:block">Daftar</a>
                 @endauth
             </nav>
         </div>
     </header>
 
-    <main class="relative z-10 flex-1">
+    <main class="relative z-10 flex-1 pt-28 sm:pt-32">
         @yield('content')
     </main>
 
-    <footer class="relative z-10 border-t border-pink-300/10 py-6 text-center text-sm text-white/45">
+    <footer class="relative z-10 border-t-2 border-white/15 py-6 text-center text-sm font-medium text-white/55">
         © 2026 Save Point PlayStation — Rental PS4 &amp; PS5 per jam.
     </footer>
 
     <script>
-        // Bintang latar (sama seperti landing)
-        (function () {
-            const wrap = document.getElementById('stars');
-            if (!wrap) return;
-            for (let i = 0; i < 60; i++) {
-                const s = document.createElement('span');
-                const size = Math.random() * 3 + 1;
-                s.className = 'absolute rounded-full bg-pink-300 animate-twinkle';
-                s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2 + Math.random()*3}s`;
-                wrap.appendChild(s);
-            }
-        })();
 
         const loader = document.getElementById('loader');
         const loaderText = document.getElementById('loader-text');

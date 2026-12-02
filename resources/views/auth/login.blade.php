@@ -10,7 +10,7 @@
         <span>←</span> Kembali ke Beranda
     </a>
 
-    <div class="rounded-3xl border border-pink-300/15 bg-[#1b0812]/80 p-8 shadow-2xl shadow-black/60 backdrop-blur-xl">
+    <div class="rounded-3xl sticker p-8 shadow-2xl shadow-black/60 backdrop-blur-xl">
         <div class="text-center">
             <div class="font-display text-4xl font-bold uppercase tracking-wide text-pink-300">
                 SAVE POINT
@@ -41,7 +41,7 @@
               data-loading="MASUK SEBAGAI TAMU...">
             @csrf
             <button type="submit"
-                    class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#ff2d87] to-[#e11d6a] px-5 py-3.5 text-base font-bold text-white shadow-[0_0_25px_rgba(255,45,135,0.45)] transition hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.99]">
+                    class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-pink-600 px-5 py-3.5 text-base font-bold text-white transition hover:-translate-y-0.5 hover:bg-pink-500 active:scale-[0.99]">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
@@ -71,7 +71,7 @@
                        autofocus
                        autocomplete="email"
                        placeholder="Contoh: email@gmail.com"
-                       class="mt-2 w-full rounded-xl border border-white/10 bg-[#26121c] px-4 py-3 text-sm text-white placeholder-white/35 transition focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-400/25">
+                       class="mt-2 w-full rounded-xl border border-[#10131a]/30 bg-white px-4 py-3 text-sm font-medium text-[#10131a] placeholder-[#10131a]/35 transition focus:border-[#0b2ea6] focus:outline-none focus:ring-2 focus:ring-[#0b2ea6]/25">
             </div>
 
             <div>
@@ -83,7 +83,7 @@
                            required
                            autocomplete="current-password"
                            placeholder="Masukkan password"
-                           class="w-full rounded-xl border border-white/10 bg-[#26121c] py-3 pl-4 pr-16 text-sm text-white placeholder-white/35 transition focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-400/25">
+                           class="w-full rounded-xl border border-[#10131a]/30 bg-white py-3 pl-4 pr-16 text-sm font-medium text-[#10131a] placeholder-[#10131a]/35 transition focus:border-[#0b2ea6] focus:outline-none focus:ring-2 focus:ring-[#0b2ea6]/25">
                     <button type="button"
                             id="toggle-password"
                             class="absolute inset-y-0 right-4 text-xs font-semibold text-pink-300 transition hover:text-pink-200">
@@ -93,7 +93,7 @@
             </div>
 
             <button type="submit"
-                    class="mt-2 w-full rounded-xl border border-pink-400/50 bg-[#1c0a13] px-5 py-3.5 text-base font-bold text-white transition hover:border-pink-300 hover:bg-pink-500/10 active:scale-[0.99]">
+                    class="mt-2 w-full rounded-xl bg-pink-500 px-5 py-3.5 text-base font-bold text-white transition hover:-translate-y-0.5 hover:bg-pink-400 active:scale-[0.99]">
                 Login
             </button>
         </form>

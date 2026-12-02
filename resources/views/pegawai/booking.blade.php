@@ -28,7 +28,7 @@
                 <p class="mt-1 text-sm text-slate-400">Konfirmasi, check-in, dan selesaikan penyewaan dari sini.</p>
             </div>
             <a href="{{ route('pegawai.walkin') }}"
-               class="rounded-xl bg-gradient-to-r from-pink-500 to-pink-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-pink-600/30 transition hover:from-pink-400 hover:to-pink-500">
+               class="rounded-xl bg-pink-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-pink-500">
                 + Booking Walk-in
             </a>
         </div>
@@ -44,7 +44,7 @@
             </div>
         @endif
 
-        <div class="mt-8 overflow-x-auto rounded-2xl border border-pink-300/15 bg-white/[0.04] backdrop-blur">
+        <div class="mt-8 overflow-x-auto rounded-2xl sticker backdrop-blur">
             <table class="w-full min-w-[860px] text-left text-sm">
                 <thead class="text-xs uppercase tracking-wider text-slate-500">
                     <tr>
@@ -130,9 +130,9 @@
 
 @push('scripts')
 <script>
-    // AFRIAN_AUTO_REFRESH: halaman dimuat ulang otomatis tiap 5 detik (hanya saat tab terlihat)
+    // AFRIAN_AUTO_REFRESH: halaman dimuat ulang otomatis tiap 30 detik (hanya saat tab terlihat)
     setInterval(function () {
         if (!document.hidden) { location.reload(); }
-    }, 5000);
+    }, 30000);
 </script>
 @endpush

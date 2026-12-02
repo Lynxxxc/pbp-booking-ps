@@ -45,7 +45,7 @@
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit"
-                            class="rounded-xl bg-gradient-to-r from-pink-500 to-pink-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-pink-600/30 transition hover:from-pink-400 hover:to-pink-500">
+                            class="rounded-xl bg-pink-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-pink-500">
                         Keluar
                     </button>
                 </form>
@@ -54,25 +54,25 @@
 
         {{-- ============ KARTU STATISTIK ============ --}}
         <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="rounded-2xl border border-pink-300/15 bg-white/[0.04] p-5 backdrop-blur">
+            <div class="rounded-2xl sticker p-5 backdrop-blur">
                 <p class="text-sm text-slate-400">Total Pesanan</p>
                 <p class="mt-2 text-4xl font-extrabold text-pink-300">{{ number_format($stats['total']) }}</p>
                 <p class="mt-1 text-xs text-slate-500">Semua waktu</p>
             </div>
 
-            <div class="rounded-2xl border border-amber-400/20 bg-white/[0.04] p-5 backdrop-blur">
+            <div class="rounded-2xl sticker p-5 backdrop-blur">
                 <p class="text-sm text-slate-400">Menunggu Konfirmasi</p>
                 <p class="mt-2 text-4xl font-extrabold text-amber-300">{{ number_format($stats['pending']) }}</p>
                 <p class="mt-1 text-xs text-slate-500">Perlu ditindaklanjuti</p>
             </div>
 
-            <div class="rounded-2xl border border-pink-300/15 bg-white/[0.04] p-5 backdrop-blur">
+            <div class="rounded-2xl sticker p-5 backdrop-blur">
                 <p class="text-sm text-slate-400">Sedang Disewa</p>
                 <p class="mt-2 text-4xl font-extrabold text-pink-400">{{ number_format($stats['active']) }}</p>
                 <p class="mt-1 text-xs text-slate-500">Unit di luar</p>
             </div>
 
-            <div class="rounded-2xl border border-emerald-400/20 bg-white/[0.04] p-5 backdrop-blur">
+            <div class="rounded-2xl sticker p-5 backdrop-blur">
                 <p class="text-sm text-slate-400">Pendapatan Bulan Ini</p>
                 <p class="mt-2 text-3xl font-extrabold text-emerald-300">Rp {{ number_format($stats['revenue'], 0, ',', '.') }}</p>
                 <p class="mt-1 text-xs text-slate-500">Pesanan selesai</p>
@@ -82,7 +82,7 @@
         <div class="mt-8 grid gap-6 lg:grid-cols-3">
 
             {{-- ============ PESANAN TERBARU ============ --}}
-            <div class="rounded-2xl border border-pink-300/15 bg-white/[0.04] backdrop-blur lg:col-span-2">
+            <div class="rounded-2xl sticker backdrop-blur lg:col-span-2">
                 <div class="flex items-center justify-between border-b border-pink-300/10 px-5 py-4">
                     <h2 class="text-lg font-bold text-white">Pesanan Terbaru</h2>
                     @if (Route::has('admin.orders.index'))
@@ -149,7 +149,7 @@
             </div>
 
             {{-- ============ STATUS UNIT ============ --}}
-            <div class="rounded-2xl border border-pink-300/15 bg-white/[0.04] backdrop-blur">
+            <div class="rounded-2xl sticker backdrop-blur">
                 <div class="flex items-center justify-between border-b border-pink-300/10 px-5 py-4">
                     <h2 class="text-lg font-bold text-white">Status Unit</h2>
                     @if (Route::has('admin.units.index'))
@@ -187,7 +187,7 @@
             ] as $menu)
                 @if (Route::has($menu['route']))
                     <a href="{{ route($menu['route']) }}"
-                       class="group flex items-center gap-4 rounded-2xl border border-pink-300/15 bg-white/[0.04] p-5 transition hover:-translate-y-0.5 hover:border-pink-400/50 hover:bg-pink-500/10">
+                       class="group flex items-center gap-4 rounded-2xl sticker p-5 transition hover:-translate-y-0.5 hover:bg-[#ffd21f]/25">
                         <span class="text-3xl">{{ $menu['icon'] }}</span>
                         <span>
                             <span class="block font-bold text-white group-hover:text-pink-200">{{ $menu['title'] }}</span>
@@ -201,9 +201,9 @@
 @endsection
 @push('scripts')
 <script>
-    // AFRIAN_AUTO_REFRESH: halaman dimuat ulang otomatis tiap 5 detik (hanya saat tab terlihat)
+    // AFRIAN_AUTO_REFRESH: halaman dimuat ulang otomatis tiap 30 detik (hanya saat tab terlihat)
     setInterval(function () {
         if (!document.hidden) { location.reload(); }
-    }, 5000);
+    }, 30000);
 </script>
 @endpush

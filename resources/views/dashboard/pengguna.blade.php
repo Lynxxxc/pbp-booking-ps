@@ -16,26 +16,26 @@
             </div>
 
             <a href="{{ route('home') }}#paket"
-               class="rounded-xl bg-gradient-to-r from-pink-500 to-pink-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-pink-600/30 transition hover:from-pink-400 hover:to-pink-500">
+               class="rounded-xl bg-pink-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-pink-500">
                 Pesan Unit Sekarang
             </a>
         </div>
 
         {{-- ============ KARTU ============ --}}
         <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <div class="rounded-2xl border border-pink-300/15 bg-white/[0.04] p-6 backdrop-blur">
+            <div class="rounded-2xl sticker p-6 backdrop-blur">
                 <p class="text-sm text-slate-400">Poin Loyalty</p>
                 <p class="mt-2 text-4xl font-extrabold text-pink-300">{{ number_format($user->poin ?? 0) }}</p>
                 <p class="mt-1 text-xs text-slate-500">Kumpulkan poin dari setiap penyewaan</p>
             </div>
 
-            <div class="rounded-2xl border border-pink-300/15 bg-white/[0.04] p-6 backdrop-blur">
+            <div class="rounded-2xl sticker p-6 backdrop-blur">
                 <p class="text-sm text-slate-400">Akun</p>
                 <p class="mt-2 truncate font-semibold text-slate-100">{{ $user->email }}</p>
                 <p class="mt-1 text-xs text-slate-500">Email terdaftar</p>
             </div>
 
-            <div class="rounded-2xl border border-pink-300/15 bg-white/[0.04] p-6 backdrop-blur">
+            <div class="rounded-2xl sticker p-6 backdrop-blur">
                 <p class="text-sm text-slate-400">Booking Saya</p>
                 <p class="mt-2 text-4xl font-extrabold text-pink-300">{{ number_format($jumlahBooking ?? 0) }}</p>
                 <p class="mt-1 text-xs text-slate-500">Total booking yang pernah kamu buat</p>
@@ -60,7 +60,7 @@
                 'cancelled' => 'Dibatalkan',
             ];
         @endphp
-        <div class="mt-8 rounded-2xl border border-pink-300/15 bg-white/[0.04] backdrop-blur">
+        <div class="mt-8 rounded-2xl sticker backdrop-blur">
             <div class="flex items-center justify-between border-b border-pink-300/10 px-5 py-4">
                 <h2 class="text-lg font-bold text-white">Booking Terbaru</h2>
                 <a href="{{ route('booking.saya') }}" class="text-sm font-semibold text-pink-300 hover:underline">Lihat semua →</a>
@@ -92,9 +92,9 @@
 
 @push('scripts')
 <script>
-    // AFRIAN_AUTO_REFRESH: halaman dimuat ulang otomatis tiap 5 detik (hanya saat tab terlihat)
+    // AFRIAN_AUTO_REFRESH: halaman dimuat ulang otomatis tiap 30 detik (hanya saat tab terlihat)
     setInterval(function () {
         if (!document.hidden) { location.reload(); }
-    }, 5000);
+    }, 30000);
 </script>
 @endpush
