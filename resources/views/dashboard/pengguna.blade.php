@@ -21,6 +21,64 @@
             </a>
         </div>
 
+        {{-- ============ MENU MAKANAN & MINUMAN ============ --}}
+        @php
+            // Harga contoh — sesuaikan. Sebaiknya sama dengan menu di landing page.
+            $menus = [
+                ['kategori' => 'Makanan', 'ikon' => 'mie',   'nama' => 'Mie Instan',      'desc' => 'Mie instan kuah hangat, teman pas buat main berjam-jam.', 'harga' => 8000],
+                ['kategori' => 'Minuman', 'ikon' => 'teh',   'nama' => 'Es Teh',          'desc' => 'Es teh manis dingin, segar untuk istirahat di sela game.', 'harga' => 4000],
+                ['kategori' => 'Minuman', 'ikon' => 'botol', 'nama' => 'Air Putih Botol', 'desc' => 'Air mineral dalam kemasan botol, dingin atau suhu ruang.', 'harga' => 3000],
+            ];
+            $menuBadge = [
+                'Makanan' => 'border-amber-400/40 bg-amber-400/10 text-amber-300',
+                'Minuman' => 'border-sky-400/40 bg-sky-400/10 text-sky-300',
+            ];
+        @endphp
+        <div class="mt-8">
+            <h2 class="text-lg font-bold text-white">Menu Makanan &amp; Minuman</h2>
+            <p class="mt-1 text-sm text-slate-400">Lapar atau haus saat main? Pesan langsung ke pegawai di tempat.</p>
+
+            <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach ($menus as $menu)
+                    <div class="flex flex-col rounded-2xl sticker p-6 backdrop-blur">
+                        <div class="flex items-start gap-4">
+                            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-pink-300/30 text-pink-300">
+                                <svg class="h-9 w-9" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                                    @if ($menu['ikon'] === 'mie')
+                                        <path d="M12 52 H88 C88 76 72 88 50 88 C28 88 12 76 12 52 Z"/>
+                                        <path d="M26 52 C26 40 36 40 36 30 M44 52 C44 40 54 40 54 28 M62 52 C62 40 72 40 72 32"/>
+                                        <path d="M70 12 L58 46"/>
+                                    @elseif ($menu['ikon'] === 'teh')
+                                        <path d="M26 22 H74 L68 88 H32 Z"/>
+                                        <path d="M29 44 H71"/>
+                                        <rect x="38" y="50" width="12" height="12" rx="2"/>
+                                        <rect x="52" y="62" width="12" height="12" rx="2"/>
+                                        <path d="M58 22 L68 6"/>
+                                    @else
+                                        <rect x="40" y="8" width="20" height="10" rx="3"/>
+                                        <path d="M42 18 H58 V28 C58 34 70 38 70 48 V86 C70 90 66 92 62 92 H38 C34 92 30 90 30 86 V48 C30 38 42 34 42 28 Z"/>
+                                        <path d="M30 56 H70"/>
+                                    @endif
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold {{ $menuBadge[$menu['kategori']] ?? 'border-slate-600 text-slate-300' }}">
+                                    {{ $menu['kategori'] }}
+                                </span>
+                                <h3 class="mt-1.5 font-semibold text-slate-100">{{ $menu['nama'] }}</h3>
+                            </div>
+                        </div>
+
+                        <p class="mt-3 flex-1 text-xs text-slate-500">{{ $menu['desc'] }}</p>
+
+                        <p class="mt-4 text-2xl font-extrabold text-pink-300">
+                            Rp{{ number_format($menu['harga'], 0, ',', '.') }}<span class="text-xs font-medium text-slate-500">/porsi</span>
+                        </p>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
         {{-- ============ KARTU ============ --}}
         <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div class="rounded-2xl sticker p-6 backdrop-blur">
