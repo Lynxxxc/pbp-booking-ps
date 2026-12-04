@@ -15,10 +15,17 @@
                 </p>
             </div>
 
-            <a href="{{ route('home') }}#paket"
-               class="rounded-xl bg-pink-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-pink-500">
-                Pesan Unit Sekarang
-            </a>
+            <div class="flex items-center gap-3">
+                <a href="{{ route('menu') }}"
+                   class="btn-hard rounded-xl bg-white px-4 py-2 text-sm font-extrabold text-[#10131a]">
+                    Menu Makanan &amp; Minuman
+                </a>
+
+                <a href="{{ route('home') }}#paket"
+                   class="rounded-xl bg-pink-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-pink-500">
+                    Pesan Unit Sekarang
+                </a>
+            </div>
         </div>
 
         {{-- ============ KARTU ============ --}}
@@ -46,11 +53,11 @@
         {{-- ============ BOOKING TERBARU ============ --}}
         @php
             $statusStyle = [
-                'pending'   => 'border-amber-400/40 bg-amber-400/10 text-amber-300',
-                'confirmed' => 'border-sky-400/40 bg-sky-400/10 text-sky-300',
-                'active'    => 'border-pink-400/40 bg-pink-400/10 text-pink-300',
-                'done'      => 'border-emerald-400/40 bg-emerald-400/10 text-emerald-300',
-                'cancelled' => 'border-red-400/40 bg-red-400/10 text-red-300',
+                'pending'   => '#ffd21f',
+                'confirmed' => '#54c8ff',
+                'active'    => '#ff7ac1',
+                'done'      => '#5ce8b5',
+                'cancelled' => '#ff4b2e',
             ];
             $statusLabel = [
                 'pending'   => 'Menunggu Konfirmasi',
@@ -76,7 +83,7 @@
                                 &middot; Rp {{ number_format($b->total_price, 0, ',', '.') }}
                             </p>
                         </div>
-                        <span class="inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold {{ $statusStyle[$b->status] ?? 'border-slate-600 text-slate-300' }}">
+                        <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-extrabold" style="background: {{ $statusStyle[$b->status] ?? '#e2e8f0' }}; border: 2px solid #10131a; color: #10131a;">
                             {{ $statusLabel[$b->status] ?? ucfirst($b->status) }}
                         </span>
                     </li>
