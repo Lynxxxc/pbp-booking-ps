@@ -56,6 +56,14 @@
     .orbit-item { animation: spinSlow 48s linear infinite reverse; }
     .font-script { font-family: 'Caveat', cursive; }
     .font-receipt { font-family: 'JetBrains Mono', monospace; }
+
+    /* Chatbot */
+    @keyframes botBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    #chatbotToggle:not(.is-open) #chatbotRobot { animation: botBob 2.4s ease-in-out infinite; }
+    #chatbotMessages { scrollbar-width: thin; }
   </style>
 </head>
 
@@ -595,6 +603,176 @@
     <p class="mt-3 text-sm font-medium text-white/55">© 2026 Save Point PlayStation — Rental PS4 &amp; PS5 per jam.</p>
   </footer>
 
+  {{-- CHATBOT — tombol robot 2D gaya game di pojok kanan bawah + jendela chat. --}}
+  <button type="button"
+          id="chatbotToggle"
+          aria-label="Buka chatbot"
+          aria-expanded="false"
+          aria-controls="chatbotPanel"
+          class="btn-hard fixed bottom-5 right-5 z-[60] flex h-16 w-16 items-center justify-center rounded-full bg-[#ff4b2e]">
+    <svg id="chatbotRobot" class="h-9 w-9" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="13" y="1" width="6" height="3" fill="#ffffff"/>
+      <rect x="15" y="4" width="2" height="3" fill="#ffffff"/>
+      <rect x="6" y="7" width="20" height="14" fill="#ffffff"/>
+      <rect x="3" y="11" width="3" height="6" fill="#ffffff"/>
+      <rect x="26" y="11" width="3" height="6" fill="#ffffff"/>
+      <rect x="10" y="11" width="4" height="4" fill="#10131a"/>
+      <rect x="18" y="11" width="4" height="4" fill="#10131a"/>
+      <rect x="11" y="17" width="10" height="2" fill="#10131a"/>
+      <rect x="9" y="22" width="14" height="6" fill="#ffffff"/>
+      <rect x="10" y="28" width="4" height="3" fill="#ffffff"/>
+      <rect x="18" y="28" width="4" height="3" fill="#ffffff"/>
+    </svg>
+    <svg id="chatbotClose" class="hidden h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/>
+    </svg>
+  </button>
+
+  <div id="chatbotPanel"
+       role="dialog"
+       aria-label="Chatbot Save Point PlayStation"
+       class="sticker fixed bottom-24 right-5 z-[60] hidden w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-3xl text-[#10131a]">
+    <div class="flex items-center gap-3 border-b-[3px] border-[#10131a] bg-[#ff4b2e] px-4 py-3">
+      <span class="chip flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ffd21f]">
+        <svg class="h-6 w-6" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="13" y="1" width="6" height="3" fill="#ffffff"/>
+          <rect x="15" y="4" width="2" height="3" fill="#ffffff"/>
+          <rect x="6" y="7" width="20" height="14" fill="#ffffff"/>
+          <rect x="3" y="11" width="3" height="6" fill="#ffffff"/>
+          <rect x="26" y="11" width="3" height="6" fill="#ffffff"/>
+          <rect x="10" y="11" width="4" height="4" fill="#10131a"/>
+          <rect x="18" y="11" width="4" height="4" fill="#10131a"/>
+          <rect x="11" y="17" width="10" height="2" fill="#10131a"/>
+          <rect x="9" y="22" width="14" height="6" fill="#ffffff"/>
+          <rect x="10" y="28" width="4" height="3" fill="#ffffff"/>
+          <rect x="18" y="28" width="4" height="3" fill="#ffffff"/>
+        </svg>
+      </span>
+      <div class="leading-tight text-white">
+        <div class="font-display text-base font-extrabold uppercase tracking-wide">Bot Save Point</div>
+        <div class="text-[11px] font-semibold text-white/85">Tanya soal sewa PS4 &amp; PS5</div>
+      </div>
+    </div>
+
+    <div id="chatbotMessages" class="flex max-h-72 min-h-[12rem] flex-col gap-2.5 overflow-y-auto bg-white px-4 py-4 text-sm font-medium"></div>
+
+    <div id="chatbotQuick" class="flex flex-wrap gap-2 bg-white px-4 pb-3"></div>
+
+    <form id="chatbotForm" class="flex items-center gap-2 border-t-[3px] border-[#10131a] bg-white p-3" autocomplete="off">
+      <input id="chatbotInput"
+             type="text"
+             maxlength="200"
+             placeholder="Tulis pertanyaan..."
+             class="min-w-0 flex-1 rounded-full border-[3px] border-[#10131a] bg-white px-4 py-2 text-sm font-medium text-[#10131a] placeholder-[#10131a]/40 focus:outline-none">
+      <button type="submit"
+              class="btn-hard rounded-full bg-[#ffd21f] px-4 py-2 font-display text-sm font-extrabold text-[#10131a]">
+        Kirim
+      </button>
+    </form>
+  </div>
+
+  @php
+    $minPrice = $units->min('price_per_hour');
+    $botPrice = $minPrice
+        ? 'Harga sewa mulai Rp' . number_format($minPrice, 0, ',', '.') . '/jam, tergantung unit. Harga tiap unit bisa kamu lihat di bagian "Pilih Unit" di atas.'
+        : 'Harga tiap unit bisa kamu lihat di bagian "Pilih Unit" di atas.';
+    $botAvailable = $units->where('status', 'available')->count();
+    $botUnits = 'Saat ini ada ' . $units->count() . ' unit PS4 & PS5, dan ' . $botAvailable . ' di antaranya berstatus tersedia. Pakai filter PS4 / PS5 / VIP / Tersedia di katalog untuk memilih.';
+  @endphp
+
+  <script>
+    // Chatbot berbasis kata kunci (sisi browser, bukan AI). Jawaban bisa diedit di array `topics`.
+    (function () {
+      var toggle = document.getElementById('chatbotToggle');
+      var panel = document.getElementById('chatbotPanel');
+      var robot = document.getElementById('chatbotRobot');
+      var closeIcon = document.getElementById('chatbotClose');
+      var messages = document.getElementById('chatbotMessages');
+      var quick = document.getElementById('chatbotQuick');
+      var form = document.getElementById('chatbotForm');
+      var input = document.getElementById('chatbotInput');
+      if (!toggle || !panel) return;
+
+      var greeting = 'Halo! Aku bot Save Point PlayStation. Mau tanya apa hari ini?';
+      var fallback = 'Maaf, aku belum paham pertanyaan itu. Coba pilih salah satu topik di bawah ya.';
+      var topics = [
+        { label: 'Cara sewa', keys: ['sewa', 'cara', 'booking', 'pesan'],
+          answer: 'Pilih unit yang tersedia di katalog, tentukan tanggal, jam mulai, dan durasi, lalu lakukan pembayaran. Setelah itu datang sesuai jadwal dan unitmu siap dimainkan.' },
+        { label: 'Harga', keys: ['harga', 'tarif', 'biaya', 'berapa', 'murah'],
+          answer: @json($botPrice) },
+        { label: 'Unit tersedia', keys: ['unit', 'tersedia', 'ps4', 'ps5', 'vip', 'konsol', 'console'],
+          answer: @json($botUnits) },
+        { label: 'Cara bayar', keys: ['bayar', 'pembayaran', 'qris', 'tunai', 'cash', 'wallet', 'dana', 'ovo', 'gopay'],
+          answer: 'Pembayaran bisa dilakukan dengan tunai, QRIS, atau e-wallet.' },
+        { label: 'Akun & login', keys: ['login', 'akun', 'daftar', 'masuk', 'tamu', 'guest', 'google'],
+          answer: 'Untuk memesan unit kamu perlu login. Belum punya akun? Daftar dulu lewat halaman Login, atau masuk dengan akun Google.' }
+      ];
+
+      function addMessage(text, from) {
+        var bubble = document.createElement('div');
+        bubble.className = from === 'user'
+          ? 'self-end max-w-[85%] rounded-2xl rounded-br-sm border-2 border-[#10131a] bg-[#ffd21f] px-3 py-2'
+          : 'self-start max-w-[85%] rounded-2xl rounded-bl-sm border-2 border-[#10131a] bg-[#5ce8b5]/40 px-3 py-2';
+        bubble.textContent = text;
+        messages.appendChild(bubble);
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      function botSay(text) { setTimeout(function () { addMessage(text, 'bot'); }, 350); }
+
+      function answerFor(text) {
+        var q = text.toLowerCase();
+        for (var i = 0; i < topics.length; i++) {
+          for (var j = 0; j < topics[i].keys.length; j++) {
+            if (q.indexOf(topics[i].keys[j]) !== -1) return topics[i].answer;
+          }
+        }
+        return fallback;
+      }
+
+      topics.forEach(function (t) {
+        var chipBtn = document.createElement('button');
+        chipBtn.type = 'button';
+        chipBtn.textContent = t.label;
+        chipBtn.className = 'rounded-full border-2 border-[#10131a] bg-white px-3 py-1 text-xs font-extrabold text-[#10131a] transition hover:bg-[#ffd21f]';
+        chipBtn.addEventListener('click', function () {
+          addMessage(t.label, 'user');
+          botSay(t.answer);
+        });
+        quick.appendChild(chipBtn);
+      });
+
+      var greeted = false;
+      function setOpen(state) {
+        panel.classList.toggle('hidden', !state);
+        panel.classList.toggle('flex', state);
+        toggle.classList.toggle('is-open', state);
+        robot.classList.toggle('hidden', state);
+        closeIcon.classList.toggle('hidden', !state);
+        toggle.setAttribute('aria-expanded', String(state));
+        toggle.setAttribute('aria-label', state ? 'Tutup chatbot' : 'Buka chatbot');
+        // Dibaca oleh auto-refresh agar chat tidak ter-reset saat sedang dipakai.
+        window.__chatbotOpen = state;
+        if (state && !greeted) { greeted = true; addMessage(greeting, 'bot'); }
+        if (state) input.focus();
+      }
+
+      toggle.addEventListener('click', function () { setOpen(panel.classList.contains('hidden')); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !panel.classList.contains('hidden')) setOpen(false);
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var text = input.value.trim();
+        if (!text) return;
+        addMessage(text, 'user');
+        input.value = '';
+        botSay(answerFor(text));
+      });
+    })();
+  </script>
+
   <script>
 
     const loader = document.getElementById('loader');
@@ -666,6 +844,7 @@
 
   <script>
     // AFRIAN_AUTO_REFRESH: ketersediaan unit dimuat ulang otomatis tiap 30 detik (hanya saat tab terlihat), posisi scroll dijaga
+    // Reload ditunda selama jendela chatbot terbuka supaya percakapan tidak hilang.
     (function () {
       var KEY = 'afrianLandingScrollY';
       var y = sessionStorage.getItem(KEY);
@@ -676,7 +855,7 @@
         sessionStorage.removeItem(KEY);
       }
       setInterval(function () {
-        if (!document.hidden) {
+        if (!document.hidden && !window.__chatbotOpen) {
           sessionStorage.setItem(KEY, String(window.scrollY));
           location.reload();
         }
