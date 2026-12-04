@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Booking;
+use App\Models\Menu;
+use App\Models\MenuOrder;
 use App\Models\Payment;
 use App\Models\PsUnit;
 use App\Models\User;
@@ -25,6 +27,19 @@ class DashboardController extends Controller
             'bookings' => $bookings,
             'units' => $units,
             'jumlahBooking' => Booking::whereIn('user_id', Booking::bentukId($user->_id))->count(),
+        ]);
+    }
+
+    public function menu()
+    {
+        return view('dashboard.menu', [
+            // Koleksi minuman_makanan berisi beberapa data ganda (nama sama);
+            // untuk tampilan pengguna cukup satu kartu per nama menu.
+            'menus' => Menu::orderBy('name')->get()->unique('name')->values(),
+            'pesananSaya' => MenuOrder::where('user_id', (string) auth()->user()->_id)
+                ->orderByDesc('created_at')
+                ->limit(10)
+                ->get(),
         ]);
     }
 
@@ -69,6 +84,18 @@ class DashboardController extends Controller
                 'status' => $u->status,
                 'warna' => $this->warnaUnit($u),
             ]),
+            'pesananMenu' => MenuOrder::where('status', 'pending')
+                ->orderBy('created_at')
+                ->limit(10)
+                ->get()
+                ->map(fn ($o) => (object) [
+                    'id' => (string) $o->_id,
+                    'nama' => $usersById->get((string) $o->user_id)->name ?? 'Pengguna',
+                    'menu' => $o->menu_name,
+                    'qty' => $o->qty,
+                    'total' => $o->total,
+                    'waktu' => $o->created_at,
+                ]),
         ]);
     }
 

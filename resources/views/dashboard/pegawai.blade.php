@@ -8,6 +8,7 @@
         $menunggu       = $menunggu       ?? collect();
         $berlangsungList = $berlangsungList ?? collect();
         $units          = $units          ?? collect();
+        $pesananMenu    = $pesananMenu    ?? collect();
     @endphp
 
     <section class="mx-auto max-w-6xl px-4 py-10">
@@ -121,6 +122,37 @@
                         @endforelse
                     </ul>
                 </div>
+            </div>
+
+            {{-- PESANAN MAKANAN & MINUMAN --}}
+            <div class="h-fit rounded-2xl sticker backdrop-blur">
+                <div class="flex items-center justify-between border-b border-pink-300/10 px-5 py-4">
+                    <h2 class="text-lg font-bold text-white">Pesanan Makanan</h2>
+                    <span class="rounded-full bg-pink-500/15 px-3 py-1 text-xs font-semibold text-pink-300">{{ $pesananMenu->count() }} masuk</span>
+                </div>
+
+                <ul class="divide-y divide-pink-300/10">
+                    @forelse ($pesananMenu as $o)
+                        <li class="px-5 py-4">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <p class="font-bold text-white">{{ $o->menu }} <span class="text-pink-300">x{{ $o->qty }}</span></p>
+                                    <p class="mt-0.5 text-sm text-slate-400">{{ $o->nama }} &middot; Rp{{ number_format($o->total, 0, ',', '.') }}</p>
+                                    <p class="text-xs text-slate-500">{{ $o->waktu?->translatedFormat('d M, H:i') }}</p>
+                                </div>
+                                <form method="POST" action="{{ route('pegawai.menu-order.done', $o->id) }}">
+                                    @csrf
+                                    <button type="submit"
+                                            class="btn-hard rounded-lg bg-[#5ce8b5] px-3 py-1.5 text-xs font-extrabold text-[#10131a]">
+                                        Selesai
+                                    </button>
+                                </form>
+                            </div>
+                        </li>
+                    @empty
+                        <li class="px-5 py-10 text-center text-sm text-slate-500">Belum ada pesanan makanan masuk.</li>
+                    @endforelse
+                </ul>
             </div>
 
             {{-- STATUS UNIT --}}

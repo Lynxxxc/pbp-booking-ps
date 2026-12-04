@@ -179,11 +179,12 @@
         </div>
 
         {{-- ============ AKSI CEPAT ============ --}}
-        <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ([
                 ['route' => 'admin.orders.index', 'icon' => '📋', 'title' => 'Kelola Pesanan',  'desc' => 'Konfirmasi & update status'],
                 ['route' => 'admin.units.index',  'icon' => '🎮', 'title' => 'Kelola Unit',     'desc' => 'Tambah & atur ketersediaan'],
                 ['route' => 'admin.users.index',  'icon' => '👥', 'title' => 'Kelola Pengguna', 'desc' => 'Akun admin & pelanggan'],
+                ['route' => 'admin.menu.index',   'icon' => '🍜', 'title' => 'Kelola Menu',     'desc' => 'Edit gambar, nama, harga & deskripsi'],
             ] as $menu)
                 @if (Route::has($menu['route']))
                     <a href="{{ route($menu['route']) }}"
