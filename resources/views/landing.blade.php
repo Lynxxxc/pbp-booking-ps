@@ -88,6 +88,11 @@
       padding: .25rem .5rem .375rem .25rem;
       transition: max-width .55s cubic-bezier(.22,1,.36,1), opacity .25s ease, padding .55s cubic-bezier(.22,1,.36,1);
     }
+    /* Pil putih penanda menu yang sedang aktif */
+    #nav-links-wrap ul a.nav-link-active {
+      background-color: #fff; color: #10131a; font-weight: 700;
+    }
+    #nav-links-wrap ul a.nav-link-active:hover { background-color: #fff; }
     /* Mode kecil: pill menjadi lingkaran berisi logo */
     #site-header.is-compact #nav-pill {
       width: 3.5rem; max-width: 3.5rem; gap: 0;
@@ -111,6 +116,7 @@
         #nav-pill { flex-wrap: nowrap; justify-content: space-between; padding-top: .25rem; padding-bottom: .25rem; }
         #nav-links-wrap { flex: 1 1 auto; margin-left: auto; width: auto; max-width: none; padding: .125rem .25rem .25rem .125rem; }
         #nav-links-wrap ul a { padding-left: .5rem; padding-right: .5rem; font-size: .75rem; }
+        #nav-cta { padding: .375rem .875rem; font-size: .75rem; }
         #site-header.is-compact #nav-pill { padding-top: .375rem; padding-bottom: .375rem; }
     }
 </style>
@@ -147,21 +153,16 @@
       <div id="nav-links-wrap" class="flex min-w-0 flex-1 items-center justify-end gap-2">
         <nav class="flex min-w-0 flex-1 items-center justify-end gap-2 sm:gap-3">
           <ul class="flex min-w-0 items-center gap-1 overflow-x-auto whitespace-nowrap text-sm font-semibold" style="scrollbar-width:none">
-            <li><a href="{{ route('home') }}" class="block rounded-full bg-white px-4 py-1.5 font-bold text-[#10131a]">Beranda</a></li>
-            <li class="hidden sm:block"><a href="#tentang" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Tentang</a></li>
-            <li><a href="#paket" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Paket</a></li>
-            <li class="hidden sm:block"><a href="#cara-sewa" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Cara Sewa</a></li>
-            <li>
-              @auth
-                <a href="{{ route(auth()->user()->role === 'admin' ? 'dashboard.admin' : (auth()->user()->role === 'pegawai' ? 'dashboard.pegawai' : 'dashboard.pengguna')) }}" data-goto
-                   class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Dashboard</a>
-              @else
-                <a href="{{ route('login') }}" data-goto
-                   class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Login</a>
-              @endauth
-            </li>
+            <li><a href="{{ route('home') }}" data-nav="beranda" class="nav-link nav-link-active block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Beranda</a></li>
+            <li class="hidden sm:block"><a href="#tentang" data-nav="tentang" class="nav-link block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Tentang</a></li>
+            <li><a href="#paket" data-nav="paket" class="nav-link block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Paket</a></li>
+            <li class="hidden sm:block"><a href="#cara-sewa" data-nav="cara-sewa" class="nav-link block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Cara Sewa</a></li>
           </ul>
-          <a href="#paket" class="btn-hard hidden rounded-full bg-[#ff4b2e] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-white md:block">Booking</a>
+          @auth
+            <a href="{{ route(auth()->user()->role === 'admin' ? 'dashboard.admin' : (auth()->user()->role === 'pegawai' ? 'dashboard.pegawai' : 'dashboard.pengguna')) }}" data-goto id="nav-cta" class="btn-hard shrink-0 rounded-full bg-[#ff4b2e] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-white">Dashboard</a>
+          @else
+            <a href="{{ route('login') }}" data-goto id="nav-cta" class="btn-hard shrink-0 rounded-full bg-[#ff4b2e] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-white">Login</a>
+          @endauth
         </nav>
       </div>
     </div>
@@ -945,6 +946,30 @@
       }, 30000);
     })();
   </script>
+<script>
+    // ===== Penanda menu aktif (pil putih) mengikuti klik & posisi scroll =====
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('#nav-links-wrap a.nav-link'));
+      if (!links.length) return;
+      var setActive = function (key) {
+        links.forEach(function (a) { a.classList.toggle('nav-link-active', a.getAttribute('data-nav') === key); });
+      };
+      links.forEach(function (a) {
+        a.addEventListener('click', function () { setActive(a.getAttribute('data-nav')); });
+      });
+      var sections = ['beranda', 'paket', 'cara-sewa', 'tentang']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+      if ('IntersectionObserver' in window && sections.length) {
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) setActive(en.target.id);
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        sections.forEach(function (s) { spy.observe(s); });
+      }
+    })();
+</script>
 <script>
     // ===== Navbar floating pill =====
     (function () {
