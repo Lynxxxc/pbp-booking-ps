@@ -105,7 +105,9 @@
        disembunyikan markup di layar kecil; kalau tetap sempit, daftar link
        bergeser ke samping (overflow-x-auto bawaan ul), BUKAN turun baris. ===== */
     @media (max-width: 639px) {
-        #nav-brand-wrap { max-width: 0; opacity: 0; }
+        #nav-brand-wrap { max-width: 10rem; opacity: 1; }
+        #nav-brand-ps { display: none; }
+        #nav-logo { gap: .375rem; }
         #nav-pill { flex-wrap: nowrap; justify-content: space-between; padding-top: .25rem; padding-bottom: .25rem; }
         #nav-links-wrap { flex: 1 1 auto; margin-left: auto; width: auto; max-width: none; padding: .125rem .25rem .25rem .125rem; }
         #nav-links-wrap ul a { padding-left: .5rem; padding-right: .5rem; font-size: .75rem; }
@@ -137,7 +139,7 @@
         <span id="nav-chip" class="chip flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ffd21f] text-lg font-black text-[#10131a]">✦</span>
         <span id="nav-brand-wrap">
           <span class="block whitespace-nowrap font-display text-sm font-extrabold uppercase leading-none tracking-tight text-white sm:text-xl">
-            Save Point <span class="text-[#ffd21f]">PlayStation</span>
+            Save Point <span id="nav-brand-ps" class="text-[#ffd21f]">PlayStation</span>
           </span>
         </span>
       </a>
