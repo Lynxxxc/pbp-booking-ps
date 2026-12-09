@@ -33,7 +33,8 @@
             <div class="rounded-2xl sticker p-6 backdrop-blur">
                 <p class="text-sm text-slate-400">Poin Loyalty</p>
                 <p class="mt-2 text-4xl font-extrabold text-pink-300">{{ number_format($user->poin ?? 0) }}</p>
-                <p class="mt-1 text-xs text-slate-500">Kumpulkan poin dari setiap penyewaan</p>
+                <p class="mt-1 text-xs text-slate-500">Kumpulkan poin sebanyak mungkin untuk mendapatkan potongan harga yang menarik.</p>
+                <a href="{{ route('poin.saya') }}" class="mt-3 inline-block text-sm font-semibold text-pink-300 hover:underline">Lihat poin loyalty →</a>
             </div>
 
             <div class="rounded-2xl sticker p-6 backdrop-blur">

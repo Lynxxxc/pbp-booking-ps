@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Booking;
 use App\Models\Payment;
 use App\Models\PsUnit;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 
@@ -35,6 +36,7 @@ class BookingController extends Controller
             'durasi' => ['required', 'integer', 'min:1', 'max:12'],
             'metode' => ['required', 'in:cash,qris,e-wallet'],
             'phone' => ['nullable', 'string', 'max:20', 'regex:/^[0-9+\-\s]+$/'],
+            'pakai_poin' => ['nullable', 'boolean'],
         ]);
 
         $start = Carbon::parse($data['tanggal'] . ' ' . $data['jam_mulai']);
@@ -58,7 +60,19 @@ class BookingController extends Controller
             auth()->user()->update(['phone' => $phone]);
         }
 
-        $total = (int) $unit->price_per_hour * (int) $data['durasi'];
+        $subtotal = (int) $unit->price_per_hour * (int) $data['durasi'];
+
+        // Diskon dari poin loyalty (jika dipilih). Tidak boleh melebihi total
+        // dan tidak boleh melebihi saldo poin pengguna.
+        $user = auth()->user();
+        $diskon = 0;
+        $poinDipakai = 0;
+        if (! empty($data['pakai_poin']) && (int) $user->poin > 0) {
+            $poinDipakai = min((int) $user->poin, (int) ceil($subtotal / Booking::RUPIAH_PER_POIN));
+            $diskon = min($poinDipakai * Booking::RUPIAH_PER_POIN, $subtotal);
+            $poinDipakai = (int) ceil($diskon / Booking::RUPIAH_PER_POIN);
+        }
+        $total = $subtotal - $diskon;
 
         $booking = Booking::create([
             'user_id' => (string) auth()->id(),
@@ -67,7 +81,12 @@ class BookingController extends Controller
             'end_time' => $end,
             'total_price' => $total,
             'status' => 'pending',
+            'poin_dipakai' => $poinDipakai,
         ]);
+
+        if ($poinDipakai > 0) {
+            $user->decrement('poin', $poinDipakai);
+        }
 
         Payment::create([
             'booking_id' => (string) $booking->_id,
@@ -76,8 +95,12 @@ class BookingController extends Controller
             'status' => 'pending',
         ]);
 
-        return redirect()->route('booking.saya')
-            ->with('success', 'Booking berhasil dibuat dan menunggu konfirmasi pegawai. Total: Rp ' . number_format($total, 0, ',', '.'));
+        $pesan = 'Booking berhasil dibuat dan menunggu konfirmasi pegawai. Total: Rp ' . number_format($total, 0, ',', '.');
+        if ($diskon > 0) {
+            $pesan .= ' (diskon poin Rp ' . number_format($diskon, 0, ',', '.') . ', pakai ' . $poinDipakai . ' poin)';
+        }
+
+        return redirect()->route('booking.saya')->with('success', $pesan);
     }
 
     public function saya()
@@ -110,6 +133,12 @@ class BookingController extends Controller
 
         $booking->update(['status' => 'cancelled']);
 
-        return back()->with('success', 'Booking berhasil dibatalkan.');
+        // Kembalikan poin yang dipakai untuk diskon booking ini.
+        if ((int) $booking->poin_dipakai > 0) {
+            User::whereIn('_id', Booking::bentukId($booking->user_id))
+                ->first()?->increment('poin', (int) $booking->poin_dipakai);
+        }
+
+        return back()->with('success', 'Booking berhasil dibatalkan.' . ((int) $booking->poin_dipakai > 0 ? ' Poin yang dipakai sudah dikembalikan.' : ''));
     }
 }

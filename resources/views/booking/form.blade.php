@@ -82,9 +82,33 @@
                 <p class="mt-1 text-xs text-white/45">Pembayaran dicatat sebagai menunggu; pegawai menandai lunas setelah kamu membayar.</p>
             </div>
 
-            <div class="flex items-center justify-between rounded-xl sticker px-4 py-3">
-                <span class="text-sm text-white/70">Total bayar</span>
-                <span id="total" class="text-xl font-extrabold text-pink-300">Rp {{ number_format($unit->price_per_hour * 2, 0, ',', '.') }}</span>
+            @php $poinSaya = (int) (auth()->user()->poin ?? 0); @endphp
+            <div class="rounded-xl sticker px-4 py-3">
+                <label class="flex cursor-pointer items-start gap-3 {{ $poinSaya > 0 ? '' : 'opacity-60' }}">
+                    <input id="pakai_poin" name="pakai_poin" type="checkbox" value="1"
+                           {{ $poinSaya > 0 ? '' : 'disabled' }}
+                           @checked(old('pakai_poin'))
+                           class="mt-1 h-4 w-4 accent-[#0b2ea6]">
+                    <span class="text-sm">
+                        <span class="block font-bold" style="color:#10131a">Pakai poin loyalty</span>
+                        <span id="saldoPoin" class="block text-xs" style="color:rgba(16,19,26,.6)">Kamu punya {{ number_format($poinSaya, 0, ',', '.') }} poin</span>
+                    </span>
+                </label>
+            </div>
+
+            <div class="flex flex-col gap-2 rounded-xl sticker px-4 py-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm" style="color:rgba(16,19,26,.7)">Subtotal</span>
+                    <span id="subtotal" class="text-sm font-semibold" style="color:#10131a">Rp {{ number_format($unit->price_per_hour * 2, 0, ',', '.') }}</span>
+                </div>
+                <div id="diskonRow" class="hidden items-center justify-between">
+                    <span class="text-sm" style="color:rgba(16,19,26,.7)">Poin dipakai</span>
+                    <span id="diskon" class="text-sm font-bold" style="color:#0a7a3d">- 0 poin</span>
+                </div>
+                <div class="flex items-center justify-between border-t-2 border-dashed pt-2" style="border-color:rgba(16,19,26,.2)">
+                    <span class="text-sm font-semibold" style="color:rgba(16,19,26,.7)">Total bayar</span>
+                    <span id="total" class="text-xl font-extrabold" style="color:#0b2ea6">Rp {{ number_format($unit->price_per_hour * 2, 0, ',', '.') }}</span>
+                </div>
             </div>
 
             <button type="submit"
@@ -100,13 +124,44 @@
 <script>
     (function () {
         const harga = {{ (int) $unit->price_per_hour }};
+        const rupiahPerPoin = {{ \App\Models\Booking::RUPIAH_PER_POIN }};
+        const poinSaya = {{ $poinSaya ?? 0 }};
         const durasi = document.getElementById('durasi');
-        const total = document.getElementById('total');
+        const pakai = document.getElementById('pakai_poin');
+        const saldoEl = document.getElementById('saldoPoin');
+        const subtotalEl = document.getElementById('subtotal');
+        const diskonRow = document.getElementById('diskonRow');
+        const diskonEl = document.getElementById('diskon');
+        const totalEl = document.getElementById('total');
+        const rp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+        const angka = (n) => n.toLocaleString('id-ID');
+
         const update = () => {
-            const rp = harga * parseInt(durasi.value || '0', 10);
-            total.textContent = 'Rp ' + rp.toLocaleString('id-ID');
+            const subtotal = harga * parseInt(durasi.value || '0', 10);
+            let diskon = 0;
+            let poinTerpakai = 0;
+            if (pakai && pakai.checked && poinSaya > 0) {
+                // Poin langsung dipotong: pakai sebanyak yang dibutuhkan, maksimal sebesar subtotal.
+                poinTerpakai = Math.min(poinSaya, Math.ceil(subtotal / rupiahPerPoin));
+                diskon = Math.min(poinTerpakai * rupiahPerPoin, subtotal);
+                poinTerpakai = Math.ceil(diskon / rupiahPerPoin);
+            }
+            const aktif = diskon > 0;
+
+            // Subtotal dicoret saat poin dipakai, lalu poin dipakai tampil di bawahnya.
+            subtotalEl.style.textDecoration = aktif ? 'line-through' : 'none';
+            subtotalEl.style.opacity = aktif ? '0.55' : '1';
+            subtotalEl.textContent = rp(subtotal);
+
+            diskonRow.classList.toggle('hidden', !aktif);
+            diskonRow.classList.toggle('flex', aktif);
+            diskonEl.textContent = '- ' + angka(poinTerpakai) + ' poin (' + rp(diskon) + ')';
+
+            totalEl.textContent = rp(subtotal - diskon);
+            saldoEl.textContent = 'Kamu punya ' + angka(poinSaya - poinTerpakai) + ' poin';
         };
         durasi.addEventListener('change', update);
+        if (pakai) pakai.addEventListener('change', update);
         update();
     })();
 </script>

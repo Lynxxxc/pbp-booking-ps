@@ -8,10 +8,27 @@ use Illuminate\Support\Str;
 
 class AdminMenuController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        // Filter kategori: ?kategori=food | ?kategori=drink | (kosong = semua)
+        $kategori = $request->query('kategori');
+        if (!in_array($kategori, ['food', 'drink'], true)) {
+            $kategori = null;
+        }
+
+        $query = Menu::orderBy('name');
+        if ($kategori) {
+            $query->where('category', $kategori);
+        }
+
         return view('admin.menu.index', [
-            'menus' => Menu::orderBy('name')->get(),
+            'menus' => $query->get(),
+            'kategori' => $kategori,
+            'jumlah' => [
+                'semua' => Menu::count(),
+                'food' => Menu::where('category', 'food')->count(),
+                'drink' => Menu::where('category', 'drink')->count(),
+            ],
         ]);
     }
 

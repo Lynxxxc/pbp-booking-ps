@@ -35,6 +35,7 @@ Route::middleware(['auth', 'role:pengguna'])->group(function () {
     Route::get('/booking/{unit}', [BookingController::class, 'create'])->name('booking.create');
     Route::post('/booking/{unit}', [BookingController::class, 'store'])->name('booking.store');
     Route::get('/booking-saya', [BookingController::class, 'saya'])->name('booking.saya');
+    Route::get('/poin-saya', [DashboardController::class, 'riwayatPoin'])->name('poin.saya');
     Route::post('/booking/{booking}/batal', [BookingController::class, 'batal'])->name('booking.batal');
 });
 
