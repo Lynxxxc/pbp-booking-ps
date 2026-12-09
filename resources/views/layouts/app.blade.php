@@ -68,6 +68,16 @@
             border: 3px solid #10131a !important; box-shadow: 4px 4px 0 #10131a !important;
         }
         .hover\:bg-pink-400:hover { background-color: #ff6a4d !important; }
+        .bg-sky-500 {
+            background-color: #54c8ff !important; color: #10131a !important;
+            border: 3px solid #10131a !important; box-shadow: 4px 4px 0 #10131a !important;
+        }
+        .hover\:bg-sky-400:hover { background-color: #7cd6ff !important; }
+        .bg-emerald-500 {
+            background-color: #5ce8b5 !important; color: #10131a !important;
+            border: 3px solid #10131a !important; box-shadow: 4px 4px 0 #10131a !important;
+        }
+        .hover\:bg-emerald-400:hover { background-color: #84efc6 !important; }
         .sticker .text-white, .sticker .text-white\/90 { color: #10131a !important; }
         .sticker .text-white\/80, .sticker .text-white\/75, .sticker .text-white\/70,
         .sticker .text-white\/60, .sticker .text-white\/50, .sticker .text-white\/45,
