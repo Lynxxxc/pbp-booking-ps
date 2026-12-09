@@ -99,19 +99,17 @@
     #site-header.is-compact #nav-chip { transform: scale(.9); }
     #site-header.is-compact #nav-brand-wrap { max-width: 0; opacity: 0; }
     #site-header.is-compact #nav-links-wrap {
-      max-width: 0; opacity: 0; padding-left: 0; padding-right: 0; pointer-events: none;
+      display: none;
     }
-    /* ===== Navbar di HP: satu baris bila muat, turun ke baris kedua bila tidak ===== */
+    /* ===== Navbar di HP: tetap satu baris. Tentang & Cara Sewa memang
+       disembunyikan markup di layar kecil; kalau tetap sempit, daftar link
+       bergeser ke samping (overflow-x-auto bawaan ul), BUKAN turun baris. ===== */
     @media (max-width: 639px) {
         #nav-brand-wrap { max-width: 0; opacity: 0; }
-        #nav-pill { flex-wrap: wrap; justify-content: space-between; row-gap: .25rem; padding-top: .25rem; padding-bottom: .25rem; }
-        #nav-links-wrap { flex: 0 1 auto; margin-left: auto; width: auto; max-width: none; padding: .125rem .25rem .25rem .125rem; }
-        #nav-links-wrap nav { flex-wrap: wrap; justify-content: flex-end; gap: .25rem; }
-        #nav-links-wrap ul { flex-wrap: wrap; justify-content: flex-end; overflow: visible; gap: .125rem; }
+        #nav-pill { flex-wrap: nowrap; justify-content: space-between; padding-top: .25rem; padding-bottom: .25rem; }
+        #nav-links-wrap { flex: 1 1 auto; margin-left: auto; width: auto; max-width: none; padding: .125rem .25rem .25rem .125rem; }
         #nav-links-wrap ul a { padding-left: .5rem; padding-right: .5rem; font-size: .75rem; }
-        #nav-links-wrap li.hidden { display: block !important; }
-        #site-header.is-compact #nav-pill { flex-wrap: nowrap; padding-top: .375rem; padding-bottom: .375rem; }
-        #site-header.is-compact #nav-links-wrap { flex: 0 0 auto; width: auto; max-width: 0; margin-left: 0; }
+        #site-header.is-compact #nav-pill { padding-top: .375rem; padding-bottom: .375rem; }
     }
 </style>
 </head>
