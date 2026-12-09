@@ -108,7 +108,7 @@
         #nav-logo { transition: gap .45s cubic-bezier(.2,.8,.2,1); }
         #nav-chip { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
         #nav-brand-wrap {
-            overflow: hidden; max-width: 14rem; opacity: 1;
+            overflow: hidden; max-width: 17rem; opacity: 1;
             transition: max-width .45s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
         }
         #nav-links-wrap {
