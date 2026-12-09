@@ -92,6 +92,12 @@
                 </div>
             </div>
 
+            <div class="text-right">
+                <a href="{{ route('password.request') }}" class="text-xs font-semibold text-pink-300 hover:underline">
+                    Lupa password?
+                </a>
+            </div>
+
             <button type="submit"
                     class="mt-2 w-full rounded-xl bg-pink-500 px-5 py-3.5 text-base font-bold text-white transition hover:-translate-y-0.5 hover:bg-pink-400 active:scale-[0.99]">
                 Login
