@@ -598,10 +598,10 @@
     </div>
   </section>
 
-  <footer class="relative z-10 border-t-2 border-white/15 py-10 text-center">
+  {{-- <footer class="relative z-10 border-t-2 border-white/15 py-10 text-center">
     <div class="font-display text-xl font-extrabold uppercase tracking-wide text-white">Save Point <span class="text-[#ffd21f]">PlayStation</span></div>
     <p class="mt-3 text-sm font-medium text-white/55">© 2026 Save Point PlayStation — Rental PS4 &amp; PS5 per jam.</p>
-  </footer>
+  </footer> --}}
 
   {{-- CHATBOT — tombol robot 2D gaya game di pojok kanan bawah + jendela chat. --}}
   <button type="button"
@@ -681,7 +681,8 @@
   @endphp
 
   <script>
-    // Chatbot berbasis kata kunci (sisi browser, bukan AI). Jawaban bisa diedit di array `topics`.
+    // Chatbot AI (Gemini) lewat endpoint /chatbot. Kalau AI tidak aktif atau
+    // tidak terjangkau, jawaban otomatis kembali ke kata kunci di array `topics`.
     (function () {
       var toggle = document.getElementById('chatbotToggle');
       var panel = document.getElementById('chatbotPanel');
@@ -716,6 +717,7 @@
         bubble.textContent = text;
         messages.appendChild(bubble);
         messages.scrollTop = messages.scrollHeight;
+        return bubble;
       }
 
       function botSay(text) { setTimeout(function () { addMessage(text, 'bot'); }, 350); }
@@ -730,6 +732,38 @@
         return fallback;
       }
 
+      // Riwayat percakapan dikirim ke backend supaya AI ingat konteks.
+      var history = [];
+
+      function askBot(text) {
+        var past = history.slice(-6);
+        history.push({ role: 'user', text: text });
+        var typing = addMessage('Bot sedang mengetik...', 'bot');
+        var tokenMeta = document.querySelector('meta[name="csrf-token"]');
+        fetch('/chatbot', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': tokenMeta ? tokenMeta.getAttribute('content') : ''
+          },
+          body: JSON.stringify({ message: text, history: past })
+        }).then(function (res) {
+          if (!res.ok) throw new Error('ai_off');
+          return res.json();
+        }).then(function (data) {
+          typing.remove();
+          var reply = (data && data.reply) ? data.reply : answerFor(text);
+          history.push({ role: 'bot', text: reply });
+          addMessage(reply, 'bot');
+        }).catch(function () {
+          typing.remove();
+          var reply = answerFor(text);
+          history.push({ role: 'bot', text: reply });
+          botSay(reply);
+        });
+      }
+
       topics.forEach(function (t) {
         var chipBtn = document.createElement('button');
         chipBtn.type = 'button';
@@ -737,7 +771,7 @@
         chipBtn.className = 'rounded-full border-2 border-[#10131a] bg-white px-3 py-1 text-xs font-extrabold text-[#10131a] transition hover:bg-[#ffd21f]';
         chipBtn.addEventListener('click', function () {
           addMessage(t.label, 'user');
-          botSay(t.answer);
+          askBot(t.label);
         });
         quick.appendChild(chipBtn);
       });
@@ -768,7 +802,7 @@
         if (!text) return;
         addMessage(text, 'user');
         input.value = '';
-        botSay(answerFor(text));
+        askBot(text);
       });
     })();
   </script>

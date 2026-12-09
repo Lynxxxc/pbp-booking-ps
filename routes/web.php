@@ -4,12 +4,17 @@ use App\Http\Controllers\AdminMenuController;
 use App\Http\Controllers\MenuOrderController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PegawaiBookingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::post('/chatbot', [ChatbotController::class, 'chat'])
+    ->middleware('throttle:20,1')
+    ->name('chatbot');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
