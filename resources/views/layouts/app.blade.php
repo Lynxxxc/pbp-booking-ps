@@ -94,7 +94,7 @@
         .sticker input, .sticker select, .sticker textarea { color: #10131a; }
 
         /* ===== Navbar floating pill ===== */
-        #site-header { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        #site-header { display: flex; justify-content: center; }
         #nav-pill {
             width: 100%; max-width: 80rem; gap: .5rem; will-change: width;
             transition:
@@ -140,26 +140,16 @@
         #site-header.is-compact #nav-action-wrap {
             max-width: 0; max-height: 0; opacity: 0; padding: 0; margin: 0; pointer-events: none;
         }
-        #site-header.is-compact #nav-burger { display: none; }
-
-        /* ===== Menu hamburger (tombolnya hanya tampil di HP) ===== */
-        #nav-burger { display: none; }
-        #nav-mobile-panel {
-            display: none; width: 100%; max-width: 80rem; margin-top: .5rem;
-            background: #fff; border: 2px solid #10131a; border-radius: 1.25rem;
-            box-shadow: 6px 6px 0 rgba(16, 19, 26, .9); padding: .5rem;
-        }
-        #nav-mobile-panel a {
-            display: block; padding: .75rem 1rem; border-radius: .75rem;
-            font-weight: 700; color: #10131a; font-size: .9375rem;
-        }
-        #nav-mobile-panel a:hover { background: rgba(255, 210, 31, .35); }
+        /* ===== Tab bar bawah khusus HP: navigasi ikon ala aplikasi ===== */
+        #mobile-tabbar { display: none; }
+        #mobile-tabbar .tab-item { color: #10131a; }
+        #mobile-tabbar .tab-active { background: #ffd21f; }
 
         /* ===== Navbar di HP: brand tampil "Save Point" saja (PlayStation
            sembunyi), tombol diperbesar dari .6rem ke .75rem, chip ukuran
-           penuh. Daftar link diganti menu hamburger (garis 3) karena brand +
-           3 link + tombol Keluar tidak muat satu baris di lebar HP — link
-           selalu terpotong. Panel menu turun di bawah pill. ===== */
+           penuh. Daftar link pindah ke tab bar bawah (ikon + label ala
+           aplikasi) karena brand + 3 link + tombol Keluar tidak muat satu
+           baris di lebar HP — link selalu terpotong. ===== */
         @media (max-width: 639px) {
             #nav-brand-wrap { max-width: 10rem; opacity: 1; }
             #nav-brand-ps { display: none; }
@@ -167,8 +157,8 @@
             #nav-pill { flex-wrap: nowrap; justify-content: space-between; gap: .25rem; padding: .25rem; }
             #nav-logo { gap: .375rem; padding-left: .25rem; flex-shrink: 0; }
             #nav-links-wrap { display: none; }
-            #nav-burger { display: inline-flex; margin-left: auto; }
-            #site-header.nav-panel-open #nav-mobile-panel { display: block; }
+            #mobile-tabbar { display: block; }
+            main { padding-bottom: 6.25rem; }
             #nav-action-wrap { flex-shrink: 0; max-width: 7rem; padding: .125rem .25rem .25rem .125rem; }
             #nav-action-wrap .btn-hard { padding: .375rem .875rem; font-size: .75rem; }
             #site-header.is-compact #nav-pill { width: 3.5rem; max-width: 3.5rem; padding: .375rem; }
@@ -249,13 +239,6 @@
                 </nav>
             </div>
 
-            <button id="nav-burger" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
-                    class="h-10 w-10 shrink-0 items-center justify-center rounded-full text-white transition hover:bg-white/15">
-                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
-                </svg>
-            </button>
-
             <div id="nav-action-wrap" class="flex shrink-0 items-center">
                 @auth
                     <form method="POST" action="{{ route('logout') }}" data-loading="SAMPAI JUMPA..." class="inline">
@@ -268,30 +251,80 @@
             </div>
         </div>
 
-        <div id="nav-mobile-panel">
-            <ul>
-                <li><a href="{{ route('home') }}" data-goto>Beranda</a></li>
-                @auth
-                    @if (auth()->user()->role === 'admin')
-                        <li><a href="{{ route('dashboard.admin') }}">Dashboard</a></li>
-                        <li><a href="{{ route('pegawai.booking') }}">Kelola Booking</a></li>
-                    @elseif (auth()->user()->role === 'pegawai')
-                        <li><a href="{{ route('dashboard.pegawai') }}">Dashboard</a></li>
-                        <li><a href="{{ route('pegawai.booking') }}">Kelola Booking</a></li>
-                    @else
-                        <li><a href="{{ route('dashboard.pengguna') }}">Dashboard</a></li>
-                        <li><a href="{{ route('booking.saya') }}">Booking Saya</a></li>
-                    @endif
-                @else
-                    <li><a href="{{ route('login') }}" data-goto>Masuk</a></li>
-                @endauth
-            </ul>
-        </div>
     </header>
 
     <main class="relative z-10 flex-1 pt-28 sm:pt-32">
         @yield('content')
     </main>
+
+    {{-- Tab bar bawah khusus HP: navigasi ikon + label ala aplikasi --}}
+    <nav id="mobile-tabbar" class="fixed inset-x-0 bottom-0 z-40 px-3" style="padding-bottom: calc(.75rem + env(safe-area-inset-bottom));">
+        <div class="mx-auto flex max-w-md items-stretch gap-1 rounded-full border-2 border-[#10131a] bg-white p-1.5 shadow-[5px_5px_0_rgba(16,19,26,0.9)]">
+            <a href="{{ route('home') }}" data-goto
+               class="tab-item {{ request()->routeIs('home', 'landing') ? 'tab-active' : '' }} flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75" />
+                </svg>
+                <span class="text-[10px] font-bold leading-none">Beranda</span>
+            </a>
+            @auth
+                @if (auth()->user()->role === 'admin')
+                    <a href="{{ route('dashboard.admin') }}"
+                       class="tab-item {{ request()->routeIs('dashboard.*') ? 'tab-active' : '' }} flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                        </svg>
+                        <span class="text-[10px] font-bold leading-none">Dashboard</span>
+                    </a>
+                    <a href="{{ route('pegawai.booking') }}"
+                       class="tab-item {{ request()->routeIs('pegawai.booking') ? 'tab-active' : '' }} flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 4.5H7.5A1.5 1.5 0 006 6v13.5A1.5 1.5 0 007.5 21h9A1.5 1.5 0 0018 19.5V6a1.5 1.5 0 00-1.5-1.5H15m-6 0a3 3 0 016 0m-6 0a3 3 0 003 3 3 3 0 003-3m-9.75 6.75h7.5M9.75 15h4.5" />
+                        </svg>
+                        <span class="text-[10px] font-bold leading-none">Kelola</span>
+                    </a>
+                @elseif (auth()->user()->role === 'pegawai')
+                    <a href="{{ route('dashboard.pegawai') }}"
+                       class="tab-item {{ request()->routeIs('dashboard.*') ? 'tab-active' : '' }} flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                        </svg>
+                        <span class="text-[10px] font-bold leading-none">Dashboard</span>
+                    </a>
+                    <a href="{{ route('pegawai.booking') }}"
+                       class="tab-item {{ request()->routeIs('pegawai.booking') ? 'tab-active' : '' }} flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 4.5H7.5A1.5 1.5 0 006 6v13.5A1.5 1.5 0 007.5 21h9A1.5 1.5 0 0018 19.5V6a1.5 1.5 0 00-1.5-1.5H15m-6 0a3 3 0 016 0m-6 0a3 3 0 003 3 3 3 0 003-3m-9.75 6.75h7.5M9.75 15h4.5" />
+                        </svg>
+                        <span class="text-[10px] font-bold leading-none">Kelola</span>
+                    </a>
+                @else
+                    <a href="{{ route('dashboard.pengguna') }}"
+                       class="tab-item {{ request()->routeIs('dashboard.*') ? 'tab-active' : '' }} flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                        </svg>
+                        <span class="text-[10px] font-bold leading-none">Dashboard</span>
+                    </a>
+                    <a href="{{ route('booking.saya') }}"
+                       class="tab-item {{ request()->routeIs('booking.*') ? 'tab-active' : '' }} flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 010 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 010-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375z" />
+                        </svg>
+                        <span class="text-[10px] font-bold leading-none">Booking</span>
+                    </a>
+                @endif
+            @else
+                <a href="{{ route('login') }}" data-goto
+                   class="tab-item {{ request()->routeIs('login', 'register') ? 'tab-active' : '' }} flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                    </svg>
+                    <span class="text-[10px] font-bold leading-none">Masuk</span>
+                </a>
+            @endauth
+        </div>
+    </nav>
 
 
     <script>
@@ -335,26 +368,7 @@
             if (!siteHeader) return;
 
             var isCompact = function () { return siteHeader.classList.contains('is-compact'); };
-
-            // ===== Menu hamburger (HP) =====
-            var navBurger = document.getElementById('nav-burger');
-            var closePanel = function () {
-                siteHeader.classList.remove('nav-panel-open');
-                if (navBurger) navBurger.setAttribute('aria-expanded', 'false');
-            };
-            if (navBurger) {
-                navBurger.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    var open = siteHeader.classList.toggle('nav-panel-open');
-                    navBurger.setAttribute('aria-expanded', open ? 'true' : 'false');
-                });
-            }
-            document.addEventListener('click', function (e) {
-                if (!siteHeader.contains(e.target)) closePanel();
-            });
-
             var setCompact = function (on) {
-                if (on) closePanel();
                 if (isCompact() !== on) siteHeader.classList.toggle('is-compact', on);
             };
 
