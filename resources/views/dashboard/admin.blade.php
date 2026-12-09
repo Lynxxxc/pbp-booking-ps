@@ -53,7 +53,7 @@
         </div>
 
         {{-- ============ KARTU STATISTIK ============ --}}
-        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div class="rounded-2xl sticker p-5 backdrop-blur">
                 <p class="text-sm text-slate-400">Total Pesanan</p>
                 <p class="mt-2 text-4xl font-extrabold text-pink-300">{{ number_format($stats['total']) }}</p>
@@ -79,7 +79,7 @@
             </div>
         </div>
 
-        <div class="mt-8 grid gap-6 lg:grid-cols-3">
+        <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
 
             {{-- ============ PESANAN TERBARU ============ --}}
             <div class="rounded-2xl sticker backdrop-blur lg:col-span-2">
@@ -179,7 +179,7 @@
         </div>
 
         {{-- ============ AKSI CEPAT ============ --}}
-        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ([
                 ['route' => 'admin.orders.index', 'icon' => '📋', 'title' => 'Kelola Pesanan',  'desc' => 'Konfirmasi & update status'],
                 ['route' => 'admin.units.index',  'icon' => '🎮', 'title' => 'Kelola Unit',     'desc' => 'Tambah & atur ketersediaan'],

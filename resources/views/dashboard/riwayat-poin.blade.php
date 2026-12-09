@@ -13,7 +13,7 @@
     <h1 class="mt-1 text-3xl font-extrabold text-white">Poin Loyalty</h1>
     <p class="mt-1 text-sm text-slate-400">Poin yang kamu dapat dan pakai dari setiap penyewaan.</p>
 
-    <div class="mt-8 grid gap-4 sm:grid-cols-2">
+    <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div class="rounded-2xl sticker p-6">
             <p class="text-sm text-slate-500">Poin saat ini</p>
             <p class="mt-2 text-4xl font-extrabold" style="color:#0b2ea6">{{ number_format($user->poin ?? 0, 0, ',', '.') }}</p>

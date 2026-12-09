@@ -253,7 +253,7 @@
 
     </header>
 
-    <main class="relative z-10 flex-1 pt-28 sm:pt-32">
+    <main class="relative z-10 flex-1 pt-24 sm:pt-32">
         @yield('content')
     </main>
 

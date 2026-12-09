@@ -29,7 +29,7 @@
         </div>
 
         {{-- ============ KARTU ============ --}}
-        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div class="rounded-2xl sticker p-6 backdrop-blur">
                 <p class="text-sm text-slate-400">Poin Loyalty</p>
                 <p class="mt-2 text-4xl font-extrabold text-pink-300">{{ number_format($user->poin ?? 0) }}</p>

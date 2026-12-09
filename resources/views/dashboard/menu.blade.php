@@ -51,7 +51,7 @@
         @endif
 
         {{-- ============ DAFTAR MENU (dari database) ============ --}}
-        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @forelse ($menus as $m)
                 <div class="flex flex-col rounded-2xl sticker p-6 backdrop-blur">
                     <div class="flex items-start gap-4">

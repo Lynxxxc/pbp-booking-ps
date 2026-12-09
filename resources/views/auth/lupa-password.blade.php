@@ -3,7 +3,7 @@
 @section('title', 'Lupa Password - Save Point PlayStation')
 
 @section('content')
-<section class="mx-auto max-w-md px-4 py-12">
+<section class="mx-auto max-w-md px-4 pb-12 pt-6 sm:py-12">
     <a href="{{ route('login') }}"
        data-goto
        class="mb-6 inline-flex items-center gap-2 text-sm text-white/75 transition hover:text-pink-300">
