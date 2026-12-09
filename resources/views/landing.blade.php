@@ -64,7 +64,56 @@
     }
     #chatbotToggle:not(.is-open) #chatbotRobot { animation: botBob 2.4s ease-in-out infinite; }
     #chatbotMessages { scrollbar-width: thin; }
-  </style>
+  
+    /* ===== Navbar floating pill ===== */
+    #site-header { display: flex; justify-content: center; }
+    #nav-pill {
+      width: 100%; max-width: 80rem; gap: .5rem; will-change: width;
+      transition:
+        width .55s cubic-bezier(.22,1,.36,1),
+        max-width .55s cubic-bezier(.22,1,.36,1),
+        padding .55s cubic-bezier(.22,1,.36,1),
+        gap .55s cubic-bezier(.22,1,.36,1),
+        background-color .55s ease,
+        box-shadow .55s ease;
+    }
+    #nav-logo { transition: gap .55s cubic-bezier(.22,1,.36,1); }
+    #nav-chip { transition: transform .55s cubic-bezier(.22,1,.36,1); }
+    #nav-brand-wrap {
+      overflow: hidden; max-width: 22rem; opacity: 1;
+      transition: max-width .55s cubic-bezier(.22,1,.36,1), opacity .25s ease;
+    }
+    #nav-links-wrap {
+      overflow: hidden; max-width: 70rem; opacity: 1;
+      padding: .25rem .5rem .375rem .25rem;
+      transition: max-width .55s cubic-bezier(.22,1,.36,1), opacity .25s ease, padding .55s cubic-bezier(.22,1,.36,1);
+    }
+    /* Mode kecil: pill menjadi lingkaran berisi logo */
+    #site-header.is-compact #nav-pill {
+      width: 3.5rem; max-width: 3.5rem; gap: 0;
+      padding: .375rem; justify-content: center; cursor: pointer;
+      background-color: rgba(11, 46, 166, 0.9);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3);
+    }
+    #site-header.is-compact #nav-logo { gap: 0; padding-left: 0; }
+    #site-header.is-compact #nav-chip { transform: scale(.9); }
+    #site-header.is-compact #nav-brand-wrap { max-width: 0; opacity: 0; }
+    #site-header.is-compact #nav-links-wrap {
+      max-width: 0; opacity: 0; padding-left: 0; padding-right: 0; pointer-events: none;
+    }
+    /* ===== Navbar di HP: satu baris bila muat, turun ke baris kedua bila tidak ===== */
+    @media (max-width: 639px) {
+        #nav-brand-wrap { max-width: 0; opacity: 0; }
+        #nav-pill { flex-wrap: wrap; justify-content: space-between; row-gap: .25rem; padding-top: .25rem; padding-bottom: .25rem; }
+        #nav-links-wrap { flex: 0 1 auto; margin-left: auto; width: auto; max-width: none; padding: .125rem .25rem .25rem .125rem; }
+        #nav-links-wrap nav { flex-wrap: wrap; justify-content: flex-end; gap: .25rem; }
+        #nav-links-wrap ul { flex-wrap: wrap; justify-content: flex-end; overflow: visible; gap: .125rem; }
+        #nav-links-wrap ul a { padding-left: .5rem; padding-right: .5rem; font-size: .75rem; }
+        #nav-links-wrap li.hidden { display: block !important; }
+        #site-header.is-compact #nav-pill { flex-wrap: nowrap; padding-top: .375rem; padding-bottom: .375rem; }
+        #site-header.is-compact #nav-links-wrap { flex: 0 0 auto; width: auto; max-width: 0; margin-left: 0; }
+    }
+</style>
 </head>
 
 <body class="min-h-screen font-sans text-white antialiased overflow-x-hidden">
@@ -83,34 +132,38 @@
     </div>
   </div>
 
-  {{-- NAVBAR — pola tiffin: logo berbintang + pil menu transparan + tombol merah. --}}
-  <header class="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3">
-      <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-        <span class="chip flex h-10 w-10 items-center justify-center rounded-full bg-[#ffd21f] text-lg font-black text-[#10131a]">✦</span>
-        <span class="font-display text-lg font-extrabold uppercase leading-none tracking-tight text-white sm:text-xl">
-          Save Point <span class="text-[#ffd21f]">PlayStation</span>
+  {{-- NAVBAR — floating pill. Scroll ke bawah: mengecil jadi logo. Klik pill: melebar lagi. --}}
+  <header id="site-header" class="fixed inset-x-0 top-0 z-40 flex justify-center px-4 pt-4 sm:px-6">
+    <div id="nav-pill" class="flex w-full max-w-7xl items-center justify-between gap-2 rounded-full border-2 border-white/25 bg-[#0b2ea6]/60 py-1.5 pl-2 pr-2 shadow-[0_10px_30px_rgba(0,0,0,0.25)] backdrop-blur-md">
+      <a id="nav-logo" href="{{ route('home') }}" class="flex shrink-0 items-center gap-2.5 pl-1">
+        <span id="nav-chip" class="chip flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ffd21f] text-lg font-black text-[#10131a]">✦</span>
+        <span id="nav-brand-wrap">
+          <span class="block whitespace-nowrap font-display text-sm font-extrabold uppercase leading-none tracking-tight text-white sm:text-xl">
+            Save Point <span class="text-[#ffd21f]">PlayStation</span>
+          </span>
         </span>
       </a>
 
-      <nav class="flex items-center gap-2 sm:gap-3">
-        <ul class="flex items-center gap-1 overflow-x-auto whitespace-nowrap rounded-full border border-white/25 bg-white/10 p-1.5 text-sm font-semibold backdrop-blur" style="scrollbar-width:none">
-          <li><a href="{{ route('home') }}" class="block rounded-full bg-white px-4 py-1.5 font-bold text-[#10131a]">Beranda</a></li>
-          <li class="hidden sm:block"><a href="#tentang" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Tentang</a></li>
-          <li><a href="#paket" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Paket</a></li>
-          <li class="hidden sm:block"><a href="#cara-sewa" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Cara Sewa</a></li>
-          <li>
-            @auth
-              <a href="{{ route(auth()->user()->role === 'admin' ? 'dashboard.admin' : (auth()->user()->role === 'pegawai' ? 'dashboard.pegawai' : 'dashboard.pengguna')) }}" data-goto
-                 class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Dashboard</a>
-            @else
-              <a href="{{ route('login') }}" data-goto
-                 class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Login</a>
-            @endauth
-          </li>
-        </ul>
-        <a href="#paket" class="btn-hard hidden rounded-full bg-[#ff4b2e] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-white md:block">Booking</a>
-      </nav>
+      <div id="nav-links-wrap" class="flex min-w-0 flex-1 items-center justify-end gap-2">
+        <nav class="flex min-w-0 flex-1 items-center justify-end gap-2 sm:gap-3">
+          <ul class="flex min-w-0 items-center gap-1 overflow-x-auto whitespace-nowrap text-sm font-semibold" style="scrollbar-width:none">
+            <li><a href="{{ route('home') }}" class="block rounded-full bg-white px-4 py-1.5 font-bold text-[#10131a]">Beranda</a></li>
+            <li class="hidden sm:block"><a href="#tentang" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Tentang</a></li>
+            <li><a href="#paket" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Paket</a></li>
+            <li class="hidden sm:block"><a href="#cara-sewa" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Cara Sewa</a></li>
+            <li>
+              @auth
+                <a href="{{ route(auth()->user()->role === 'admin' ? 'dashboard.admin' : (auth()->user()->role === 'pegawai' ? 'dashboard.pegawai' : 'dashboard.pengguna')) }}" data-goto
+                   class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Dashboard</a>
+              @else
+                <a href="{{ route('login') }}" data-goto
+                   class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Login</a>
+              @endauth
+            </li>
+          </ul>
+          <a href="#paket" class="btn-hard hidden rounded-full bg-[#ff4b2e] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-white md:block">Booking</a>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -598,10 +651,6 @@
     </div>
   </section>
 
-  <footer class="relative z-10 border-t-2 border-white/15 py-10 text-center">
-    <div class="font-display text-xl font-extrabold uppercase tracking-wide text-white">Save Point <span class="text-[#ffd21f]">PlayStation</span></div>
-    <p class="mt-3 text-sm font-medium text-white/55">© 2026 Save Point PlayStation — Rental PS4 &amp; PS5 per jam.</p>
-  </footer>
 
   {{-- CHATBOT — tombol robot 2D gaya game di pojok kanan bawah + jendela chat. --}}
   <button type="button"
@@ -860,6 +909,67 @@
           location.reload();
         }
       }, 30000);
+    })();
+  </script>
+<script>
+    // ===== Navbar floating pill =====
+    (function () {
+      var siteHeader = document.getElementById('site-header');
+      var navPill = document.getElementById('nav-pill');
+      var navLogo = document.getElementById('nav-logo');
+      if (!siteHeader) return;
+
+      var isCompact = function () { return siteHeader.classList.contains('is-compact'); };
+      var setCompact = function (on) {
+        if (isCompact() !== on) siteHeader.classList.toggle('is-compact', on);
+      };
+
+      // Saat kecil, klik logo hanya melebarkan pill. Saat lebar, klik logo pindah ke beranda.
+      navLogo.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (isCompact()) { setCompact(false); return; }
+        showLoader('MEMUAT...');
+        setTimeout(function () { window.location.href = navLogo.href; }, splashSeen ? 0 : 600);
+      });
+
+      // Klik di mana pun pada pill yang kecil akan melebarkannya.
+      navPill.addEventListener('click', function () {
+        if (isCompact()) setCompact(false);
+      });
+
+      // Histeresis: mengecil setelah turun ±40px, melebar setelah naik ±60px.
+      // Gerakan kecil tidak membuat pill bolak-balik sehingga transisi lebih halus.
+      var getY = function () {
+        return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      };
+      var lastY = getY();
+      var acc = 0;
+      var ticking = false;
+
+      function update() {
+        ticking = false;
+        var y = getY();
+        var d = y - lastY;
+        lastY = y;
+
+        if (y <= 80) { acc = 0; setCompact(false); return; }
+        if (d === 0) return;
+
+        if ((acc > 0) !== (d > 0)) acc = 0;  // arah berubah: mulai hitung ulang
+        acc += d;
+
+        if (acc > 40) setCompact(true);
+        else if (acc < -60) setCompact(false);
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      }, { passive: true });
+
+      update();
     })();
   </script>
 </body>

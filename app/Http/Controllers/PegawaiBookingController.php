@@ -76,14 +76,13 @@ class PegawaiBookingController extends Controller
         PsUnit::whereIn('_id', Booking::bentukId($booking->ps_unit_id))
             ->update(['status' => 'available']);
 
-        // Poin loyalty: 1 poin per Rp10.000 dari total booking, diberikan sekali
-        // saat penyewaan selesai.
-        $poin = intdiv((int) $booking->total_price, 10000);
-        if ($poin > 0) {
-            $user = User::whereIn('_id', Booking::bentukId($booking->user_id))->first();
-            if ($user) {
-                $user->increment('poin', $poin);
-            }
+        // Poin loyalty: acak antara POIN_MIN dan POIN_MAX, diberikan sekali
+        // saat penyewaan selesai. Poin ini bisa dipakai sebagai diskon.
+        $poin = random_int(Booking::POIN_MIN, Booking::POIN_MAX);
+        $user = User::whereIn('_id', Booking::bentukId($booking->user_id))->first();
+        if ($user) {
+            $user->increment('poin', $poin);
+            $booking->update(['poin_didapat' => $poin]);
         }
 
         return back()->with('success', 'Penyewaan selesai. Unit kembali tersedia' . ($poin > 0 ? ", penyewa mendapat {$poin} poin." : '.'));

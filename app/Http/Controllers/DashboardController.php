@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
 use App\Models\Booking;
 use App\Models\Menu;
 use App\Models\MenuOrder;
@@ -30,16 +31,54 @@ class DashboardController extends Controller
         ]);
     }
 
-    public function menu()
+    public function menu(Request $request)
     {
+        // Koleksi minuman_makanan berisi beberapa data ganda (nama sama);
+        // untuk tampilan pengguna cukup satu kartu per nama menu.
+        $semuaMenu = Menu::orderBy('name')->get()->unique('name')->values();
+
+        // Filter kategori: ?kategori=food | ?kategori=drink | (kosong = semua)
+        $kategori = $request->query('kategori');
+        if (! in_array($kategori, ['food', 'drink'], true)) {
+            $kategori = null;
+        }
+
+        $menus = $kategori
+            ? $semuaMenu->where('category', $kategori)->values()
+            : $semuaMenu;
+
         return view('dashboard.menu', [
-            // Koleksi minuman_makanan berisi beberapa data ganda (nama sama);
-            // untuk tampilan pengguna cukup satu kartu per nama menu.
-            'menus' => Menu::orderBy('name')->get()->unique('name')->values(),
+            'menus' => $menus,
+            'kategori' => $kategori,
+            'jumlah' => [
+                'semua' => $semuaMenu->count(),
+                'food' => $semuaMenu->where('category', 'food')->count(),
+                'drink' => $semuaMenu->where('category', 'drink')->count(),
+            ],
             'pesananSaya' => MenuOrder::where('user_id', (string) auth()->user()->_id)
                 ->orderByDesc('created_at')
                 ->limit(10)
                 ->get(),
+        ]);
+    }
+
+    public function riwayatPoin()
+    {
+        $user = auth()->user();
+
+        // Semua booking yang memberi poin atau memakai poin, terbaru dulu.
+        $riwayat = Booking::whereIn('user_id', Booking::bentukId($user->_id))
+            ->orderByDesc('start_time')
+            ->get()
+            ->filter(fn ($b) => (int) ($b->poin_didapat ?? 0) > 0 || (int) ($b->poin_dipakai ?? 0) > 0)
+            ->values();
+
+        $totalDidapat = $riwayat->sum(fn ($b) => (int) ($b->poin_didapat ?? 0));
+
+        return view('dashboard.riwayat-poin', [
+            'user' => $user,
+            'riwayat' => $riwayat,
+            'totalDidapat' => $totalDidapat,
         ]);
     }
 

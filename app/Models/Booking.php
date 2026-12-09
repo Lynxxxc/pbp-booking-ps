@@ -25,7 +25,16 @@ class Booking extends Model
         'end_time',
         'total_price',
         'status',
+        'poin_dipakai',
+        'poin_didapat',
     ];
+
+    /** Poin loyalty: potongan Rp per 1 poin. Poin yang dipakai langsung mengurangi harga. */
+    public const RUPIAH_PER_POIN = 1;
+
+    /** Poin acak yang didapat setiap penyewaan selesai. */
+    public const POIN_MIN = 80;
+    public const POIN_MAX = 120;
 
     /**
      * @return array<string, string>

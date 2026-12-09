@@ -15,10 +15,32 @@
                 </p>
             </div>
 
-            <a href="{{ route('dashboard.pengguna') }}"
-               class="btn-hard rounded-xl bg-white px-4 py-2 text-sm font-extrabold text-[#10131a]">
-                &larr; Kembali ke Dashboard
-            </a>
+            <div class="flex flex-wrap items-center gap-2">
+                @php
+                    // Warna tombol saat AKTIF (diklik). Saat tidak aktif selalu putih.
+                    $kategoriTombol = [
+                        ['key' => null,    'label' => 'Semua',   'count' => $jumlah['semua'], 'warna' => '#ffffff'],
+                        ['key' => 'food',  'label' => 'Makanan', 'count' => $jumlah['food'],  'warna' => '#ffd21f'],
+                        ['key' => 'drink', 'label' => 'Minuman', 'count' => $jumlah['drink'], 'warna' => '#54c8ff'],
+                    ];
+                @endphp
+
+                @foreach ($kategoriTombol as $tombol)
+                    @php $aktif = $kategori === $tombol['key']; @endphp
+                    <a href="{{ route('menu', $tombol['key'] ? ['kategori' => $tombol['key']] : []) }}"
+                       class="btn-hard rounded-xl px-4 py-2 text-sm font-extrabold text-[#10131a]"
+                       style="background: {{ $aktif ? $tombol['warna'] : '#ffffff' }};"
+                       @if ($aktif) aria-current="page" @endif>
+                        {{ $tombol['label'] }}
+                        <span class="ml-1 rounded-md border-2 border-[#10131a] bg-white px-1.5 text-xs">{{ $tombol['count'] }}</span>
+                    </a>
+                @endforeach
+
+                <a href="{{ route('dashboard.pengguna') }}"
+                   class="btn-hard rounded-xl bg-white px-4 py-2 text-sm font-extrabold text-[#10131a]">
+                    &larr; Kembali ke Dashboard
+                </a>
+            </div>
         </div>
 
         @if (session('success'))
@@ -54,7 +76,7 @@
                     <div class="mt-4 flex items-end justify-between gap-3">
                         <div>
                             <p class="text-2xl font-extrabold text-pink-300">
-                                Rp{{ number_format($m->price, 0, ',', '.') }}<span class="text-xs font-medium text-slate-500">/porsi</span>
+                                Rp{{ number_format($m->price, 0, ',', '.') }}<span class="text-xs font-medium text-slate-500">{{ $m->category === 'food' ? '/porsi' : '/minuman' }}</span>
                             </p>
                             <p class="mt-1 text-xs font-semibold text-slate-400">Stok: {{ $m->stock ?? 0 }}</p>
                         </div>
@@ -82,6 +104,7 @@
                 <p class="text-sm text-slate-400">Menu belum tersedia.</p>
             @endforelse
         </div>
+
         {{-- ============ PESANAN SAYA ============ --}}
         @if (($pesananSaya ?? collect())->isNotEmpty())
             <div class="mt-10">

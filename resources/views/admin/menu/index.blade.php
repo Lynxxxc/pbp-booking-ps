@@ -8,13 +8,35 @@
             <div>
                 <p class="text-xs font-semibold uppercase tracking-[0.35em] text-pink-300">Save Point PlayStation</p>
                 <h1 class="mt-1 text-3xl font-extrabold text-white">Kelola Menu</h1>
-                <p class="mt-1 text-sm text-slate-400">Semua isi koleksi <span class="font-mono">minuman_makanan</span> di database ({{ $menus->count() }} data).</p>
+                <p class="mt-1 text-sm text-slate-400">Semua isi koleksi <span class="font-mono">minuman_makanan</span> di database ({{ $jumlah['semua'] }} data).</p>
             </div>
 
-            <a href="{{ route('dashboard.admin') }}"
-               class="btn-hard rounded-xl bg-white px-4 py-2 text-sm font-extrabold text-[#10131a]">
-                &larr; Dashboard Admin
-            </a>
+            <div class="flex flex-wrap items-center gap-2">
+                @php
+                    // Warna tombol saat AKTIF (diklik). Saat tidak aktif selalu putih.
+                    $kategoriTombol = [
+                        ['key' => null,    'label' => 'Semua',   'count' => $jumlah['semua'], 'warna' => '#ffffff'],
+                        ['key' => 'food',  'label' => 'Makanan', 'count' => $jumlah['food'],  'warna' => '#ffd21f'],
+                        ['key' => 'drink', 'label' => 'Minuman', 'count' => $jumlah['drink'], 'warna' => '#54c8ff'],
+                    ];
+                @endphp
+
+                @foreach ($kategoriTombol as $tombol)
+                    @php $aktif = $kategori === $tombol['key']; @endphp
+                    <a href="{{ route('admin.menu.index', $tombol['key'] ? ['kategori' => $tombol['key']] : []) }}"
+                       class="btn-hard rounded-xl px-4 py-2 text-sm font-extrabold text-[#10131a]"
+                       style="background: {{ $aktif ? $tombol['warna'] : '#ffffff' }};"
+                       @if ($aktif) aria-current="page" @endif>
+                        {{ $tombol['label'] }}
+                        <span class="ml-1 rounded-md border-2 border-[#10131a] bg-white px-1.5 text-xs">{{ $tombol['count'] }}</span>
+                    </a>
+                @endforeach
+
+                <a href="{{ route('dashboard.admin') }}"
+                   class="btn-hard rounded-xl bg-white px-4 py-2 text-sm font-extrabold text-[#10131a]">
+                    &larr; Dashboard Admin
+                </a>
+            </div>
         </div>
 
         @if (session('success'))
