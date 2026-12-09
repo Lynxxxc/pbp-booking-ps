@@ -668,35 +668,52 @@
   <nav id="mobile-tabbar" class="fixed inset-x-0 bottom-0 z-40 px-3" style="padding-bottom: calc(.75rem + env(safe-area-inset-bottom));">
       <div class="mx-auto flex max-w-md items-stretch gap-1 rounded-full border-2 border-[#10131a] bg-white p-1.5 shadow-[5px_5px_0_rgba(16,19,26,0.9)]">
           <a href="#beranda"
-             class="tab-item tab-active flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5">
+             class="tab-item tab-active flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5">
               <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75" />
               </svg>
-              <span class="text-[10px] font-bold leading-none">Beranda</span>
+              <span class="whitespace-nowrap text-[10px] font-bold leading-none">Beranda</span>
+          </a>
+          <a href="#tentang"
+             class="tab-item flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+              </svg>
+              <span class="whitespace-nowrap text-[10px] font-bold leading-none">Tentang</span>
           </a>
           <a href="#paket"
-             class="tab-item flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5">
+             class="tab-item flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5">
               <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607l-9.58-9.581A2.25 2.25 0 009.568 3z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z" />
               </svg>
-              <span class="text-[10px] font-bold leading-none">Paket</span>
+              <span class="whitespace-nowrap text-[10px] font-bold leading-none">Paket</span>
+          </a>
+          <a href="#cara-sewa"
+             class="tab-item flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75h11.25M9 12h11.25M9 17.25h11.25" />
+                  <circle cx="4.75" cy="6.75" r="1.15" fill="currentColor" stroke="none" />
+                  <circle cx="4.75" cy="12" r="1.15" fill="currentColor" stroke="none" />
+                  <circle cx="4.75" cy="17.25" r="1.15" fill="currentColor" stroke="none" />
+              </svg>
+              <span class="whitespace-nowrap text-[10px] font-bold leading-none">Cara Sewa</span>
           </a>
           @auth
               <a href="{{ route(auth()->user()->role === 'admin' ? 'dashboard.admin' : (auth()->user()->role === 'pegawai' ? 'dashboard.pegawai' : 'dashboard.pengguna')) }}" data-goto
-                 class="tab-item flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5">
+                 class="tab-item flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5">
                   <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
                   </svg>
-                  <span class="text-[10px] font-bold leading-none">Dashboard</span>
+                  <span class="whitespace-nowrap text-[10px] font-bold leading-none">Dashboard</span>
               </a>
           @else
               <a href="{{ route('login') }}" data-goto
-                 class="tab-item flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5">
+                 class="tab-item flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5">
                   <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                   </svg>
-                  <span class="text-[10px] font-bold leading-none">Masuk</span>
+                  <span class="whitespace-nowrap text-[10px] font-bold leading-none">Masuk</span>
               </a>
           @endauth
       </div>
