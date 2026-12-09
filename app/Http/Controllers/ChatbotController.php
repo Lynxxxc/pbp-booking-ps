@@ -69,13 +69,12 @@ class ChatbotController extends Controller
         try {
             $response = Http::timeout(25)
                 ->withHeaders(['x-goog-api-key' => $apiKey])
-                ->post('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', [
+                ->post('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent', [
                     'system_instruction' => ['parts' => [['text' => $system]]],
                     'contents' => $contents,
                     'generationConfig' => [
                         'temperature' => 0.7,
                         'maxOutputTokens' => 1024,
-                        'thinkingConfig' => ['thinkingBudget' => 0],
                     ],
                 ]);
         } catch (\Throwable $e) {
