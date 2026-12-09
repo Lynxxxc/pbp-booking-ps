@@ -143,16 +143,20 @@
 
         /* ===== Navbar di HP: tetap satu baris ukuran normal — brand tampil
            "Save Point" saja (PlayStation sembunyi), link & tombol diperbesar
-           dari .6rem ke .75rem, chip ukuran penuh. ===== */
+           dari .6rem ke .75rem, chip ukuran penuh. Link Beranda disembunyikan
+           di HP (sudah terwakili logo yang mengarah ke home) supaya Dashboard
+           & Booking Saya tidak terpotong; perataan mulai dari kiri agar link
+           pertama tidak kepotong bila daftar link tetap melebihi lebar. ===== */
         @media (max-width: 639px) {
             #nav-brand-wrap { max-width: 10rem; opacity: 1; }
             #nav-brand-ps { display: none; }
             #nav-brand-wrap > span { font-size: .875rem; }
             #nav-pill { flex-wrap: nowrap; justify-content: space-between; gap: .25rem; padding: .25rem; }
             #nav-logo { gap: .375rem; padding-left: .25rem; flex-shrink: 0; }
-            #nav-links-wrap { flex: 0 1 auto; min-width: 0; justify-content: flex-end; padding: 0; max-width: 17rem; }
-            #nav-links-wrap nav { flex-wrap: nowrap; justify-content: flex-end; }
-            #nav-links-wrap ul { flex-wrap: nowrap; justify-content: flex-end; overflow-x: auto; gap: 0; }
+            #nav-links-wrap { flex: 0 1 auto; min-width: 0; justify-content: flex-start; padding: 0; max-width: 17rem; }
+            #nav-links-wrap nav { flex-wrap: nowrap; justify-content: flex-start; }
+            #nav-links-wrap ul { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: 0; }
+            #nav-links-wrap li.nav-beranda { display: none; }
             #nav-links-wrap ul a { padding: .375rem .5rem; font-size: .75rem; }
             #nav-links-wrap li.hidden { display: block !important; }
             #nav-action-wrap { flex-shrink: 0; max-width: 7rem; padding: .125rem .25rem .25rem .125rem; }
@@ -216,7 +220,7 @@
             <div id="nav-links-wrap" class="flex min-w-0 items-center">
                 <nav class="flex min-w-0 items-center">
                     <ul class="flex items-center gap-1 overflow-x-auto whitespace-nowrap text-sm font-semibold" style="scrollbar-width:none">
-                        <li><a href="{{ route('home') }}" data-goto class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Beranda</a></li>
+                        <li class="nav-beranda"><a href="{{ route('home') }}" data-goto class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Beranda</a></li>
                         @auth
                             @if (auth()->user()->role === 'admin')
                                 <li><a href="{{ route('dashboard.admin') }}" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Dashboard</a></li>
