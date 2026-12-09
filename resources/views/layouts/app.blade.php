@@ -141,19 +141,22 @@
             max-width: 0; max-height: 0; opacity: 0; padding: 0; margin: 0; pointer-events: none;
         }
 
-        /* ===== Navbar di HP: satu baris; semua transisi memakai nilai angka agar bisa dianimasikan ===== */
+        /* ===== Navbar di HP: tetap satu baris ukuran normal — brand tampil
+           "Save Point" saja (PlayStation sembunyi), link & tombol diperbesar
+           dari .6rem ke .75rem, chip ukuran penuh. ===== */
         @media (max-width: 639px) {
-            #nav-brand-wrap { max-width: 0; opacity: 0; }
+            #nav-brand-wrap { max-width: 10rem; opacity: 1; }
+            #nav-brand-ps { display: none; }
+            #nav-brand-wrap > span { font-size: .875rem; }
             #nav-pill { flex-wrap: nowrap; justify-content: space-between; gap: .25rem; padding: .25rem; }
-            #nav-logo { gap: 0; padding-left: .25rem; flex-shrink: 0; }
-            #nav-chip { width: 2rem; height: 2rem; font-size: .8rem; }
-            #nav-links-wrap { flex: 0 1 auto; min-width: 0; justify-content: flex-end; padding: 0; max-width: 15rem; }
+            #nav-logo { gap: .375rem; padding-left: .25rem; flex-shrink: 0; }
+            #nav-links-wrap { flex: 0 1 auto; min-width: 0; justify-content: flex-end; padding: 0; max-width: 17rem; }
             #nav-links-wrap nav { flex-wrap: nowrap; justify-content: flex-end; }
             #nav-links-wrap ul { flex-wrap: nowrap; justify-content: flex-end; overflow-x: auto; gap: 0; }
-            #nav-links-wrap ul a { padding: .3rem .45rem; font-size: .6rem; }
+            #nav-links-wrap ul a { padding: .375rem .5rem; font-size: .75rem; }
             #nav-links-wrap li.hidden { display: block !important; }
             #nav-action-wrap { flex-shrink: 0; max-width: 7rem; padding: .125rem .25rem .25rem .125rem; }
-            #nav-action-wrap .btn-hard { padding: .3rem .7rem; font-size: .6rem; border-width: 2px; }
+            #nav-action-wrap .btn-hard { padding: .375rem .875rem; font-size: .75rem; }
             #site-header.is-compact #nav-pill { width: 3.5rem; max-width: 3.5rem; padding: .375rem; }
             #site-header.is-compact #nav-chip { width: 2.5rem; height: 2.5rem; font-size: 1.125rem; }
             #site-header.is-compact #nav-links-wrap { flex: 0 0 auto; }
@@ -205,7 +208,7 @@
                 <span id="nav-chip" class="chip flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ffd21f] text-lg font-black text-[#10131a]">✦</span>
                 <span id="nav-brand-wrap">
                     <span class="block whitespace-nowrap font-display text-lg font-extrabold uppercase leading-none tracking-tight text-white sm:text-xl">
-                        Save Point <span class="text-[#ffd21f]">PlayStation</span>
+                        Save Point <span id="nav-brand-ps" class="text-[#ffd21f]">PlayStation</span>
                     </span>
                 </span>
             </a>
