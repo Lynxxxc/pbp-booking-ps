@@ -94,7 +94,7 @@
         .sticker input, .sticker select, .sticker textarea { color: #10131a; }
 
         /* ===== Navbar floating pill ===== */
-        #site-header { display: flex; justify-content: center; }
+        #site-header { display: flex; flex-direction: column; align-items: center; justify-content: center; }
         #nav-pill {
             width: 100%; max-width: 80rem; gap: .5rem; will-change: width;
             transition:
@@ -140,25 +140,35 @@
         #site-header.is-compact #nav-action-wrap {
             max-width: 0; max-height: 0; opacity: 0; padding: 0; margin: 0; pointer-events: none;
         }
+        #site-header.is-compact #nav-burger { display: none; }
 
-        /* ===== Navbar di HP: tetap satu baris ukuran normal — brand tampil
-           "Save Point" saja (PlayStation sembunyi), link & tombol diperbesar
-           dari .6rem ke .75rem, chip ukuran penuh. Link Beranda disembunyikan
-           di HP (sudah terwakili logo yang mengarah ke home) supaya Dashboard
-           & Booking Saya tidak terpotong; perataan mulai dari kiri agar link
-           pertama tidak kepotong bila daftar link tetap melebihi lebar. ===== */
+        /* ===== Menu hamburger (tombolnya hanya tampil di HP) ===== */
+        #nav-burger { display: none; }
+        #nav-mobile-panel {
+            display: none; width: 100%; max-width: 80rem; margin-top: .5rem;
+            background: #fff; border: 2px solid #10131a; border-radius: 1.25rem;
+            box-shadow: 6px 6px 0 rgba(16, 19, 26, .9); padding: .5rem;
+        }
+        #nav-mobile-panel a {
+            display: block; padding: .75rem 1rem; border-radius: .75rem;
+            font-weight: 700; color: #10131a; font-size: .9375rem;
+        }
+        #nav-mobile-panel a:hover { background: rgba(255, 210, 31, .35); }
+
+        /* ===== Navbar di HP: brand tampil "Save Point" saja (PlayStation
+           sembunyi), tombol diperbesar dari .6rem ke .75rem, chip ukuran
+           penuh. Daftar link diganti menu hamburger (garis 3) karena brand +
+           3 link + tombol Keluar tidak muat satu baris di lebar HP — link
+           selalu terpotong. Panel menu turun di bawah pill. ===== */
         @media (max-width: 639px) {
             #nav-brand-wrap { max-width: 10rem; opacity: 1; }
             #nav-brand-ps { display: none; }
             #nav-brand-wrap > span { font-size: .875rem; }
             #nav-pill { flex-wrap: nowrap; justify-content: space-between; gap: .25rem; padding: .25rem; }
             #nav-logo { gap: .375rem; padding-left: .25rem; flex-shrink: 0; }
-            #nav-links-wrap { flex: 0 1 auto; min-width: 0; justify-content: flex-start; padding: 0; max-width: 17rem; }
-            #nav-links-wrap nav { flex-wrap: nowrap; justify-content: flex-start; }
-            #nav-links-wrap ul { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: 0; }
-            #nav-links-wrap li.nav-beranda { display: none; }
-            #nav-links-wrap ul a { padding: .375rem .5rem; font-size: .75rem; }
-            #nav-links-wrap li.hidden { display: block !important; }
+            #nav-links-wrap { display: none; }
+            #nav-burger { display: inline-flex; margin-left: auto; }
+            #site-header.nav-panel-open #nav-mobile-panel { display: block; }
             #nav-action-wrap { flex-shrink: 0; max-width: 7rem; padding: .125rem .25rem .25rem .125rem; }
             #nav-action-wrap .btn-hard { padding: .375rem .875rem; font-size: .75rem; }
             #site-header.is-compact #nav-pill { width: 3.5rem; max-width: 3.5rem; padding: .375rem; }
@@ -220,7 +230,7 @@
             <div id="nav-links-wrap" class="flex min-w-0 items-center">
                 <nav class="flex min-w-0 items-center">
                     <ul class="flex items-center gap-1 overflow-x-auto whitespace-nowrap text-sm font-semibold" style="scrollbar-width:none">
-                        <li class="nav-beranda"><a href="{{ route('home') }}" data-goto class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Beranda</a></li>
+                        <li><a href="{{ route('home') }}" data-goto class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Beranda</a></li>
                         @auth
                             @if (auth()->user()->role === 'admin')
                                 <li><a href="{{ route('dashboard.admin') }}" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Dashboard</a></li>
@@ -239,6 +249,13 @@
                 </nav>
             </div>
 
+            <button id="nav-burger" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
+                    class="h-10 w-10 shrink-0 items-center justify-center rounded-full text-white transition hover:bg-white/15">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+            </button>
+
             <div id="nav-action-wrap" class="flex shrink-0 items-center">
                 @auth
                     <form method="POST" action="{{ route('logout') }}" data-loading="SAMPAI JUMPA..." class="inline">
@@ -249,6 +266,26 @@
                     <a href="{{ route('register') }}" data-goto class="btn-hard rounded-full bg-[#ff4b2e] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-white">Daftar</a>
                 @endauth
             </div>
+        </div>
+
+        <div id="nav-mobile-panel">
+            <ul>
+                <li><a href="{{ route('home') }}" data-goto>Beranda</a></li>
+                @auth
+                    @if (auth()->user()->role === 'admin')
+                        <li><a href="{{ route('dashboard.admin') }}">Dashboard</a></li>
+                        <li><a href="{{ route('pegawai.booking') }}">Kelola Booking</a></li>
+                    @elseif (auth()->user()->role === 'pegawai')
+                        <li><a href="{{ route('dashboard.pegawai') }}">Dashboard</a></li>
+                        <li><a href="{{ route('pegawai.booking') }}">Kelola Booking</a></li>
+                    @else
+                        <li><a href="{{ route('dashboard.pengguna') }}">Dashboard</a></li>
+                        <li><a href="{{ route('booking.saya') }}">Booking Saya</a></li>
+                    @endif
+                @else
+                    <li><a href="{{ route('login') }}" data-goto>Masuk</a></li>
+                @endauth
+            </ul>
         </div>
     </header>
 
@@ -298,7 +335,26 @@
             if (!siteHeader) return;
 
             var isCompact = function () { return siteHeader.classList.contains('is-compact'); };
+
+            // ===== Menu hamburger (HP) =====
+            var navBurger = document.getElementById('nav-burger');
+            var closePanel = function () {
+                siteHeader.classList.remove('nav-panel-open');
+                if (navBurger) navBurger.setAttribute('aria-expanded', 'false');
+            };
+            if (navBurger) {
+                navBurger.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    var open = siteHeader.classList.toggle('nav-panel-open');
+                    navBurger.setAttribute('aria-expanded', open ? 'true' : 'false');
+                });
+            }
+            document.addEventListener('click', function (e) {
+                if (!siteHeader.contains(e.target)) closePanel();
+            });
+
             var setCompact = function (on) {
+                if (on) closePanel();
                 if (isCompact() !== on) siteHeader.classList.toggle('is-compact', on);
             };
 
