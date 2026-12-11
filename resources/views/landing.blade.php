@@ -64,6 +64,11 @@
     }
     #chatbotToggle:not(.is-open) #chatbotRobot { animation: botBob 2.4s ease-in-out infinite; }
     #chatbotMessages { scrollbar-width: thin; }
+
+    /* ===== Tab bar bawah khusus HP: navigasi ikon ala aplikasi (sama seperti layout app) ===== */
+    #mobile-tabbar { display: none; }
+    #mobile-tabbar .tab-item { color: #10131a; }
+    #mobile-tabbar .tab-active { background: #ffd21f; }
   
     /* ===== Navbar floating pill ===== */
     #site-header { display: flex; justify-content: center; }
@@ -88,6 +93,11 @@
       padding: .25rem .5rem .375rem .25rem;
       transition: max-width .55s cubic-bezier(.22,1,.36,1), opacity .25s ease, padding .55s cubic-bezier(.22,1,.36,1);
     }
+    /* Pil putih penanda menu yang sedang aktif */
+    #nav-links-wrap ul a.nav-link-active {
+      background-color: #fff; color: #10131a; font-weight: 700;
+    }
+    #nav-links-wrap ul a.nav-link-active:hover { background-color: #fff; }
     /* Mode kecil: pill menjadi lingkaran berisi logo */
     #site-header.is-compact #nav-pill {
       width: 3.5rem; max-width: 3.5rem; gap: 0;
@@ -99,19 +109,26 @@
     #site-header.is-compact #nav-chip { transform: scale(.9); }
     #site-header.is-compact #nav-brand-wrap { max-width: 0; opacity: 0; }
     #site-header.is-compact #nav-links-wrap {
-      max-width: 0; opacity: 0; padding-left: 0; padding-right: 0; pointer-events: none;
+      display: none;
     }
-    /* ===== Navbar di HP: satu baris bila muat, turun ke baris kedua bila tidak ===== */
+    /* ===== Navbar di HP: tetap satu baris. Tentang & Cara Sewa memang
+       disembunyikan markup di layar kecil; kalau tetap sempit, daftar link
+       bergeser ke samping (overflow-x-auto bawaan ul), BUKAN turun baris. ===== */
     @media (max-width: 639px) {
-        #nav-brand-wrap { max-width: 0; opacity: 0; }
-        #nav-pill { flex-wrap: wrap; justify-content: space-between; row-gap: .25rem; padding-top: .25rem; padding-bottom: .25rem; }
-        #nav-links-wrap { flex: 0 1 auto; margin-left: auto; width: auto; max-width: none; padding: .125rem .25rem .25rem .125rem; }
-        #nav-links-wrap nav { flex-wrap: wrap; justify-content: flex-end; gap: .25rem; }
-        #nav-links-wrap ul { flex-wrap: wrap; justify-content: flex-end; overflow: visible; gap: .125rem; }
+        #nav-brand-wrap { max-width: 10rem; opacity: 1; }
+        #nav-brand-ps { display: none; }
+        #nav-logo { gap: .375rem; }
+        #nav-pill { flex-wrap: nowrap; justify-content: space-between; padding-top: .25rem; padding-bottom: .25rem; }
+        #nav-links-wrap { flex: 1 1 auto; margin-left: auto; width: auto; max-width: none; padding: .125rem .25rem .25rem .125rem; }
         #nav-links-wrap ul a { padding-left: .5rem; padding-right: .5rem; font-size: .75rem; }
-        #nav-links-wrap li.hidden { display: block !important; }
-        #site-header.is-compact #nav-pill { flex-wrap: nowrap; padding-top: .375rem; padding-bottom: .375rem; }
-        #site-header.is-compact #nav-links-wrap { flex: 0 0 auto; width: auto; max-width: 0; margin-left: 0; }
+        #nav-cta { padding: .375rem .875rem; font-size: .75rem; }
+        #site-header.is-compact #nav-pill { padding-top: .375rem; padding-bottom: .375rem; }
+        /* Tab bar tampil; konten diberi ruang bawah; chatbot naik ke atas tab bar */
+        #mobile-tabbar { display: block; }
+        body { padding-bottom: 5.5rem; }
+        #chatbotToggle { bottom: 6.5rem; }
+        #chatbotPanel { bottom: 11.5rem; }
+        #chatbotMessages { max-height: 38dvh; }
     }
 </style>
 </head>
@@ -139,7 +156,7 @@
         <span id="nav-chip" class="chip flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ffd21f] text-lg font-black text-[#10131a]">✦</span>
         <span id="nav-brand-wrap">
           <span class="block whitespace-nowrap font-display text-sm font-extrabold uppercase leading-none tracking-tight text-white sm:text-xl">
-            Save Point <span class="text-[#ffd21f]">PlayStation</span>
+            Save Point <span id="nav-brand-ps" class="text-[#ffd21f]">PlayStation</span>
           </span>
         </span>
       </a>
@@ -147,21 +164,16 @@
       <div id="nav-links-wrap" class="flex min-w-0 flex-1 items-center justify-end gap-2">
         <nav class="flex min-w-0 flex-1 items-center justify-end gap-2 sm:gap-3">
           <ul class="flex min-w-0 items-center gap-1 overflow-x-auto whitespace-nowrap text-sm font-semibold" style="scrollbar-width:none">
-            <li><a href="{{ route('home') }}" class="block rounded-full bg-white px-4 py-1.5 font-bold text-[#10131a]">Beranda</a></li>
-            <li class="hidden sm:block"><a href="#tentang" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Tentang</a></li>
-            <li><a href="#paket" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Paket</a></li>
-            <li class="hidden sm:block"><a href="#cara-sewa" class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Cara Sewa</a></li>
-            <li>
-              @auth
-                <a href="{{ route(auth()->user()->role === 'admin' ? 'dashboard.admin' : (auth()->user()->role === 'pegawai' ? 'dashboard.pegawai' : 'dashboard.pengguna')) }}" data-goto
-                   class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Dashboard</a>
-              @else
-                <a href="{{ route('login') }}" data-goto
-                   class="block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Login</a>
-              @endauth
-            </li>
+            <li><a href="{{ route('home') }}" data-nav="beranda" class="nav-link nav-link-active block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Beranda</a></li>
+            <li class="hidden sm:block"><a href="#tentang" data-nav="tentang" class="nav-link block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Tentang</a></li>
+            <li><a href="#paket" data-nav="paket" class="nav-link block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Paket</a></li>
+            <li class="hidden sm:block"><a href="#cara-sewa" data-nav="cara-sewa" class="nav-link block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Cara Sewa</a></li>
           </ul>
-          <a href="#paket" class="btn-hard hidden rounded-full bg-[#ff4b2e] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-white md:block">Booking</a>
+          @auth
+            <a href="{{ route(auth()->user()->role === 'admin' ? 'dashboard.admin' : (auth()->user()->role === 'pegawai' ? 'dashboard.pegawai' : 'dashboard.pengguna')) }}" data-goto id="nav-cta" class="btn-hard shrink-0 rounded-full bg-[#ff4b2e] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-white">Dashboard</a>
+          @else
+            <a href="{{ route('login') }}" data-goto id="nav-cta" class="btn-hard shrink-0 rounded-full bg-[#ff4b2e] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-white">Login</a>
+          @endauth
         </nav>
       </div>
     </div>
@@ -670,6 +682,61 @@
   </section>
 
 
+  {{-- Tab bar bawah khusus HP: navigasi ikon + label ala aplikasi --}}
+  <nav id="mobile-tabbar" class="fixed inset-x-0 bottom-0 z-40 px-3" style="padding-bottom: calc(.75rem + env(safe-area-inset-bottom));">
+      <div class="mx-auto flex max-w-md items-stretch gap-1 rounded-full border-2 border-[#10131a] bg-white p-1.5 shadow-[5px_5px_0_rgba(16,19,26,0.9)]">
+          <a href="#beranda"
+             class="tab-item tab-active flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75" />
+              </svg>
+              <span class="whitespace-nowrap text-[10px] font-bold leading-none">Beranda</span>
+          </a>
+          <a href="#tentang"
+             class="tab-item flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+              </svg>
+              <span class="whitespace-nowrap text-[10px] font-bold leading-none">Tentang</span>
+          </a>
+          <a href="#paket"
+             class="tab-item flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607l-9.58-9.581A2.25 2.25 0 009.568 3z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z" />
+              </svg>
+              <span class="whitespace-nowrap text-[10px] font-bold leading-none">Paket</span>
+          </a>
+          <a href="#cara-sewa"
+             class="tab-item flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75h11.25M9 12h11.25M9 17.25h11.25" />
+                  <circle cx="4.75" cy="6.75" r="1.15" fill="currentColor" stroke="none" />
+                  <circle cx="4.75" cy="12" r="1.15" fill="currentColor" stroke="none" />
+                  <circle cx="4.75" cy="17.25" r="1.15" fill="currentColor" stroke="none" />
+              </svg>
+              <span class="whitespace-nowrap text-[10px] font-bold leading-none">Cara Sewa</span>
+          </a>
+          @auth
+              <a href="{{ route(auth()->user()->role === 'admin' ? 'dashboard.admin' : (auth()->user()->role === 'pegawai' ? 'dashboard.pegawai' : 'dashboard.pengguna')) }}" data-goto
+                 class="tab-item flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5">
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                  </svg>
+                  <span class="whitespace-nowrap text-[10px] font-bold leading-none">Dashboard</span>
+              </a>
+          @else
+              <a href="{{ route('login') }}" data-goto
+                 class="tab-item flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5">
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                  </svg>
+                  <span class="whitespace-nowrap text-[10px] font-bold leading-none">Masuk</span>
+              </a>
+          @endauth
+      </div>
+  </nav>
+
   {{-- CHATBOT — tombol robot 2D gaya game di pojok kanan bawah + jendela chat. --}}
   <button type="button"
           id="chatbotToggle"
@@ -748,7 +815,8 @@
   @endphp
 
   <script>
-    // Chatbot berbasis kata kunci (sisi browser, bukan AI). Jawaban bisa diedit di array `topics`.
+    // Chatbot AI (Gemini) lewat endpoint /chatbot. Kalau AI tidak aktif atau
+    // tidak terjangkau, jawaban otomatis kembali ke kata kunci di array `topics`.
     (function () {
       var toggle = document.getElementById('chatbotToggle');
       var panel = document.getElementById('chatbotPanel');
@@ -783,6 +851,7 @@
         bubble.textContent = text;
         messages.appendChild(bubble);
         messages.scrollTop = messages.scrollHeight;
+        return bubble;
       }
 
       function botSay(text) { setTimeout(function () { addMessage(text, 'bot'); }, 350); }
@@ -797,6 +866,38 @@
         return fallback;
       }
 
+      // Riwayat percakapan dikirim ke backend supaya AI ingat konteks.
+      var history = [];
+
+      function askBot(text) {
+        var past = history.slice(-6);
+        history.push({ role: 'user', text: text });
+        var typing = addMessage('Bot sedang mengetik...', 'bot');
+        var tokenMeta = document.querySelector('meta[name="csrf-token"]');
+        fetch('/chatbot', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': tokenMeta ? tokenMeta.getAttribute('content') : ''
+          },
+          body: JSON.stringify({ message: text, history: past })
+        }).then(function (res) {
+          if (!res.ok) throw new Error('ai_off');
+          return res.json();
+        }).then(function (data) {
+          typing.remove();
+          var reply = (data && data.reply) ? data.reply : answerFor(text);
+          history.push({ role: 'bot', text: reply });
+          addMessage(reply, 'bot');
+        }).catch(function () {
+          typing.remove();
+          var reply = answerFor(text);
+          history.push({ role: 'bot', text: reply });
+          botSay(reply);
+        });
+      }
+
       topics.forEach(function (t) {
         var chipBtn = document.createElement('button');
         chipBtn.type = 'button';
@@ -804,7 +905,7 @@
         chipBtn.className = 'rounded-full border-2 border-[#10131a] bg-white px-3 py-1 text-xs font-extrabold text-[#10131a] transition hover:bg-[#ffd21f]';
         chipBtn.addEventListener('click', function () {
           addMessage(t.label, 'user');
-          botSay(t.answer);
+          askBot(t.label);
         });
         quick.appendChild(chipBtn);
       });
@@ -835,7 +936,7 @@
         if (!text) return;
         addMessage(text, 'user');
         input.value = '';
-        botSay(answerFor(text));
+        askBot(text);
       });
     })();
   </script>
@@ -929,6 +1030,30 @@
       }, 30000);
     })();
   </script>
+<script>
+    // ===== Penanda menu aktif (pil putih) mengikuti klik & posisi scroll =====
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('#nav-links-wrap a.nav-link'));
+      if (!links.length) return;
+      var setActive = function (key) {
+        links.forEach(function (a) { a.classList.toggle('nav-link-active', a.getAttribute('data-nav') === key); });
+      };
+      links.forEach(function (a) {
+        a.addEventListener('click', function () { setActive(a.getAttribute('data-nav')); });
+      });
+      var sections = ['beranda', 'paket', 'cara-sewa', 'tentang']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+      if ('IntersectionObserver' in window && sections.length) {
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) setActive(en.target.id);
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        sections.forEach(function (s) { spy.observe(s); });
+      }
+    })();
+</script>
 <script>
     // ===== Navbar floating pill =====
     (function () {

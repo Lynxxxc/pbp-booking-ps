@@ -23,10 +23,21 @@ class DashboardController extends Controller
 
         $units = PsUnit::all()->keyBy(fn ($u) => (string) $u->_id);
 
+        $payments = Payment::whereIn('booking_id', $bookings->map(fn ($b) => (string) $b->_id)->all())
+            ->get()
+            ->keyBy('booking_id');
+
+        $pesananMakanan = MenuOrder::where('user_id', (string) $user->_id)
+            ->orderByDesc('created_at')
+            ->limit(10)
+            ->get();
+
         return view('dashboard.pengguna', [
             'user' => $user,
             'bookings' => $bookings,
             'units' => $units,
+            'payments' => $payments,
+            'pesananMakanan' => $pesananMakanan,
             'jumlahBooking' => Booking::whereIn('user_id', Booking::bentukId($user->_id))->count(),
         ]);
     }

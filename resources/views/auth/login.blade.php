@@ -3,7 +3,7 @@
 @section('title', 'Login - Save Point PlayStation')
 
 @section('content')
-<section class="mx-auto max-w-md px-4 py-12">
+<section class="mx-auto max-w-md px-4 pb-12 pt-6 sm:py-12">
     <a href="{{ Route::has('landing') ? route('landing') : url('/') }}"
        data-goto
        class="mb-6 inline-flex items-center gap-2 text-sm text-white/75 transition hover:text-pink-300">
@@ -90,6 +90,12 @@
                         Lihat
                     </button>
                 </div>
+            </div>
+
+            <div class="text-right">
+                <a href="{{ route('password.request') }}" class="text-xs font-semibold text-pink-300 hover:underline">
+                    Lupa password?
+                </a>
             </div>
 
             <button type="submit"
