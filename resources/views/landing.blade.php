@@ -644,10 +644,28 @@
         </p>
         <a href="#paket" class="btn-hard mt-8 inline-block rounded-full bg-[#ffd21f] px-7 py-3 font-display font-extrabold text-[#10131a]">Lihat Unit →</a>
       </div>
-      <figure class="sticker relative rotate-2 rounded-[1.6rem] p-3">
-        <img src="{{ asset('images/rooms/ruangan-lounge.jpg') }}" alt="Suasana ruangan main PlayStation dengan sofa dan TV besar" class="h-full w-full rounded-[1.1rem] object-cover" />
-        <span class="chip absolute -bottom-5 -left-4 -rotate-6 rounded-full bg-[#ffd21f] px-4 py-1.5 font-display text-sm font-extrabold uppercase tracking-wide text-[#10131a]">★ Ruang VIP</span>
-      </figure>
+      <div class="relative">
+        <figure id="roomSlider" class="sticker relative rotate-2 rounded-[1.6rem] p-3">
+          <div class="overflow-hidden rounded-[1.1rem]">
+            <div id="roomTrack" class="flex" style="will-change: transform; transition: transform .9s cubic-bezier(.65,0,.35,1); backface-visibility: hidden;">
+              <div class="w-full shrink-0">
+                <img src="{{ asset('images/rooms/gambar rental ps.jpg') }}" alt="Ruang reguler Save Point PlayStation" class="block w-full object-cover" style="aspect-ratio:4/3" />
+              </div>
+              <div class="w-full shrink-0">
+                <img src="{{ asset('images/rooms/gambar vip room.jpg') }}" alt="Ruang VIP Save Point PlayStation" class="block w-full object-cover" style="aspect-ratio:4/3" />
+              </div>
+              <div class="w-full shrink-0" aria-hidden="true">
+                <img src="{{ asset('images/rooms/gambar rental ps.jpg') }}" alt="" class="block w-full object-cover" style="aspect-ratio:4/3" />
+              </div>
+            </div>
+          </div>
+          <div id="roomDots" class="mt-3 flex items-center justify-center gap-2">
+            <button type="button" data-slide="0" aria-label="Ruang reguler" class="h-3.5 w-3.5 rounded-full border-2 border-[#10131a]" style="background:#ffd21f;"></button>
+            <button type="button" data-slide="1" aria-label="Ruang VIP" class="h-3.5 w-3.5 rounded-full border-2 border-[#10131a]" style="background:rgba(16,19,26,.25);"></button>
+          </div>
+        </figure>
+        <span id="roomChip" class="chip absolute -bottom-5 -left-4 -rotate-6 rounded-full bg-[#ffd21f] px-4 py-1.5 font-display text-sm font-extrabold uppercase tracking-wide text-[#10131a]" style="z-index:2; transition: opacity .35s ease;">★ Ruang Reguler</span>
+      </div>
     </div>
   </section>
 
@@ -970,6 +988,66 @@
       }, { passive: true });
 
       update();
+    })();
+  </script>
+  <script>
+    // Slider ruangan (Tentang Kami): geser HANYA ke kanan. Reguler -> VIP -> (salinan reguler)
+    // lalu kembali ke reguler tanpa animasi mundur. Titik di bawah gambar bisa diklik.
+    (function () {
+      var track = document.getElementById('roomTrack');
+      var chip = document.getElementById('roomChip');
+      var dots = document.querySelectorAll('#roomDots button');
+      if (!track || !chip) return;
+
+      var TRANS = track.style.transition;
+      var labels = ['★ Ruang Reguler', '★ Ruang VIP', '★ Ruang Reguler'];
+      var index = 0;
+
+      function setDots(i) {
+        dots.forEach(function (b, k) {
+          b.style.background = (k === (i % 2)) ? '#ffd21f' : 'rgba(16,19,26,.25)';
+        });
+      }
+
+      function moveTo(i) {
+        index = i;
+        track.style.transform = 'translate3d(-' + (i * 100) + '%, 0, 0)';
+        chip.style.opacity = '0';
+        setTimeout(function () {
+          chip.textContent = labels[index];
+          chip.style.opacity = '1';
+        }, 350);
+        setDots(i);
+      }
+
+      // Kembali ke slide pertama tanpa animasi (tampilannya sama dengan salinan).
+      function reset() {
+        track.style.transition = 'none';
+        index = 0;
+        track.style.transform = 'translate3d(0, 0, 0)';
+        void track.offsetHeight;
+        track.style.transition = TRANS;
+        chip.textContent = labels[0];
+        setDots(0);
+      }
+
+      function tick() {
+        if (index === 2) { reset(); return; }
+        moveTo(index + 1);
+        if (index === 2) setTimeout(reset, 920);
+      }
+
+      dots.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var target = Number(b.getAttribute('data-slide'));
+          if (index === 2) reset();
+          if (index === target) return;
+          moveTo(target);
+        });
+      });
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      setInterval(tick, 4000);
     })();
   </script>
 </body>
