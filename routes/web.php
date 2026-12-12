@@ -2,10 +2,13 @@
 
 use App\Http\Controllers\AdminMenuController;
 use App\Http\Controllers\MenuOrderController;
+use App\Http\Controllers\MidtransController;
+use App\Http\Controllers\RefundController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\GoogleAuthController;
+use App\Http\Controllers\OtpController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
@@ -13,6 +16,10 @@ use App\Http\Controllers\PegawaiBookingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+// Notifikasi pembayaran dari Midtrans (tanpa login, diverifikasi signature)
+Route::post('/midtrans/notifikasi', [MidtransController::class, 'notifikasi'])
+    ->name('midtrans.notifikasi');
 
 Route::post('/chatbot', [ChatbotController::class, 'chat'])
     ->middleware('throttle:20,1')
@@ -27,6 +34,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/login/guest', [AuthController::class, 'guestLogin'])->name('login.guest');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register']);
+    Route::get('/otp', [OtpController::class, 'show'])->name('otp.show');
+    Route::post('/otp', [OtpController::class, 'verify'])->name('otp.verify')->middleware('throttle:10,1');
+    Route::post('/otp/kirim-ulang', [OtpController::class, 'resend'])->name('otp.resend')->middleware('throttle:5,1');
     Route::get('/lupa-password', [PasswordResetController::class, 'showLinkRequest'])->name('password.request');
     Route::post('/lupa-password', [PasswordResetController::class, 'sendLink'])->name('password.email')->middleware('throttle:5,1');
     Route::get('/reset-password/{token}', [PasswordResetController::class, 'showReset'])->name('password.reset');
@@ -46,6 +56,10 @@ Route::middleware(['auth', 'role:pengguna'])->group(function () {
     Route::get('/booking-saya', [BookingController::class, 'saya'])->name('booking.saya');
     Route::get('/poin-saya', [DashboardController::class, 'riwayatPoin'])->name('poin.saya');
     Route::post('/booking/{booking}/batal', [BookingController::class, 'batal'])->name('booking.batal');
+    Route::post('/booking/{booking}/bayar', [MidtransController::class, 'token'])->name('booking.bayar');
+    Route::post('/booking/{booking}/bayar-qris', [MidtransController::class, 'qris'])->name('booking.bayar-qris');
+    Route::get('/booking/{booking}/status-bayar', [MidtransController::class, 'statusBayar'])->name('booking.status-bayar');
+    Route::post('/booking/{booking}/refund', [RefundController::class, 'minta'])->name('booking.refund');
 });
 
 Route::middleware(['auth', 'role:pegawai,admin'])->group(function () {
@@ -54,6 +68,8 @@ Route::middleware(['auth', 'role:pegawai,admin'])->group(function () {
     Route::post('/pegawai/booking/{booking}/konfirmasi', [PegawaiBookingController::class, 'konfirmasi'])->name('pegawai.booking.konfirmasi');
     Route::post('/pegawai/booking/{booking}/checkin', [PegawaiBookingController::class, 'checkin'])->name('pegawai.booking.checkin');
     Route::post('/pegawai/booking/{booking}/selesai', [PegawaiBookingController::class, 'selesai'])->name('pegawai.booking.selesai');
+    Route::post('/pegawai/booking/{booking}/refund-setujui', [RefundController::class, 'setujui'])->name('pegawai.refund.setujui');
+    Route::post('/pegawai/booking/{booking}/refund-tolak', [RefundController::class, 'tolak'])->name('pegawai.refund.tolak');
     Route::post('/pegawai/pesanan-menu/{order}/selesai', [MenuOrderController::class, 'done'])->name('pegawai.menu-order.done');
     Route::get('/pegawai/walkin', [PegawaiBookingController::class, 'walkinForm'])->name('pegawai.walkin');
     Route::post('/pegawai/walkin', [PegawaiBookingController::class, 'walkinStore'])->name('pegawai.walkin.store');

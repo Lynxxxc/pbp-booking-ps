@@ -24,6 +24,8 @@ class User extends Authenticatable
         'password',
         'role',
         'poin',
+        'email_verified_at',
+        'otp_pending',
     ];
 
     /**

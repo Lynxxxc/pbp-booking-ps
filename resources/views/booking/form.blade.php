@@ -72,13 +72,34 @@
             </div>
 
             <div>
-                <label for="metode" class="block text-sm font-semibold text-white">Metode Pembayaran</label>
-                <select id="metode" name="metode" required
-                        class="mt-2 w-full rounded-xl border border-[#10131a]/30 bg-white px-4 py-3 text-sm font-medium text-[#10131a] transition focus:border-[#0b2ea6] focus:outline-none focus:ring-2 focus:ring-[#0b2ea6]/25">
-                    <option value="cash" @selected(old('metode') === 'cash')>Tunai di tempat</option>
-                    <option value="qris" @selected(old('metode') === 'qris')>QRIS</option>
-                    <option value="e-wallet" @selected(old('metode') === 'e-wallet')>E-Wallet</option>
-                </select>
+                <span class="block text-sm font-semibold text-white">Metode Pembayaran</span>
+                <style>
+                    .metode-card { display:flex; align-items:center; gap:.6rem; cursor:pointer;
+                        border:2px solid #10131a; border-radius:.9rem; background:#fff;
+                        padding:.7rem .9rem; font-size:.85rem; font-weight:700; color:#10131a;
+                        box-shadow:3px 3px 0 #10131a; transition:transform .15s ease, background .15s ease; }
+                    .metode-card:active { transform:translate(2px,2px); box-shadow:1px 1px 0 #10131a; }
+                    .metode-card .titik { width:18px; height:18px; flex:none; border-radius:9999px;
+                        border:2px solid #10131a; background:#fff; position:relative; }
+                    .metode-card:has(input:checked) { background:#ffd23f; }
+                    .metode-card:has(input:checked) .titik::after { content:''; position:absolute;
+                        inset:3px; border-radius:9999px; background:#10131a; }
+                    .metode-card input { position:absolute; opacity:0; pointer-events:none; }
+                </style>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.5rem">
+                    <label class="metode-card">
+                        <input type="radio" name="metode" value="cash" required @checked(old('metode', 'cash') === 'cash')>
+                        <span class="titik"></span> Tunai
+                    </label>
+                    <label class="metode-card">
+                        <input type="radio" name="metode" value="qris" @checked(old('metode') === 'qris')>
+                        <span class="titik"></span> QRIS
+                    </label>
+                    <label class="metode-card">
+                        <input type="radio" name="metode" value="e-wallet" @checked(old('metode') === 'e-wallet')>
+                        <span class="titik"></span> E-Wallet
+                    </label>
+                </div>
                 <p class="mt-1 text-xs text-white/45">Pembayaran dicatat sebagai menunggu; pegawai menandai lunas setelah kamu membayar.</p>
             </div>
 

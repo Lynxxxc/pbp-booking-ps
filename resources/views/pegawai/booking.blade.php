@@ -79,7 +79,7 @@
                             <td class="px-5 py-3.5 text-slate-300">
                                 @if ($pay)
                                     {{ strtoupper($pay->method) }}
-                                    <span class="block text-xs {{ $pay->status === 'paid' ? 'text-emerald-300' : 'text-amber-300' }}">{{ $pay->status === 'paid' ? 'Lunas' : 'Belum dibayar' }}</span>
+                                    <span class="block text-xs {{ $pay->status === 'paid' ? 'text-emerald-300' : 'text-amber-300' }}">{{ $pay->status === 'paid' ? 'Lunas' : ($pay->status === 'refunded' ? 'Refund' : 'Belum dibayar') }}</span>
                                 @else
                                     <span class="text-slate-500">—</span>
                                 @endif
@@ -108,8 +108,21 @@
                                             @csrf
                                             <button type="submit" class="rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-400">Selesai</button>
                                         </form>
-                                    @else
+                                    @endif
+                                    @if ($pay && ($pay->refund_status ?? null) === 'diminta')
+                                        <form method="POST" action="{{ route('pegawai.refund.setujui', $b) }}"
+                                              data-confirm="Setujui refund Rp {{ number_format($pay->amount, 0, ',', '.') }}? Dana dikembalikan lewat Midtrans dan booking dibatalkan.">
+                                            @csrf
+                                            <button type="submit" class="rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-amber-400">Setujui Refund</button>
+                                        </form>
+                                        <form method="POST" action="{{ route('pegawai.refund.tolak', $b) }}"
+                                              data-confirm="Tolak permintaan refund ini?">
+                                            @csrf
+                                            <button type="submit" class="rounded-lg border border-red-400/40 px-3 py-1.5 text-xs font-semibold text-red-300 transition hover:bg-red-400/10">Tolak</button>
+                                        </form>
+                                    @elseif (! in_array($b->status, ['pending', 'confirmed', 'active'], true))
                                         <span class="text-xs text-slate-500">—</span>
+                                    @endif
                                     @endif
                                 </div>
                             </td>

@@ -41,11 +41,16 @@ class AuthController extends Controller
             'password' => $data['password'],
             'role' => 'pengguna',
             'poin' => 0,
+            'email_verified_at' => null,
+            'otp_pending' => true,
         ]);
 
-        Auth::login($user);
+        OtpController::kirimKode($user);
 
-        return redirect()->route('dashboard.pengguna');
+        $request->session()->put('otp_email', $user->email);
+
+        return redirect()->route('otp.show')
+            ->with('status', 'Akun dibuat. Kode OTP sudah dikirim ke email kamu.');
     }
 
     public function login(Request $request)
@@ -63,7 +68,18 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended($this->dashboardUrl(Auth::user()));
+        $user = Auth::user();
+
+        if ($user->otp_pending ?? false) {
+            Auth::logout();
+
+            $request->session()->put('otp_email', $user->email);
+
+            return redirect()->route('otp.show')
+                ->with('status', 'Akunmu belum terverifikasi. Masukkan kode OTP yang kami kirim ke email, atau kirim ulang kode.');
+        }
+
+        return redirect()->intended($this->dashboardUrl($user));
     }
 
     public function guestLogin(Request $request)

@@ -12,6 +12,8 @@ class Payment extends Model
 
     /**
      * Field mengikuti skema database rental_ps (bagian database: Abiyyu).
+     * midtrans_order_id: order_id transaksi Midtrans terakhir untuk
+     * mencocokkan notifikasi pembayaran online.
      *
      * @var list<string>
      */
@@ -21,6 +23,7 @@ class Payment extends Model
         'method',
         'status',
         'paid_at',
+        'midtrans_order_id', 'refund_status', 'refund_diminta_at', 'refund_at',
     ];
 
     /**
