@@ -23,13 +23,10 @@
                 </p>
             </div>
 
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit"
-                        class="rounded-xl bg-pink-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-pink-500">
-                    Keluar
-                </button>
-            </form>
+            <a href="{{ route('pegawai.absensi') }}"
+               class="rounded-xl bg-pink-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-pink-500">
+                Absen Pegawai
+            </a>
         </div>
 
         @if (session('success'))

@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AdminMenuController;
+use App\Http\Controllers\AdminPegawaiController;
+use App\Http\Controllers\AbsensiController;
 use App\Http\Controllers\MenuOrderController;
 use App\Http\Controllers\MidtransController;
 use App\Http\Controllers\RefundController;
@@ -80,4 +82,15 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/menu', [AdminMenuController::class, 'index'])->name('admin.menu.index');
     Route::get('/admin/menu/{menu}/edit', [AdminMenuController::class, 'edit'])->name('admin.menu.edit');
     Route::put('/admin/menu/{menu}', [AdminMenuController::class, 'update'])->name('admin.menu.update');
+});
+
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin/pegawai', [AdminPegawaiController::class, 'index'])->name('admin.pegawai.index');
+    Route::post('/admin/pegawai', [AdminPegawaiController::class, 'store'])->name('admin.pegawai.store');
+    Route::delete('/admin/pegawai/{pegawai}', [AdminPegawaiController::class, 'destroy'])->name('admin.pegawai.destroy');
+});
+
+Route::middleware(['auth', 'role:pegawai'])->group(function () {
+    Route::get('/pegawai/absensi', [AbsensiController::class, 'index'])->name('pegawai.absensi');
+    Route::post('/pegawai/absensi', [AbsensiController::class, 'store'])->name('pegawai.absensi.store');
 });

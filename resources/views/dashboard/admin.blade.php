@@ -51,20 +51,10 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-3">
-                <a href="{{ url('/') }}" target="_blank"
-                   class="rounded-xl border border-pink-300/40 px-4 py-2 text-sm font-semibold text-pink-200 transition hover:bg-pink-300/10">
-                    Lihat Website
+                <a href="{{ route('admin.pegawai.index') }}"
+                   class="rounded-xl bg-pink-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-pink-500">
+                    Kelola Pegawai
                 </a>
-
-                @if (Route::has('logout'))
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit"
-                                class="rounded-xl bg-pink-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-pink-500">
-                            Keluar
-                        </button>
-                    </form>
-                @endif
             </div>
         </div>
 
