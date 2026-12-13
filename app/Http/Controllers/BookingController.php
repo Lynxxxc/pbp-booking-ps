@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Booking;
 use App\Models\Payment;
+use App\Models\Review;
 use App\Models\PsUnit;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -114,7 +115,11 @@ class BookingController extends Controller
             ->get()
             ->keyBy('booking_id');
 
-        return view('booking.saya', compact('bookings', 'units', 'payments'));
+        $reviews = Review::whereIn('booking_id', $bookings->map(fn ($b) => (string) $b->_id)->all())
+            ->get()
+            ->keyBy('booking_id');
+
+        return view('booking.saya', compact('bookings', 'units', 'payments', 'reviews'));
     }
 
     public function batal(Booking $booking)

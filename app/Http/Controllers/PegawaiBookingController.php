@@ -53,6 +53,25 @@ class PegawaiBookingController extends Controller
         return back()->with('success', 'Booking dikonfirmasi.' . ($terkirim ? ' Email pemberitahuan terkirim ke penyewa.' : ''));
     }
 
+    public function tandaiLunas(Booking $booking)
+    {
+        $payment = Payment::where('booking_id', (string) $booking->_id)->first();
+
+        if (! $payment) {
+            return back()->withErrors(['booking' => 'Data pembayaran tidak ditemukan.']);
+        }
+        if ($payment->status === 'paid') {
+            return back()->withErrors(['booking' => 'Booking ini sudah lunas.']);
+        }
+        if (($payment->method ?? null) !== 'cash') {
+            return back()->withErrors(['booking' => 'Hanya pembayaran tunai yang bisa ditandai lunas manual. QRIS lunas otomatis setelah pelanggan scan.']);
+        }
+
+        $payment->update(['status' => 'paid', 'paid_at' => now()]);
+
+        return back()->with('success', 'Pembayaran tunai ditandai lunas.');
+    }
+
     public function checkin(Booking $booking)
     {
         if ($booking->status !== 'confirmed') {
@@ -127,7 +146,7 @@ class PegawaiBookingController extends Controller
 
         // Pelanggan walk-in dicatat sebagai akun pengguna berdasarkan nomor HP,
         // supaya riwayat & poinnya tetap terlacak.
-        $email = 'walkin-' . preg_replace('/\D/', '', $data['no_hp']) . '@afrianjmk48.local';
+        $email = 'walkin-' . preg_replace('/\D/', '', $data['no_hp']) . '@savepoint.local';
         $user = User::firstOrCreate(
             ['email' => $email],
             [

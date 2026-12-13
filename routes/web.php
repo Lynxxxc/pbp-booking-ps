@@ -6,6 +6,7 @@ use App\Http\Controllers\AbsensiController;
 use App\Http\Controllers\MenuOrderController;
 use App\Http\Controllers\MidtransController;
 use App\Http\Controllers\RefundController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ChatbotController;
@@ -59,14 +60,19 @@ Route::middleware(['auth', 'role:pengguna'])->group(function () {
     Route::get('/poin-saya', [DashboardController::class, 'riwayatPoin'])->name('poin.saya');
     Route::post('/booking/{booking}/batal', [BookingController::class, 'batal'])->name('booking.batal');
     Route::post('/booking/{booking}/bayar', [MidtransController::class, 'token'])->name('booking.bayar');
+    Route::post('/booking/{booking}/refund', [RefundController::class, 'minta'])->name('booking.refund');
+    Route::post('/booking/{booking}/review', [ReviewController::class, 'store'])->name('booking.review');
+});
+
+Route::middleware(['auth'])->group(function () {
     Route::post('/booking/{booking}/bayar-qris', [MidtransController::class, 'qris'])->name('booking.bayar-qris');
     Route::get('/booking/{booking}/status-bayar', [MidtransController::class, 'statusBayar'])->name('booking.status-bayar');
-    Route::post('/booking/{booking}/refund', [RefundController::class, 'minta'])->name('booking.refund');
 });
 
 Route::middleware(['auth', 'role:pegawai,admin'])->group(function () {
     Route::get('/pegawai', [DashboardController::class, 'pegawai'])->name('dashboard.pegawai');
     Route::get('/pegawai/booking', [PegawaiBookingController::class, 'index'])->name('pegawai.booking');
+    Route::post('/pegawai/booking/{booking}/tandai-lunas', [PegawaiBookingController::class, 'tandaiLunas'])->name('pegawai.booking.tandai-lunas');
     Route::post('/pegawai/booking/{booking}/konfirmasi', [PegawaiBookingController::class, 'konfirmasi'])->name('pegawai.booking.konfirmasi');
     Route::post('/pegawai/booking/{booking}/checkin', [PegawaiBookingController::class, 'checkin'])->name('pegawai.booking.checkin');
     Route::post('/pegawai/booking/{booking}/selesai', [PegawaiBookingController::class, 'selesai'])->name('pegawai.booking.selesai');
@@ -80,6 +86,8 @@ Route::middleware(['auth', 'role:pegawai,admin'])->group(function () {
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin', [DashboardController::class, 'admin'])->name('dashboard.admin');
     Route::get('/admin/menu', [AdminMenuController::class, 'index'])->name('admin.menu.index');
+    Route::post('/admin/menu', [AdminMenuController::class, 'store'])->name('admin.menu.store');
+    Route::delete('/admin/menu/{menu}', [AdminMenuController::class, 'destroy'])->name('admin.menu.destroy');
     Route::get('/admin/menu/{menu}/edit', [AdminMenuController::class, 'edit'])->name('admin.menu.edit');
     Route::put('/admin/menu/{menu}', [AdminMenuController::class, 'update'])->name('admin.menu.update');
 });

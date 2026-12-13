@@ -110,6 +110,7 @@ class DashboardController extends Controller
         return view('dashboard.pegawai', [
             'jumlahUnit' => $units->count(),
             'jumlahBooking' => Booking::count(),
+            'refundDiminta' => Payment::where('refund_status', 'diminta')->count(),
             'stats' => [
                 'berlangsung' => Booking::where('status', 'active')->count(),
                 'selesaiHariIni' => Booking::where('status', 'done')

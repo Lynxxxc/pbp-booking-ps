@@ -40,6 +40,14 @@
             </div>
         @endif
 
+
+        @if (($refundDiminta ?? 0) > 0)
+            <a href="{{ route('pegawai.booking') }}" class="btn-hard mt-6 flex items-center justify-between gap-3 rounded-2xl px-5 py-4" style="background:#ffb020;color:#10131a !important">
+                <span class="text-sm font-extrabold">🔔 Ada {{ $refundDiminta }} permintaan refund menunggu keputusan</span>
+                <span class="text-sm font-extrabold underline">Lihat di Kelola Booking →</span>
+            </a>
+        @endif
+
         {{-- RINGKASAN --}}
         <div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
             <div class="rounded-2xl sticker p-5 backdrop-blur">

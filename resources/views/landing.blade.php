@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>Save Point PlayStation - Rental PS4 &amp; PS5</title>
+  <meta name="description" content="Save Point PlayStation — rental PS4 & PS5 per jam dengan booking online, pembayaran QRIS dan e-wallet, ruang reguler dan VIP room. Booking sekarang, datang, langsung main.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://savepointplaystation.my.id/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Save Point PlayStation">
+  <meta property="og:title" content="Save Point PlayStation - Rental PS4 & PS5">
+  <meta property="og:description" content="Rental PS4 & PS5 per jam, booking online, bayar QRIS. Ruang reguler dan VIP room, siap main tanpa ribet.">
+  <meta property="og:url" content="https://savepointplaystation.my.id/">
+  <meta property="og:image" content="https://savepointplaystation.my.id/images/rooms/gambar%20vip%20room.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') . '?v=2' }}">
 
   <script>
     // Terapkan tema tersimpan sebelum halaman digambar (biar tidak kedip).
@@ -67,7 +78,7 @@
 
     /* ===== Tab bar bawah khusus HP: navigasi ikon ala aplikasi (sama seperti layout app) ===== */
     #mobile-tabbar { display: none; }
-    #mobile-tabbar .tab-item { color: #10131a; }
+    #mobile-tabbar .tab-item { color: #10131a; min-height: 48px; }
     #mobile-tabbar .tab-active { background: #ffd21f; }
   
     /* ===== Navbar floating pill ===== */
@@ -153,7 +164,7 @@
   <header id="site-header" class="fixed inset-x-0 top-0 z-40 flex justify-center px-4 pt-4 sm:px-6">
     <div id="nav-pill" class="flex w-full max-w-7xl items-center justify-between gap-2 rounded-full border-2 border-white/25 bg-[#0b2ea6]/60 py-1.5 pl-2 pr-2 shadow-[0_10px_30px_rgba(0,0,0,0.25)] backdrop-blur-md">
       <a id="nav-logo" href="{{ route('home') }}" class="flex shrink-0 items-center gap-2.5 pl-1">
-        <span id="nav-chip" class="chip flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ffd21f] text-lg font-black text-[#10131a]">✦</span>
+        <span id="nav-chip" class="chip flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ffd21f] text-lg font-black text-[#10131a]"><svg viewBox="0 0 64 64" style="width:26px;height:26px" aria-hidden="true"><path d="M20 22h24c6 0 10 4 12 12l1.5 7c.6 3-1.8 5.5-4.7 4.8-2-.5-3.6-1.8-4.9-3.6L45 38H19l-2.9 4.2c-1.3 1.8-2.9 3.1-4.9 3.6C8.3 46.5 5.9 44 6.5 41L8 34c2-8 6-12 12-12z" fill="#10131a"/><path d="M19 28v8M15 32h8" stroke="#ffd21f" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="29" r="2.4" fill="#ffd21f"/><circle cx="49" cy="34" r="2.4" fill="#ffd21f"/><circle cx="39" cy="34" r="2.4" fill="#ffd21f"/><circle cx="44" cy="39" r="2.4" fill="#ffd21f"/></svg></span>
         <span id="nav-brand-wrap">
           <span class="block whitespace-nowrap font-display text-sm font-extrabold uppercase leading-none tracking-tight text-white sm:text-xl">
             Save Point <span id="nav-brand-ps" class="text-[#ffd21f]">PlayStation</span>
@@ -170,9 +181,9 @@
             <li class="hidden sm:block"><a href="#cara-sewa" data-nav="cara-sewa" class="nav-link block rounded-full px-4 py-1.5 text-white transition hover:bg-white/15">Cara Sewa</a></li>
           </ul>
           @auth
-            <a href="{{ route(auth()->user()->role === 'admin' ? 'dashboard.admin' : (auth()->user()->role === 'pegawai' ? 'dashboard.pegawai' : 'dashboard.pengguna')) }}" data-goto id="nav-cta" class="btn-hard shrink-0 rounded-full bg-[#ff4b2e] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-white">Dashboard</a>
+            <a href="{{ route(auth()->user()->role === 'admin' ? 'dashboard.admin' : (auth()->user()->role === 'pegawai' ? 'dashboard.pegawai' : 'dashboard.pengguna')) }}" data-goto id="nav-cta" class="btn-hard shrink-0 rounded-full px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-white" style="background:#e0340f;color:#fff !important">Dashboard</a>
           @else
-            <a href="{{ route('login') }}" data-goto id="nav-cta" class="btn-hard shrink-0 rounded-full bg-[#ff4b2e] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-white">Login</a>
+            <a href="{{ route('login') }}" data-goto id="nav-cta" class="btn-hard shrink-0 rounded-full px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-white" style="background:#e0340f;color:#fff !important">Login</a>
           @endauth
         </nav>
       </div>
@@ -317,7 +328,7 @@
   <section id="susun" class="relative z-10">
     <div id="asmStage" class="relative h-[320vh]">
       <div id="asmSticky" class="mat-grid sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden">
-        <p class="absolute inset-x-0 top-24 text-center font-display text-xs font-extrabold uppercase tracking-[0.35em] text-white/70 sm:top-28">Terus scroll — setup-nya ke-rakit sendiri</p>
+        <p class="absolute inset-x-0 top-24 text-center font-display text-xs font-extrabold uppercase tracking-[0.35em] text-white/90 sm:top-28">Terus scroll — setup-nya ke-rakit sendiri</p>
 
         <div id="asmScene" class="relative w-[min(680px,94vw)]">
           {{-- Strip LED di atas TV --}}
@@ -428,7 +439,7 @@
           <a href="#paket" class="btn-hard pointer-events-auto relative mt-9 rounded-full bg-[#ff4b2e] px-9 py-4 font-display text-lg font-extrabold uppercase tracking-wide text-white">Booking Sekarang →</a>
         </div>
 
-        <div id="asmHint" class="absolute inset-x-0 bottom-8 flex flex-col items-center gap-2 text-white/50 transition-opacity duration-300">
+        <div id="asmHint" class="absolute inset-x-0 bottom-8 flex flex-col items-center gap-2 text-white/85 transition-opacity duration-300">
           <span class="text-[11px] font-bold uppercase tracking-[0.35em]">Scroll</span>
           <span class="block h-10 w-px animate-pulse bg-gradient-to-b from-[#ffd21f] to-transparent"></span>
         </div>
@@ -541,7 +552,7 @@
         <h2 class="font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
           Pilih <span class="text-[#ffd21f]">Unit</span> Kamu
         </h2>
-        <p class="mt-3 max-w-xl font-medium text-white/75">
+        <p class="mt-3 max-w-xl font-medium text-white/90">
           Daftar unit di bawah ini tampil langsung dari data rental kami. Pilih unit yang tersedia, lalu pesan.
         </p>
       </div>
@@ -576,7 +587,7 @@
           <p class="mt-2 flex-1 text-sm font-medium leading-relaxed text-[#10131a]/60">{{ $unit->description }}</p>
 
           <div class="mt-5 border-t-2 border-dashed border-[#10131a]/20 pt-5 font-display text-3xl font-extrabold">
-            Rp{{ number_format($unit->price_per_hour, 0, ',', '.') }}<span class="text-sm font-bold normal-case text-[#10131a]/45">/jam</span>
+            Rp{{ number_format($unit->price_per_hour, 0, ',', '.') }}<span class="text-sm font-bold normal-case text-[#10131a]/70">/jam</span>
           </div>
 
           @if ($unit->status === 'available')
@@ -606,10 +617,10 @@
           @endif
         </div>
       @empty
-        <p class="col-span-full text-center font-medium text-white/75">Belum ada unit yang terdaftar saat ini.</p>
+        <p class="col-span-full text-center font-medium text-white/90">Belum ada unit yang terdaftar saat ini.</p>
       @endforelse
     </div>
-    <p id="filterEmpty" class="mt-10 hidden text-center font-medium text-white/75">Tidak ada unit yang cocok dengan filter ini.</p>
+    <p id="filterEmpty" class="mt-10 hidden text-center font-medium text-white/90">Tidak ada unit yang cocok dengan filter ini.</p>
   </section>
 
   {{-- CARA SEWA — empat kartu stiker bernomor warna-warni. --}}
@@ -643,6 +654,50 @@
   </section>
 
   {{-- TENTANG — foto ruangan dalam bingkai stiker miring. --}}
+
+  <section id="ulasan" class="relative z-10 scroll-mt-28 mx-auto max-w-7xl px-6 py-20">
+    <div class="text-center">
+      <p class="font-display text-sm font-extrabold uppercase tracking-[0.3em] text-[#ffd21f]">Kata Mereka</p>
+      <h2 class="mt-2 font-display text-4xl font-extrabold uppercase text-white sm:text-5xl">Rating &amp; Ulasan</h2>
+      <p class="mx-auto mt-3 max-w-xl text-white/90">Unit dengan rating tertinggi dari penyewa yang sudah selesai main.</p>
+    </div>
+
+    @if (($topUnits ?? collect())->isNotEmpty())
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        @foreach ($topUnits as $i => $u)
+          @php $r = $ratingPerUnit->get((string) $u->_id); @endphp
+          <div class="sticker rounded-[1.6rem] p-6" style="background:#fff;color:#10131a">
+            <div class="flex items-center justify-between">
+              <span class="chip rounded-full px-3 py-1 text-xs font-extrabold" style="background:#ffd21f;color:#10131a">#{{ $i + 1 }} Terfavorit</span>
+              <span class="text-lg font-extrabold" style="color:#f59e0b">★ {{ number_format($r->rata, 1, ',', '.') }}</span>
+            </div>
+            <h3 class="mt-4 font-display text-2xl font-extrabold">{{ $u->name }}</h3>
+            <p class="mt-1 text-sm font-semibold" style="color:#475569">dari {{ $r->jumlah }} ulasan · Rp {{ number_format($u->price_per_hour, 0, ',', '.') }}/jam</p>
+            <a href="{{ route('booking.create', $u) }}" class="btn-hard mt-5 inline-block rounded-full px-5 py-2.5 text-sm font-extrabold" style="background:#ff4b2e;color:#fff !important">Booking Sekarang</a>
+          </div>
+        @endforeach
+      </div>
+    @endif
+
+    @if (($reviewTerbaru ?? collect())->isNotEmpty())
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        @foreach ($reviewTerbaru as $rev)
+          <div class="sticker rounded-[1.6rem] p-6" style="background:#fff;color:#10131a">
+            <p style="color:#f59e0b;font-size:18px;letter-spacing:2px">{{ str_repeat('★', $rev->rating) }}<span style="color:#cbd5e1">{{ str_repeat('★', 5 - $rev->rating) }}</span></p>
+            <p class="mt-3 text-sm font-medium leading-relaxed">“{{ $rev->komentar ?: 'Pengalaman main yang menyenangkan!' }}”</p>
+            <p class="mt-4 text-sm font-extrabold">{{ $rev->nama }}</p>
+            <p class="text-xs font-semibold" style="color:#475569">{{ $rev->unit }}</p>
+          </div>
+        @endforeach
+      </div>
+    @else
+      <div class="sticker mx-auto mt-10 max-w-xl rounded-[1.6rem] p-8 text-center" style="background:#fff;color:#10131a">
+        <p class="font-display text-xl font-extrabold">Belum ada ulasan</p>
+        <p class="mt-2 text-sm font-medium" style="color:#475569">Selesaikan sesi main pertamamu, lalu beri rating dari halaman Booking Saya.</p>
+      </div>
+    @endif
+  </section>
+
   <section id="tentang" class="relative z-10 scroll-mt-28 mx-auto max-w-6xl px-6 py-20">
     <div class="grid items-center gap-12 sm:grid-cols-2 sm:gap-14">
       <div>
@@ -667,13 +722,13 @@
                 <img src="{{ asset('images/rooms/gambar vip room.jpg') }}" alt="Ruang VIP Save Point PlayStation" class="block w-full object-cover" style="aspect-ratio:4/3" />
               </div>
               <div class="w-full shrink-0" aria-hidden="true">
-                <img src="{{ asset('images/rooms/gambar rental ps.jpg') }}" alt="" class="block w-full object-cover" style="aspect-ratio:4/3" />
+                <img src="{{ asset('images/rooms/gambar rental ps.jpg') }}" alt="Ruang reguler Save Point PlayStation" class="block w-full object-cover" style="aspect-ratio:4/3" />
               </div>
             </div>
           </div>
           <div id="roomDots" class="mt-3 flex items-center justify-center gap-2">
-            <button type="button" data-slide="0" aria-label="Ruang reguler" class="h-3.5 w-3.5 rounded-full border-2 border-[#10131a]" style="background:#ffd21f;"></button>
-            <button type="button" data-slide="1" aria-label="Ruang VIP" class="h-3.5 w-3.5 rounded-full border-2 border-[#10131a]" style="background:rgba(16,19,26,.25);"></button>
+            <button type="button" data-slide="0" aria-label="Ruang reguler" class="h-6 w-6 rounded-full border-2 border-[#10131a]" style="background:#ffd21f;"></button>
+            <button type="button" data-slide="1" aria-label="Ruang VIP" class="h-6 w-6 rounded-full border-2 border-[#10131a]" style="background:rgba(16,19,26,.25);"></button>
           </div>
         </figure>
         <span id="roomChip" class="chip absolute -bottom-5 -left-4 -rotate-6 rounded-full bg-[#ffd21f] px-4 py-1.5 font-display text-sm font-extrabold uppercase tracking-wide text-[#10131a]" style="z-index:2; transition: opacity .35s ease;">★ Ruang Reguler</span>

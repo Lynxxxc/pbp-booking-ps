@@ -43,6 +43,27 @@
             <div class="mt-6 rounded-2xl sticker p-4 text-sm font-semibold text-emerald-700">{{ session('success') }}</div>
         @endif
 
+
+        <div class="mt-8 rounded-2xl sticker p-6">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider">Tambah Menu</h2>
+            @if ($errors->any())
+                <div class="mt-3 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-600">{{ $errors->first() }}</div>
+            @endif
+            <form method="POST" action="{{ route('admin.menu.store') }}" enctype="multipart/form-data" class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                @csrf
+                <input name="name" required placeholder="Nama menu" value="{{ old('name') }}" class="rounded-xl border-2 border-[#10131a] bg-white px-4 py-2.5 text-sm font-medium text-[#10131a] placeholder-[#10131a]/35 focus:outline-none">
+                <select name="category" required class="rounded-xl border-2 border-[#10131a] bg-white px-4 py-2.5 text-sm font-medium text-[#10131a] focus:outline-none">
+                    <option value="food">Makanan</option>
+                    <option value="drink">Minuman</option>
+                </select>
+                <input name="price" type="number" min="0" required placeholder="Harga (Rp)" value="{{ old('price') }}" class="rounded-xl border-2 border-[#10131a] bg-white px-4 py-2.5 text-sm font-medium text-[#10131a] placeholder-[#10131a]/35 focus:outline-none">
+                <input name="stock" type="number" min="0" placeholder="Stok" value="{{ old('stock') }}" class="rounded-xl border-2 border-[#10131a] bg-white px-4 py-2.5 text-sm font-medium text-[#10131a] placeholder-[#10131a]/35 focus:outline-none">
+                <input name="description" placeholder="Deskripsi (opsional)" value="{{ old('description') }}" class="rounded-xl border-2 border-[#10131a] bg-white px-4 py-2.5 text-sm font-medium text-[#10131a] placeholder-[#10131a]/35 focus:outline-none">
+                <input name="gambar" type="file" accept="image/*" class="rounded-xl border-2 border-[#10131a] bg-white px-4 py-2 text-sm font-medium text-[#10131a] focus:outline-none">
+                <button type="submit" class="btn-hard rounded-xl px-4 py-2.5 text-sm font-extrabold text-[#10131a] sm:col-span-2 lg:col-span-3" style="background:#ffd21f">+ Tambah Menu</button>
+            </form>
+        </div>
+
         <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @forelse ($menus as $m)
                 <div class="flex flex-col rounded-2xl sticker p-6">
@@ -76,6 +97,11 @@
                            class="btn-hard rounded-lg bg-[#ffd21f] px-3 py-1.5 text-xs font-extrabold text-[#10131a]">
                             Edit
                         </a>
+                        <form method="POST" action="{{ route('admin.menu.destroy', $m) }}" data-confirm="Hapus menu {{ $m->name }}?" class="inline">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn-hard rounded-lg px-3 py-1.5 text-xs font-extrabold" style="background:#ff4b2e;color:#fff !important">Hapus</button>
+                        </form>
                     </div>
                 </div>
             @empty

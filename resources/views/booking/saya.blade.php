@@ -92,6 +92,23 @@
                                 </button>
                             </form>
                         @endif
+                        @if ($b->status === 'done' && ! isset($reviews[(string) $b->_id]))
+                            <form method="POST" action="{{ route('booking.review', $b) }}" class="mt-4 rounded-2xl border-2 border-[#10131a] bg-white p-4" style="color:#10131a">
+                                @csrf
+                                <p class="text-sm font-extrabold">Gimana pengalaman mainnya? Beri rating</p>
+                                <div class="mt-2 flex items-center gap-1" data-star-group>
+                                    @for ($i = 1; $i <= 5; $i++)
+                                        <button type="button" data-star="{{ $i }}" style="font-size:26px;line-height:1;color:#cbd5e1;background:none;border:none;cursor:pointer;padding:0 2px">★</button>
+                                    @endfor
+                                    <input type="hidden" name="rating" value="5">
+                                </div>
+                                <textarea name="komentar" rows="2" maxlength="500" placeholder="Tulis ulasanmu (opsional)" class="mt-3 w-full rounded-xl border-2 border-[#10131a] px-3 py-2 text-sm" style="color:#10131a"></textarea>
+                                <button type="submit" class="btn-hard mt-3 rounded-full px-5 py-2 text-sm font-extrabold" style="background:#ffd21f;color:#10131a !important">Kirim Review</button>
+                            </form>
+                        @elseif ($b->status === 'done' && isset($reviews[(string) $b->_id]))
+                            <p class="mt-3 text-sm font-bold">Rating kamu: <span style="color:#f59e0b">{{ str_repeat('★', (int) $reviews[(string) $b->_id]->rating) }}</span></p>
+                        @endif
+
                     </div>
                 </div>
             @empty
@@ -105,6 +122,18 @@
             @endforelse
         </div>
     </section>
+
+    <script>
+    document.querySelectorAll('[data-star-group]').forEach(function (group) {
+        var input = group.querySelector('input[name="rating"]');
+        var stars = group.querySelectorAll('[data-star]');
+        function paint(n) { stars.forEach(function (st) { st.style.color = Number(st.dataset.star) <= n ? '#f59e0b' : '#cbd5e1'; }); }
+        stars.forEach(function (st) {
+            st.addEventListener('click', function () { input.value = st.dataset.star; paint(Number(st.dataset.star)); });
+        });
+        paint(5);
+    });
+    </script>
 @endsection
 
 @push('scripts')

@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Save Point PlayStation')</title>
+    <meta name="description" content="Save Point PlayStation — rental PS4 & PS5 per jam dengan booking online dan pembayaran QRIS.">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') . '?v=2' }}">
 
     <script>
         // Terapkan tema tersimpan sebelum halaman digambar (biar tidak kedip).
@@ -165,6 +167,15 @@
             #site-header.is-compact #nav-chip { width: 2.5rem; height: 2.5rem; font-size: 1.125rem; }
             #site-header.is-compact #nav-links-wrap { flex: 0 0 auto; }
         }
+            input::-ms-reveal, input::-ms-clear { display: none; }
+        .custom-select { position: relative; }
+        .custom-select-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: .5rem; text-align: left; cursor: pointer; }
+        .custom-select-list { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 60; background: #fff; border: 2px solid #10131a; border-radius: 14px; box-shadow: 4px 4px 0 #10131a; padding: 6px; max-height: 240px; overflow-y: auto; display: none; }
+        .custom-select.open .custom-select-list { display: block; }
+        .custom-select-item { display: block; width: 100%; text-align: left; padding: 8px 12px; border-radius: 9px; font-size: 14px; font-weight: 600; color: #10131a; background: none; border: none; cursor: pointer; }
+        .custom-select-item:hover { background: rgba(11,46,166,.08); }
+        .custom-select-item.selected { background: #ffd21f; }
+
     </style>
 </head>
 <body class="flex min-h-screen flex-col overflow-x-hidden font-sans text-white antialiased">
@@ -209,7 +220,7 @@
     <header id="site-header" class="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
         <div id="nav-pill" class="flex items-center justify-between gap-2 rounded-full border-2 border-white/25 bg-[#0b2ea6]/60 py-1.5 pl-2 pr-2 shadow-[0_10px_30px_rgba(0,0,0,0.25)] backdrop-blur-md">
             <a id="nav-logo" href="{{ route('home') }}" class="flex shrink-0 items-center gap-2.5 pl-1">
-                <span id="nav-chip" class="chip flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ffd21f] text-lg font-black text-[#10131a]">✦</span>
+                <span id="nav-chip" class="chip flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ffd21f] text-lg font-black text-[#10131a]"><svg viewBox="0 0 64 64" style="width:26px;height:26px" aria-hidden="true"><path d="M20 22h24c6 0 10 4 12 12l1.5 7c.6 3-1.8 5.5-4.7 4.8-2-.5-3.6-1.8-4.9-3.6L45 38H19l-2.9 4.2c-1.3 1.8-2.9 3.1-4.9 3.6C8.3 46.5 5.9 44 6.5 41L8 34c2-8 6-12 12-12z" fill="#10131a"/><path d="M19 28v8M15 32h8" stroke="#ffd21f" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="29" r="2.4" fill="#ffd21f"/><circle cx="49" cy="34" r="2.4" fill="#ffd21f"/><circle cx="39" cy="34" r="2.4" fill="#ffd21f"/><circle cx="44" cy="39" r="2.4" fill="#ffd21f"/></svg></span>
                 <span id="nav-brand-wrap">
                     <span class="block whitespace-nowrap font-display text-lg font-extrabold uppercase leading-none tracking-tight text-white sm:text-xl">
                         Save Point <span id="nav-brand-ps" class="text-[#ffd21f]">PlayStation</span>
@@ -468,5 +479,58 @@
         confirmModal.addEventListener('click', (e) => { if (e.target === confirmModal) closeConfirm(); });
     </script>
     @stack('scripts')
+
+    <script>
+    (function () {
+        document.querySelectorAll('select').forEach(function (sel) {
+            if (sel.dataset.customSelect) return;
+            sel.dataset.customSelect = '1';
+            var wrap = document.createElement('div');
+            wrap.className = 'custom-select';
+            sel.parentNode.insertBefore(wrap, sel);
+            wrap.appendChild(sel);
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'custom-select-btn ' + sel.className;
+            var label = document.createElement('span');
+            var arrow = document.createElement('span');
+            arrow.textContent = '▾';
+            btn.appendChild(label); btn.appendChild(arrow);
+            var list = document.createElement('div');
+            list.className = 'custom-select-list';
+            function sync() {
+                var opt = sel.options[sel.selectedIndex];
+                label.textContent = opt ? opt.textContent.trim() : '';
+                list.querySelectorAll('.custom-select-item').forEach(function (it, i) {
+                    it.classList.toggle('selected', i === sel.selectedIndex);
+                });
+            }
+            Array.prototype.forEach.call(sel.options, function (opt, i) {
+                var item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'custom-select-item';
+                item.textContent = opt.textContent.trim();
+                item.addEventListener('click', function () {
+                    sel.selectedIndex = i;
+                    sel.dispatchEvent(new Event('change', { bubbles: true }));
+                    wrap.classList.remove('open');
+                    sync();
+                });
+                list.appendChild(item);
+            });
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                document.querySelectorAll('.custom-select.open').forEach(function (w) { if (w !== wrap) w.classList.remove('open'); });
+                wrap.classList.toggle('open');
+            });
+            document.addEventListener('click', function () { wrap.classList.remove('open'); });
+            sel.style.display = 'none';
+            wrap.appendChild(btn);
+            wrap.appendChild(list);
+            sel.addEventListener('change', sync);
+            sync();
+        });
+    })();
+    </script>
 </body>
 </html>

@@ -79,7 +79,6 @@
                             class="mt-2 w-full rounded-xl border border-[#10131a]/30 bg-white px-4 py-3 text-sm font-medium text-[#10131a] transition focus:border-[#0b2ea6] focus:outline-none focus:ring-2 focus:ring-[#0b2ea6]/25">
                         <option value="cash" @selected(old('metode') === 'cash')>Tunai di tempat</option>
                         <option value="qris" @selected(old('metode') === 'qris')>QRIS</option>
-                        <option value="e-wallet" @selected(old('metode') === 'e-wallet')>E-Wallet</option>
                     </select>
                 </div>
             </div>

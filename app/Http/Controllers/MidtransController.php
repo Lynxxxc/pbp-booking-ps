@@ -16,7 +16,7 @@ class MidtransController extends Controller
      */
     public function token(Booking $booking)
     {
-        abort_unless((string) $booking->user_id === (string) auth()->id(), 403);
+        abort_unless((string) $booking->user_id === (string) auth()->id() || in_array(auth()->user()->role ?? null, ['pegawai', 'admin'], true), 403);
         abort_if(in_array($booking->status, ['cancelled', 'done'], true), 422, 'Booking ini sudah tidak bisa dibayar.');
 
         $payment = Payment::where('booking_id', (string) $booking->_id)->first();
@@ -148,7 +148,7 @@ class MidtransController extends Controller
      */
     public function qris(Request $request, Booking $booking)
     {
-        abort_unless((string) $booking->user_id === (string) auth()->id(), 403);
+        abort_unless((string) $booking->user_id === (string) auth()->id() || in_array(auth()->user()->role ?? null, ['pegawai', 'admin'], true), 403);
         abort_if(in_array($booking->status, ['cancelled', 'done'], true), 422, 'Booking ini sudah tidak bisa dibayar.');
 
         $payment = Payment::where('booking_id', (string) $booking->_id)->first();
@@ -203,7 +203,7 @@ class MidtransController extends Controller
 
     public function statusBayar(Request $request, Booking $booking)
     {
-        abort_unless((string) $booking->user_id === (string) $request->user()->_id, 403);
+        abort_unless((string) $booking->user_id === (string) $request->user()->_id || in_array($request->user()->role ?? null, ['pegawai', 'admin'], true), 403);
 
         $payment = Payment::where('booking_id', (string) $booking->_id)
             ->orWhere('booking_id', $booking->_id)

@@ -62,7 +62,7 @@
                                     <form method="POST" action="{{ route('admin.pegawai.destroy', $p) }}" data-confirm="Hapus pegawai {{ $p->name }}?" class="inline">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="rounded-full px-3 py-1 text-xs font-extrabold text-white" style="background:#ff4b2e">Hapus</button>
+                                        <button type="submit" class="btn-hard rounded-full px-3 py-1 text-xs font-extrabold text-white" style="background:#ff4b2e;padding:1px 8px !important;font-size:10px !important;line-height:1.4 !important;box-shadow:2px 2px 0 #10131a;color:#fff !important">Hapus</button>
                                     </form>
                                 </td>
                             </tr>

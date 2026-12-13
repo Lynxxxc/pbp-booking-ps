@@ -57,6 +57,7 @@
 
             <div>
                 <label for="password" class="block text-sm font-semibold text-white">Password Baru</label>
+                <div class="relative mt-2">
                 <input id="password"
                        name="password"
                        type="password"
@@ -64,18 +65,23 @@
                        autofocus
                        autocomplete="new-password"
                        placeholder="Minimal 8 karakter"
-                       class="mt-2 w-full rounded-xl border border-[#10131a]/30 bg-white px-4 py-3 text-sm font-medium text-[#10131a] placeholder-[#10131a]/35 transition focus:border-[#0b2ea6] focus:outline-none focus:ring-2 focus:ring-[#0b2ea6]/25">
+                       class="w-full rounded-xl border border-[#10131a]/30 bg-white py-3 pl-4 pr-20 text-sm font-medium text-[#10131a] placeholder-[#10131a]/35 transition focus:border-[#0b2ea6] focus:outline-none focus:ring-2 focus:ring-[#0b2ea6]/25">
+                    <button type="button" id="toggle-password" style="position:absolute;top:0;bottom:0;right:1rem;z-index:2;color:#0b2ea6;font-size:12px;font-weight:700;background:none;border:none;cursor:pointer">Lihat</button>
+                </div>
             </div>
 
             <div>
                 <label for="password_confirmation" class="block text-sm font-semibold text-white">Ulangi Password Baru</label>
+                <div class="relative mt-2">
                 <input id="password_confirmation"
                        name="password_confirmation"
                        type="password"
                        required
                        autocomplete="new-password"
                        placeholder="Ketik ulang password baru"
-                       class="mt-2 w-full rounded-xl border border-[#10131a]/30 bg-white px-4 py-3 text-sm font-medium text-[#10131a] placeholder-[#10131a]/35 transition focus:border-[#0b2ea6] focus:outline-none focus:ring-2 focus:ring-[#0b2ea6]/25">
+                       class="w-full rounded-xl border border-[#10131a]/30 bg-white py-3 pl-4 pr-20 text-sm font-medium text-[#10131a] placeholder-[#10131a]/35 transition focus:border-[#0b2ea6] focus:outline-none focus:ring-2 focus:ring-[#0b2ea6]/25">
+                    <button type="button" id="toggle-password-confirm" style="position:absolute;top:0;bottom:0;right:1rem;z-index:2;color:#0b2ea6;font-size:12px;font-weight:700;background:none;border:none;cursor:pointer">Lihat</button>
+                </div>
             </div>
 
             <button type="submit"
@@ -86,3 +92,21 @@
     </div>
 </section>
 @endsection
+@push('scripts')
+<script>
+    (function () {
+        const bindToggle = (inputId, buttonId) => {
+            const input = document.getElementById(inputId);
+            const btn = document.getElementById(buttonId);
+            if (!input || !btn) return;
+            btn.addEventListener('click', () => {
+                const isHidden = input.type === 'password';
+                input.type = isHidden ? 'text' : 'password';
+                btn.textContent = isHidden ? 'Sembunyi' : 'Lihat';
+            });
+        };
+        bindToggle('password', 'toggle-password');
+        bindToggle('password_confirmation', 'toggle-password-confirm');
+    })();
+</script>
+@endpush
