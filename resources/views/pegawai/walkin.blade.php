@@ -4,10 +4,6 @@
 
 @section('content')
 <section class="mx-auto max-w-2xl px-4 py-12">
-    <a href="{{ route('pegawai.booking') }}"
-       class="mb-6 inline-flex items-center gap-2 text-sm text-white/75 transition hover:text-pink-300">
-        <span>←</span> Kembali ke Kelola Booking
-    </a>
 
     <div class="rounded-3xl sticker p-8 shadow-2xl shadow-black/60 backdrop-blur-xl">
         <h1 class="font-display text-3xl font-bold uppercase tracking-wide text-pink-300">Booking Walk-in</h1>
@@ -51,14 +47,14 @@
                 <div>
                     <label for="tanggal" class="block text-sm font-semibold text-white">Tanggal Main</label>
                     <input id="tanggal" name="tanggal" type="date" required
-                           value="{{ old('tanggal', now()->format('Y-m-d')) }}"
+                           value="{{ old('tanggal', now()->ceilMinute(30)->format('Y-m-d')) }}"
                            min="{{ now()->format('Y-m-d') }}"
                            class="mt-2 w-full rounded-xl border border-[#10131a]/30 bg-white px-4 py-3 text-sm font-medium text-[#10131a] transition focus:border-[#0b2ea6] focus:outline-none focus:ring-2 focus:ring-[#0b2ea6]/25">
                 </div>
                 <div>
                     <label for="jam_mulai" class="block text-sm font-semibold text-white">Jam Mulai</label>
                     <input id="jam_mulai" name="jam_mulai" type="time" required
-                           value="{{ old('jam_mulai', now()->format('H:i')) }}"
+                           value="{{ old('jam_mulai', now()->ceilMinute(30)->format('H:i')) }}"
                            class="mt-2 w-full rounded-xl border border-[#10131a]/30 bg-white px-4 py-3 text-sm font-medium text-[#10131a] transition focus:border-[#0b2ea6] focus:outline-none focus:ring-2 focus:ring-[#0b2ea6]/25">
                 </div>
             </div>

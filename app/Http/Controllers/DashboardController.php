@@ -70,6 +70,22 @@ class DashboardController extends Controller
                 ->orderByDesc('created_at')
                 ->limit(10)
                 ->get(),
+            'keranjang' => collect(session('keranjang_menu', []))
+                ->map(function ($qty, $menuId) use ($semuaMenu) {
+                    $menu = $semuaMenu->first(fn ($m) => (string) $m->_id === (string) $menuId)
+                        ?? Menu::find($menuId);
+                    if (! $menu) {
+                        return null;
+                    }
+
+                    return (object) [
+                        'menu' => $menu,
+                        'qty' => (int) $qty,
+                        'subtotal' => (int) $menu->price * (int) $qty,
+                    ];
+                })
+                ->filter()
+                ->values(),
         ]);
     }
 
@@ -146,6 +162,8 @@ class DashboardController extends Controller
                     'qty' => $o->qty,
                     'total' => $o->total,
                     'waktu' => $o->created_at,
+                    'metode' => $o->payment_method ?? 'tunai',
+                    'lunas' => ($o->payment_status ?? 'pending') === 'paid',
                 ]),
         ]);
     }

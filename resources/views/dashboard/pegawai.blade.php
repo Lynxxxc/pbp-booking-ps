@@ -144,6 +144,9 @@
                                     <p class="font-bold text-white">{{ $o->menu }} <span class="text-pink-300">x{{ $o->qty }}</span></p>
                                     <p class="mt-0.5 text-sm text-slate-400">{{ $o->nama }} &middot; Rp{{ number_format($o->total, 0, ',', '.') }}</p>
                                     <p class="text-xs text-slate-500">{{ $o->waktu?->translatedFormat('d M, H:i') }}</p>
+                                    <span class="mt-1 inline-flex rounded-full px-2.5 py-0.5 text-xs font-extrabold" style="background: {{ ($o->lunas ?? false) ? '#5ce8b5' : '#ffd21f' }}; border: 2px solid #10131a; color: #10131a;">
+                                        {{ ($o->metode ?? 'tunai') === 'tunai' ? 'Tunai di Kasir' : strtoupper($o->metode) }} &middot; {{ ($o->lunas ?? false) ? 'Lunas' : 'Belum Bayar' }}
+                                    </span>
                                 </div>
                                 <form method="POST" action="{{ route('pegawai.menu-order.done', $o->id) }}">
                                     @csrf

@@ -12,9 +12,14 @@ use Illuminate\Support\Carbon;
 
 class BookingController extends Controller
 {
-    public function create(PsUnit $unit)
+    public function create(Request $request, PsUnit $unit)
     {
-        return view('booking.form', ['unit' => $unit]);
+        $tertunda = $request->session()->pull('booking_tertunda', []);
+        if (($tertunda['unit_id'] ?? null) !== (string) $unit->_id) {
+            $tertunda = [];
+        }
+
+        return view('booking.form', ['unit' => $unit, 'tertunda' => $tertunda]);
     }
 
     public function store(Request $request, PsUnit $unit)
@@ -23,12 +28,25 @@ class BookingController extends Controller
         // tapi menyelesaikan booking wajib akun sendiri. Sesi tamu diakhiri
         // dan pengguna diarahkan ke halaman login dengan pesan penjelasan.
         if (auth()->user()->email === 'tamu@savepoint.local') {
+            // Pilihan unit + jadwal disimpan supaya setelah login pengguna
+            // kembali ke form yang sama tanpa memilih ulang dari awal.
+            $tertunda = [
+                'unit_id' => (string) $unit->_id,
+                'tanggal' => $request->input('tanggal'),
+                'jam_mulai' => $request->input('jam_mulai'),
+                'durasi' => $request->input('durasi'),
+                'metode' => $request->input('metode'),
+                'phone' => $request->input('phone'),
+            ];
+
             auth()->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
+            $request->session()->put('booking_tertunda', $tertunda);
+            $request->session()->put('url.intended', route('booking.create', $unit));
 
             return redirect()->route('login')
-                ->withErrors(['email' => 'Kamu masuk sebagai tamu. Silakan login atau daftar dengan akun sendiri untuk membuat booking.']);
+                ->withErrors(['email' => 'Kamu masuk sebagai tamu. Silakan login atau daftar dengan akun sendiri untuk melanjutkan booking ' . $unit->name . ' — pilihanmu sudah kami simpan.']);
         }
 
         $data = $request->validate([

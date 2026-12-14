@@ -32,10 +32,6 @@
                     </a>
                 @endforeach
 
-                <a href="{{ route('dashboard.admin') }}"
-                   class="btn-hard rounded-xl bg-white px-4 py-2 text-sm font-extrabold text-[#10131a]">
-                    &larr; Dashboard Admin
-                </a>
             </div>
         </div>
 

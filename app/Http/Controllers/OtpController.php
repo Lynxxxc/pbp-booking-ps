@@ -118,7 +118,7 @@ class OtpController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('dashboard.pengguna')
+        return redirect()->intended(route('dashboard.pengguna'))
             ->with('status', 'Email berhasil diverifikasi. Selamat datang di Save Point PlayStation!');
     }
 

@@ -26,9 +26,6 @@
     .jam-live { margin-top: .25rem; font-size: .8rem; font-weight: 700; color: rgba(16,19,26,.7); }
 </style>
 <section class="mx-auto max-w-3xl px-4 py-10">
-    <a href="{{ route('dashboard.pegawai') }}" data-goto class="mb-6 inline-flex items-center gap-2 text-sm text-white/75 transition hover:text-pink-300">
-        <span>←</span> Kembali ke Dashboard
-    </a>
 
     <p class="text-xs font-semibold uppercase tracking-[0.35em] text-pink-300">Save Point PlayStation</p>
     <h1 class="mt-1 text-3xl font-extrabold text-white">Absen Pegawai</h1>

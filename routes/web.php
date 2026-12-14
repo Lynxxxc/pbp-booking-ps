@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminMenuController;
 use App\Http\Controllers\AdminPegawaiController;
+use App\Http\Controllers\AdminPembayaranController;
 use App\Http\Controllers\AbsensiController;
 use App\Http\Controllers\MenuOrderController;
 use App\Http\Controllers\MidtransController;
@@ -54,6 +55,14 @@ Route::middleware(['auth', 'role:pengguna'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'pengguna'])->name('dashboard.pengguna');
     Route::get('/menu', [DashboardController::class, 'menu'])->name('menu');
     Route::post('/menu/{menu}/pesan', [MenuOrderController::class, 'store'])->name('menu.order');
+    Route::post('/menu/keranjang/{menu}', [MenuOrderController::class, 'tambahKeranjang'])->name('menu.keranjang.tambah');
+    Route::post('/menu/keranjang/{menu}/ubah', [MenuOrderController::class, 'ubahKeranjang'])->name('menu.keranjang.ubah');
+    Route::post('/menu/keranjang/{menu}/hapus', [MenuOrderController::class, 'hapusKeranjang'])->name('menu.keranjang.hapus');
+    Route::post('/menu/checkout', [MenuOrderController::class, 'checkout'])->name('menu.checkout');
+    Route::post('/menu/checkout/{checkout}/bayar-qris', [MenuOrderController::class, 'bayarQris'])->name('menu.checkout.qris');
+    Route::post('/menu/checkout/{checkout}/bayar-ewallet', [MenuOrderController::class, 'bayarEwallet'])->name('menu.checkout.ewallet');
+    Route::get('/menu/checkout/{checkout}/status', [MenuOrderController::class, 'statusCheckout'])->name('menu.checkout.status');
+    Route::post('/menu/checkout/{checkout}/batal', [MenuOrderController::class, 'batalCheckout'])->name('menu.checkout.batal');
     Route::get('/booking/{unit}', [BookingController::class, 'create'])->name('booking.create');
     Route::post('/booking/{unit}', [BookingController::class, 'store'])->name('booking.store');
     Route::get('/booking-saya', [BookingController::class, 'saya'])->name('booking.saya');
@@ -86,6 +95,7 @@ Route::middleware(['auth', 'role:pegawai,admin'])->group(function () {
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin', [DashboardController::class, 'admin'])->name('dashboard.admin');
     Route::get('/admin/menu', [AdminMenuController::class, 'index'])->name('admin.menu.index');
+    Route::get('/admin/pembayaran', [AdminPembayaranController::class, 'index'])->name('admin.pembayaran.index');
     Route::post('/admin/menu', [AdminMenuController::class, 'store'])->name('admin.menu.store');
     Route::delete('/admin/menu/{menu}', [AdminMenuController::class, 'destroy'])->name('admin.menu.destroy');
     Route::get('/admin/menu/{menu}/edit', [AdminMenuController::class, 'edit'])->name('admin.menu.edit');

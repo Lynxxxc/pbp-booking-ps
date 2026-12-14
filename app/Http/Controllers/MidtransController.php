@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Booking;
+use App\Models\MenuOrder;
 use App\Models\Payment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
@@ -100,6 +101,19 @@ class MidtransController extends Controller
 
         $payment = Payment::where('midtrans_order_id', $orderId)->first();
         if (! $payment) {
+            // Mungkin pembayaran checkout menu (keranjang makanan/minuman).
+            $menuOrders = MenuOrder::where('midtrans_order_id', $orderId)->get();
+            if ($menuOrders->isNotEmpty()) {
+                $status = (string) $request->input('transaction_status');
+                $fraud = (string) $request->input('fraud_status', 'accept');
+                if (in_array($status, ['settlement', 'capture'], true) && $fraud === 'accept') {
+                    MenuOrder::where('midtrans_order_id', $orderId)
+                        ->update(['payment_status' => 'paid']);
+                }
+
+                return response()->json(['ok' => true]);
+            }
+
             // Tetap balas 200 supaya Midtrans tidak mengirim ulang terus.
             Log::warning('Midtrans notifikasi order tidak dikenal', ['order_id' => $orderId]);
 

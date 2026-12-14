@@ -3,6 +3,7 @@
 @section('title', 'Booking ' . $unit->name)
 
 @section('content')
+@php $mulaiDefault = now()->ceilMinute(30); $tertunda = $tertunda ?? []; @endphp
 <section class="mx-auto max-w-2xl px-4 py-12">
     <a href="{{ route('home') }}#paket" data-goto
        class="mb-6 inline-flex items-center gap-2 text-sm text-white/75 transition hover:text-pink-300">
@@ -40,14 +41,14 @@
                 <div>
                     <label for="tanggal" class="block text-sm font-semibold text-white">Tanggal Main</label>
                     <input id="tanggal" name="tanggal" type="date" required
-                           value="{{ old('tanggal', now()->format('Y-m-d')) }}"
+                           value="{{ old('tanggal', $tertunda['tanggal'] ?? $mulaiDefault->format('Y-m-d')) }}"
                            min="{{ now()->format('Y-m-d') }}"
                            class="mt-2 w-full rounded-xl border border-[#10131a]/30 bg-white px-4 py-3 text-sm font-medium text-[#10131a] transition focus:border-[#0b2ea6] focus:outline-none focus:ring-2 focus:ring-[#0b2ea6]/25">
                 </div>
                 <div>
                     <label for="jam_mulai" class="block text-sm font-semibold text-white">Jam Mulai</label>
                     <input id="jam_mulai" name="jam_mulai" type="time" required
-                           value="{{ old('jam_mulai', now()->format('H:i')) }}"
+                           value="{{ old('jam_mulai', $tertunda['jam_mulai'] ?? $mulaiDefault->format('H:i')) }}"
                            class="mt-2 w-full rounded-xl border border-[#10131a]/30 bg-white px-4 py-3 text-sm font-medium text-[#10131a] transition focus:border-[#0b2ea6] focus:outline-none focus:ring-2 focus:ring-[#0b2ea6]/25">
                 </div>
             </div>
@@ -57,7 +58,7 @@
                 <select id="durasi" name="durasi" required
                         class="mt-2 w-full rounded-xl border border-[#10131a]/30 bg-white px-4 py-3 text-sm font-medium text-[#10131a] transition focus:border-[#0b2ea6] focus:outline-none focus:ring-2 focus:ring-[#0b2ea6]/25">
                     @for ($i = 1; $i <= 12; $i++)
-                        <option value="{{ $i }}" @selected((int) old('durasi', 2) === $i)>{{ $i }} jam</option>
+                        <option value="{{ $i }}" @selected((int) old('durasi', $tertunda['durasi'] ?? 2) === $i)>{{ $i }} jam</option>
                     @endfor
                 </select>
             </div>
@@ -65,7 +66,7 @@
             <div>
                 <label for="phone" class="block text-sm font-semibold text-white">Nomor HP / WhatsApp <span class="font-normal text-white/45">(opsional)</span></label>
                 <input id="phone" name="phone" type="tel"
-                       value="{{ old('phone', auth()->user()->phone ?? '') }}"
+                       value="{{ old('phone', $tertunda['phone'] ?? auth()->user()->phone ?? '') }}"
                        placeholder="Contoh: 0812xxxxxxx"
                        class="mt-2 w-full rounded-xl border border-[#10131a]/30 bg-white px-4 py-3 text-sm font-medium text-[#10131a] transition focus:border-[#0b2ea6] focus:outline-none focus:ring-2 focus:ring-[#0b2ea6]/25">
                 <p class="mt-1 text-xs text-white/45">Untuk pemberitahuan status booking. Nomor ini tersimpan di profilmu untuk booking berikutnya.</p>
@@ -88,15 +89,15 @@
                 </style>
                 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.5rem">
                     <label class="metode-card">
-                        <input type="radio" name="metode" value="cash" required @checked(old('metode', 'cash') === 'cash')>
+                        <input type="radio" name="metode" value="cash" required @checked(old('metode', $tertunda['metode'] ?? 'cash') === 'cash')>
                         <span class="titik"></span> Tunai
                     </label>
                     <label class="metode-card">
-                        <input type="radio" name="metode" value="qris" @checked(old('metode') === 'qris')>
+                        <input type="radio" name="metode" value="qris" @checked(old('metode', $tertunda['metode'] ?? null) === 'qris')>
                         <span class="titik"></span> QRIS
                     </label>
                     <label class="metode-card">
-                        <input type="radio" name="metode" value="e-wallet" @checked(old('metode') === 'e-wallet')>
+                        <input type="radio" name="metode" value="e-wallet" @checked(old('metode', $tertunda['metode'] ?? null) === 'e-wallet')>
                         <span class="titik"></span> E-Wallet
                     </label>
                 </div>

@@ -4,11 +4,6 @@
 
 @section('content')
 <section class="mx-auto max-w-md px-4 pb-12 pt-6 sm:py-12">
-    <a href="{{ Route::has('landing') ? route('landing') : url('/') }}"
-       data-goto
-       class="mb-6 inline-flex items-center gap-2 text-sm text-white/75 transition hover:text-pink-300">
-        <span>←</span> Kembali ke Beranda
-    </a>
 
     <div class="rounded-3xl sticker p-8 shadow-2xl shadow-black/60 backdrop-blur-xl">
         <div class="text-center">

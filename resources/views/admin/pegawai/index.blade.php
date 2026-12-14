@@ -10,10 +10,6 @@
     .toggle-pw { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); font-size: .75rem; font-weight: 800; color: #0b2ea6; background: transparent; border: 0; cursor: pointer; }
 </style>
 <section class="mx-auto max-w-6xl px-4 py-10">
-    <a href="{{ route('dashboard.admin') }}" data-goto class="mb-6 inline-flex items-center gap-2 text-sm text-white/75 transition hover:text-pink-300">
-        <span>←</span> Kembali ke Dashboard Admin
-    </a>
-
     <p class="text-xs font-semibold uppercase tracking-[0.35em] text-pink-300">Save Point PlayStation</p>
     <h1 class="mt-1 text-3xl font-extrabold text-white">Kelola Pegawai</h1>
     <p class="mt-1 text-sm text-slate-400">Tambah atau hapus akun pegawai, dan lihat riwayat absen mereka.</p>

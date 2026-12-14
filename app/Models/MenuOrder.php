@@ -15,7 +15,8 @@ class MenuOrder extends Model
     /**
      * Pesanan makanan/minuman dari pengguna.
      * status: pending (menunggu disiapkan pegawai) | done (selesai).
-     * Pembayaran dilakukan di kasir saat pesanan diambil.
+     * payment_method: tunai (kasir) | qris | e-wallet; payment_status: pending | paid.
+     * checkout_id mengelompokkan item satu checkout keranjang.
      *
      * @var list<string>
      */
@@ -27,5 +28,9 @@ class MenuOrder extends Model
         'qty',
         'total',
         'status',
+        'payment_method',
+        'payment_status',
+        'checkout_id',
+        'midtrans_order_id',
     ];
 }

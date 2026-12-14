@@ -130,7 +130,7 @@
                                             @csrf
                                             <button type="submit" class="btn-hard rounded-lg px-3 py-1.5 text-xs font-extrabold" style="background:#ff4b2e;color:#fff !important">Tolak</button>
                                         </form>
-                                    @elseif (! in_array($b->status, ['pending', 'confirmed', 'active'], true))
+                                    @elseif (! in_array($b->status, ['pending', 'confirmed', 'active'], true) && ! ($pay && $pay->status !== 'paid' && in_array($pay->method ?? null, ['cash', 'qris'], true)))
                                         <span class="text-xs text-slate-500">—</span>
                                     @endif
                                 </div>

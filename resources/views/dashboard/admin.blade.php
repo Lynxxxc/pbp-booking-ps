@@ -50,12 +50,6 @@
                 </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3">
-                <a href="{{ route('admin.pegawai.index') }}"
-                   class="rounded-xl bg-pink-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-pink-500">
-                    Kelola Pegawai
-                </a>
-            </div>
         </div>
 
         {{-- ============ KARTU STATISTIK ============ --}}
@@ -107,7 +101,6 @@
                                 <th class="px-5 py-3 font-semibold">Unit</th>
                                 <th class="px-5 py-3 font-semibold">Tanggal</th>
                                 <th class="px-5 py-3 font-semibold">Status</th>
-                                <th class="px-5 py-3 text-right font-semibold">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-pink-300/10">
@@ -127,27 +120,10 @@
                                             {{ $statusLabel[$order->status] ?? ucfirst($order->status) }}
                                         </span>
                                     </td>
-                                    <td class="px-5 py-3.5 text-right">
-                                        <div class="flex justify-end gap-2">
-                                            @if (!empty($order->wa))
-                                                <a href="https://wa.me/{{ preg_replace('/^0/', '62', preg_replace('/\D/', '', $order->wa)) }}"
-                                                   target="_blank"
-                                                   class="rounded-lg border border-pink-300/30 px-3 py-1.5 text-xs font-semibold text-pink-200 transition hover:bg-pink-300/10">
-                                                    WhatsApp
-                                                </a>
-                                            @endif
-                                            @if (Route::has('admin.orders.show'))
-                                                <a href="{{ route('admin.orders.show', $order) }}"
-                                                   class="rounded-lg bg-pink-500 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-pink-400">
-                                                    Detail
-                                                </a>
-                                            @endif
-                                        </div>
-                                    </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="px-5 py-12 text-center text-slate-500">
+                                    <td colspan="4" class="px-5 py-12 text-center text-slate-500">
                                         <p class="text-3xl">🎮</p>
                                         <p class="mt-2">Belum ada pesanan masuk.</p>
                                     </td>
@@ -195,8 +171,9 @@
             @foreach ([
                 ['route' => 'admin.orders.index',    'icon' => '📋', 'title' => 'Kelola Pesanan',  'desc' => 'Konfirmasi & update status'],
                 ['route' => 'admin.units.index',     'icon' => '🎮', 'title' => 'Kelola Unit',     'desc' => 'Tambah & atur ketersediaan'],
-                ['route' => 'admin.employees.index', 'icon' => '🧑‍💼', 'title' => 'Data Pegawai',    'desc' => 'Akun staf / pegawai'],
+                ['route' => 'admin.pegawai.index',   'icon' => '👥', 'title' => 'Kelola Pegawai',  'desc' => 'Tambah & atur akun pegawai'],
                 ['route' => 'admin.menu.index',      'icon' => '🍜', 'title' => 'Kelola Menu',     'desc' => 'Kelola daftar food & drink'],
+                ['route' => 'admin.pembayaran.index','icon' => '🧾', 'title' => 'Daftar Pembayaran','desc' => 'Booking & menu, lunas/belum'],
             ] as $item)
                 @if (Route::has($item['route']))
                     <a href="{{ route($item['route']) }}"

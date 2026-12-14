@@ -230,7 +230,7 @@
       </div>
     </div>
     {{-- Klaster konsol di sisi kanan hero: TV stiker + konsol mini + stik arkade --}}
-    <div aria-hidden="true" class="pointer-events-none absolute right-[13%] top-[350px] hidden lg:block">
+    <div aria-hidden="true" class="pointer-events-none absolute right-[6%] top-[350px] hidden lg:block" style="z-index:0;right:6%">
       <div class="sticker floaty relative rounded-3xl p-3" style="--r:3deg">
         <svg class="w-60" viewBox="0 0 560 380" fill="none">
           <defs>
@@ -257,7 +257,7 @@
             <line x1="75" y1="34" x2="75" y2="256" stroke="#54c8ff" stroke-width="5" stroke-linecap="round"/>
           </svg>
         </div>
-        <div class="chip absolute -right-5 -top-5 rotate-6 rounded-full bg-[#ffd21f] px-3.5 py-1.5 font-display text-xs font-extrabold uppercase tracking-wide text-[#10131a]">4K • 120Hz</div>
+        <div class="chip absolute -right-5 -top-5 rotate-6 rounded-full bg-[#ffd21f] px-3.5 py-1.5 font-display text-xs font-extrabold uppercase tracking-wide text-[#10131a]">TV 4K</div>
       </div>
     </div>
     <div aria-hidden="true" class="pointer-events-none absolute right-[31%] top-[300px] hidden lg:block">
@@ -283,7 +283,7 @@
       </div>
     </div>
 
-    <div class="relative mx-auto max-w-7xl px-6">
+    <div class="relative mx-auto max-w-7xl px-6" style="z-index:2">
       <div class="chip inline-flex -rotate-3 items-center gap-2 rounded-full bg-[#ffd21f] px-4 py-1.5 font-display text-xs font-extrabold uppercase tracking-widest text-[#10131a]">
         ★ Rental PS4 &amp; PS5 per jam
       </div>
@@ -546,7 +546,7 @@
   </script>
 
   {{-- KATALOG — kartu stiker putih di atas alas biru; data asli dari database. --}}
-  <section id="paket" class="relative z-10 scroll-mt-28 mx-auto max-w-7xl px-6 py-24">
+  <section id="paket" class="relative z-10 scroll-mt-28 mx-auto max-w-7xl px-6 py-24" style="padding-bottom:9rem">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div>
         <h2 class="font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
@@ -736,6 +736,44 @@
     </div>
   </section>
 
+
+
+  {{-- FOOTER: jam operasional, kontak, navigasi --}}
+  <style>
+    .sp-footer-grid{display:grid;grid-template-columns:1fr;gap:2rem}
+    @media(min-width:640px){.sp-footer-grid{grid-template-columns:1.2fr .8fr 1.4fr .8fr}}
+    .sp-footer a{text-decoration:none}
+    .sp-footer a:hover{text-decoration:underline}
+  </style>
+  <footer class="sp-footer relative z-10 mx-auto max-w-7xl px-6 pt-4" style="color:#fff;padding-bottom:8rem">
+    <div class="sticker" style="background:#10131a;color:#fff;border:3px solid #10131a;border-radius:1.6rem;box-shadow:8px 8px 0 rgba(16,19,26,.9);padding:2.25rem">
+      <div class="sp-footer-grid">
+        <div>
+          <p class="font-display" style="color:#ffd21f;font-size:1.5rem;line-height:1.15;font-weight:800;text-transform:uppercase;letter-spacing:.02em">Save Point<br>PlayStation</p>
+          <p style="margin-top:.75rem;font-size:.875rem;font-weight:500;line-height:1.65;color:rgba(255,255,255,.8)">Rental PS4 &amp; PS5 per jam. Booking online, datang, langsung main.</p>
+        </div>
+        <div>
+          <p class="font-display" style="color:#5ce8b5;font-size:.875rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em">Jam Operasional</p>
+          <p style="margin-top:.75rem;font-size:.875rem;font-weight:500;line-height:1.65;color:rgba(255,255,255,.85)">Setiap hari<br><span style="color:#ffd21f;font-weight:800">09.00–23.00 WIB</span></p>
+        </div>
+        <div>
+          <p class="font-display" style="color:#5ce8b5;font-size:.875rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em">Kontak &amp; Lokasi</p>
+          <p style="margin-top:.75rem;font-size:.875rem;font-weight:500;line-height:1.65;color:rgba(255,255,255,.85)">Ada pertanyaan soal unit, harga, atau jadwal? Tanya lewat chatbot di pojok kanan bawah — dijawab langsung dari data unit kami. Untuk booking, login lalu pilih unit di katalog.</p>
+        </div>
+        <div>
+          <p class="font-display" style="color:#5ce8b5;font-size:.875rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em">Jelajahi</p>
+          <p style="margin-top:.75rem;display:flex;flex-direction:column;gap:.6rem;font-size:.875rem;font-weight:700">
+            <a href="#paket" style="color:#ffd21f">Katalog Unit</a>
+            <a href="#cara-sewa" style="color:#ffd21f">Cara Sewa</a>
+            <a href="{{ route('login') }}" data-goto style="color:#ffd21f">Login / Daftar</a>
+          </p>
+        </div>
+      </div>
+      <div style="margin-top:2rem;border-top:2px dashed rgba(255,255,255,.25);padding-top:1rem;font-size:.75rem;font-weight:500;color:rgba(255,255,255,.6)">
+        © {{ now()->year }} Save Point PlayStation — savepointplaystation.my.id
+      </div>
+    </div>
+  </footer>
 
   {{-- Tab bar bawah khusus HP: navigasi ikon + label ala aplikasi --}}
   <nav id="mobile-tabbar" class="fixed inset-x-0 bottom-0 z-40 px-3" style="padding-bottom: calc(.75rem + env(safe-area-inset-bottom));">
@@ -1090,9 +1128,17 @@
     (function () {
       var links = Array.prototype.slice.call(document.querySelectorAll('#nav-links-wrap a.nav-link'));
       if (!links.length) return;
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('#mobile-tabbar a.tab-item'));
       var setActive = function (key) {
         links.forEach(function (a) { a.classList.toggle('nav-link-active', a.getAttribute('data-nav') === key); });
+        tabs.forEach(function (a) { a.classList.toggle('tab-active', a.getAttribute('href') === '#' + key); });
       };
+      tabs.forEach(function (a) {
+        a.addEventListener('click', function () {
+          var href = a.getAttribute('href') || '';
+          if (href.charAt(0) === '#') setActive(href.slice(1));
+        });
+      });
       links.forEach(function (a) {
         a.addEventListener('click', function () { setActive(a.getAttribute('data-nav')); });
       });
