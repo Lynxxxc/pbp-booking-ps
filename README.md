@@ -1,86 +1,165 @@
-# pbp-booking-ps — Sistem Booking PlayStation
+# Save Point PlayStation
 
-Website dinamis untuk booking PlayStation per jam, dibuat sebagai proyek akhir mata kuliah Pemrograman Berbasis Platform (PBP). Model layanannya mengikuti rental PS tipe lounge: pelanggan memilih room (Reguler, VIP, VVIP, Suite), menentukan tanggal dan jam, lalu sistem mencatat booking dan pembayarannya.
+Website booking PlayStation per jam berbasis web. Pengguna dapat melihat katalog unit PS4 dan PS5, memilih jadwal bermain, membayar secara online atau tunai di kasir, memesan makanan dan minuman, serta memberi ulasan setelah bermain. Pegawai dan admin mengelola booking, menu, pegawai, absensi, dan pembayaran melalui dashboard masing-masing.
 
-> Status: tahap awal. Kerangka Laravel dan koneksi database bersama sudah terverifikasi; fitur-fitur di bawah sedang dibangun bertahap.
+Website ini merupakan Project Akhir mata kuliah Pemrograman Berbasis Platform (PBP) dan sudah terpasang online di **https://savepointplaystation.my.id**.
 
-## Fitur yang Direncanakan
+## Anggota Kelompok
 
-- **Autentikasi** — register, login, logout dengan tiga peran: pengguna, pegawai, dan admin
-- **Katalog room** — daftar room per tipe (Reguler PS4 Pro, Reguler PS5, VIP, VVIP, Suite), harga per jam, fasilitas, foto, dan detail room
-- **Booking** — pilih room, tanggal, jam mulai, dan durasi; sistem mengecek ketersediaan sebelum booking tercatat
-- **Pembayaran** — pencatatan pembayaran per booking (status lunas/belum)
-- **Panel pegawai** — jadwal booking harian, check-in/check-out pelanggan, pencatatan pembayaran di tempat, status room
-- **Panel admin** — kelola room, kelola akun pegawai, semua booking dan pembayaran, laporan
-- **Loyalty point** (opsional) — poin untuk pelanggan yang dapat ditukar pada booking berikutnya
+| Nama | NIM | Peran |
+| --- | --- | --- |
+| Moch. Afriansyah Prasetya | 25051204211 | Backend — booking & pembayaran |
+| Muhammad Abiyyu Abrar Hilmi | 25051204202 | Database |
+| Akmal Sandy Prayoga | 25051204239 | Frontend |
+| Ila Sofiyasari | 25051204248 | Backend/Admin |
+
+## Fitur Utama
+
+### Pengguna
+
+- **Katalog unit** — 8 unit PS4 dan PS5:
+  - PS4 Reguler — Rp10.000/jam
+  - PS4 VIP Room — Rp17.000/jam
+  - PS5 Reguler — Rp15.000/jam
+  - PS5 VIP Room — Rp25.000/jam
+- **Booking per jam** — pilih unit, tanggal, jam mulai, dan durasi. Sistem menolak jadwal yang bertabrakan dengan booking lain pada unit yang sama. Booking juga dapat dilakukan berkelompok.
+- **Akun** — register dan login dengan email, verifikasi kode OTP yang dikirim ke email, Login Google, serta lupa/reset password melalui email.
+- **Pembayaran online (Midtrans)** — QRIS, e-wallet (ShopeePay, DANA, OVO), virtual account bank, kartu, dan gerai retail. Pembayaran yang sudah lunas dapat diajukan refund.
+- **Pembayaran tunai** — bayar di kasir, termasuk booking walk-in yang dicatat pegawai.
+- **Menu makanan & minuman** — keranjang belanja dengan checkout Tunai, QRIS, atau E-Wallet. Jika pembayaran online dibatalkan, item kembali ke keranjang.
+- **Poin loyalitas** — poin dari penyewaan dapat ditukar saat booking (1 poin = Rp1).
+- **Review & rekomendasi** — beri bintang 1–5 dan ulasan setelah booking selesai; unit terfavorit ditampilkan di halaman utama.
+- **Chatbot** — asisten AI (Google Gemini) yang menjawab pertanyaan seputar unit, harga, dan cara sewa berdasarkan data di database.
+- **Email otomatis** — konfirmasi booking dan pemberitahuan lain dikirim melalui Brevo.
+- **Responsif** — tampilan menyesuaikan desktop dan HP.
+
+### Pegawai
+
+- Kelola booking: konfirmasi, check-in, selesaikan penyewaan, tandai pembayaran tunai lunas, tampilkan QRIS untuk booking walk-in, dan setujui/tolak refund.
+- Lihat pesanan menu beserta metode dan status pembayarannya.
+- Absensi pegawai.
+
+### Admin
+
+- Dashboard ringkasan: total pesanan, booking menunggu konfirmasi, unit yang sedang disewa, dan pendapatan bulan ini.
+- Kelola menu makanan & minuman (tambah, edit, hapus, stok).
+- Kelola pegawai.
+- Daftar pembayaran gabungan booking dan menu, lengkap dengan filter dan ringkasan total lunas.
 
 ## Teknologi
 
-- Laravel (PHP)
-- MongoDB Atlas sebagai database bersama kelompok (paket `mongodb/laravel-mongodb`)
-- Bootstrap untuk tampilan
+- [Laravel 12](https://laravel.com) (PHP)
+- [Tailwind CSS](https://tailwindcss.com)
+- [MongoDB Atlas](https://www.mongodb.com/atlas) — database
+- [Midtrans](https://midtrans.com) — payment gateway (mode **sandbox**)
+- [Brevo](https://www.brevo.com) — pengiriman email
+- [Google Gemini](https://ai.google.dev) — chatbot
+- Login Google (Laravel Socialite)
 
-## Cara Menjalankan (Lokal)
+## Cara Menjalankan Website (Setup)
 
-Prasyarat: PHP 8.3.36 dengan ekstensi `mongodb` aktif (di Laragon, versi PHP lain belum tentu punya ekstensi ini), Composer, dan akses ke database kelompok.
+### Kebutuhan
 
-```bash
-git clone https://github.com/Lynxxxc/pbp-booking-ps.git
-cd pbp-booking-ps
-composer install
-copy .env.example .env
-php artisan key:generate
-php artisan serve
+- PHP 8.2 atau lebih baru, dengan ekstensi `mongodb`
+- [Composer](https://getcomposer.org)
+- [Node.js](https://nodejs.org) dan npm
+- Akun [MongoDB Atlas](https://www.mongodb.com/atlas) (gratis, tier M0 cukup)
+
+### Langkah
+
+1. Clone repository ini:
+
+   ```bash
+   git clone https://github.com/Lynxxxc/pbp-booking-ps.git
+   cd pbp-booking-ps
+   ```
+
+2. Install dependensi PHP dan JavaScript:
+
+   ```bash
+   composer install
+   npm install
+   npm run build
+   ```
+
+3. Salin file konfigurasi dan buat application key:
+
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+   Di Windows (PowerShell), gunakan `copy .env.example .env`.
+
+4. Isi file `.env`. Variabel yang dibutuhkan:
+
+   | Variabel | Keterangan |
+   | --- | --- |
+   | `APP_NAME` | Nama aplikasi, contoh `Save Point PlayStation` |
+   | `APP_URL` | Alamat aplikasi, contoh `http://localhost:8000` |
+   | `APP_TIMEZONE` | Zona waktu, gunakan `Asia/Jakarta` |
+   | `DB_URI` | Connection string MongoDB Atlas (`mongodb+srv://...`) |
+   | `DB_DATABASE` | Nama database, contoh `rental_ps` |
+   | `MIDTRANS_SERVER_KEY` | Server key Midtrans (sandbox) |
+   | `MIDTRANS_CLIENT_KEY` | Client key Midtrans (sandbox) |
+   | `MIDTRANS_SIGNATURE_KEY` | Signature key webhook Midtrans |
+   | `MIDTRANS_IS_PRODUCTION` | `false` untuk sandbox |
+   | `GOOGLE_CLIENT_ID` | Client ID Login Google |
+   | `GOOGLE_CLIENT_SECRET` | Client secret Login Google |
+   | `GOOGLE_REDIRECT_URI` | Callback Login Google, contoh `http://localhost:8000/auth/google/callback` |
+   | `BREVO_API_KEY` | API key Brevo untuk pengiriman email |
+   | `GEMINI_API_KEY` | API key Google Gemini untuk chatbot |
+
+   > Jangan pernah commit file `.env` ke repository. Nilai rahasia di atas hanya disimpan di `.env` lokal/server masing-masing.
+
+5. Jalankan server pengembangan:
+
+   ```bash
+   php artisan serve
+   ```
+
+   Buka http://localhost:8000 di browser.
+
+### Catatan Pembayaran
+
+Pembayaran Midtrans berjalan dalam mode **sandbox**, jadi tidak ada uang asli yang berpindah. Untuk mencoba pembayaran QRIS, gunakan [QRIS Simulator Midtrans](https://simulator.sandbox.midtrans.com/qris/index). Agar status pembayaran otomatis berubah menjadi lunas, webhook Midtrans harus diarahkan ke:
+
 ```
-
-## Menghubungkan Database (MongoDB Atlas)
-
-Database yang dipakai adalah MongoDB Atlas (cluster M0 gratis) dan dipakai bersama oleh kelompok. Laravel menyambung memakai paket `mongodb/laravel-mongodb` dan satu connection string di file `.env`.
-
-1. Pastikan ekstensi `mongodb` aktif di PHP yang dipakai — di Laragon proyek ini, yang terbukti punya adalah PHP 8.3.36. Cek dengan `php -m`, harus ada baris `mongodb`.
-2. Pasang paketnya (sekali per proyek): `composer require mongodb/laravel-mongodb`
-3. Koneksi `mongodb` di `config/database.php` membaca `'dsn' => env('DB_URI')` dan `'database' => env('DB_DATABASE', 'akademik')`.
-4. Isi file `.env`:
-
+https://<domain>/midtrans/notifikasi
 ```
-DB_CONNECTION=mongodb
-DB_URI=mongodb+srv://<username>:<password>@cluster0.v6ixbdn.mongodb.net/...
-```
-
-Connection string lengkap diambil dari Atlas (Database → Connect → Drivers) atau dari grup kelompok. Nama variabelnya **wajib `DB_URI`** — kalau tertulis `DB_URL`, Laravel tidak membacanya dan muncul error "requires dsn or host key" (bug yang kami alami dan perbaiki pada 21 November 2026).
-
-5. Bersihkan cache konfigurasi: `php artisan config:clear`
-6. Tes koneksi lewat `php artisan tinker`:
-
-```php
-$client = new MongoDB\Client(env('DB_URI'));
-$client->selectDatabase('admin')->command(['ping' => 1]);
-```
-
-Hasil yang benar: `ok => 1`.
-
-7. Cek visual: buka MongoDB Compass dengan connection string yang sama — database `akademik` harus terlihat.
-
-Error yang umum:
-
-- "requires dsn or host key" → `DB_URI` kosong atau salah nama variabel.
-- "bad auth" → username/password tidak cocok dengan Database User di Atlas.
-- Ekstensi tidak ditemukan → PHP yang dipakai bukan 8.3.36.
-
-## Struktur Database
-
-Koleksi MongoDB:
-
-- `users` — akun pengguna, pegawai, dan admin
-- `room` — tipe room, harga per jam, fasilitas
-- `booking` — pemesanan room oleh pengguna
-- `pembayaran` — catatan pembayaran per booking
 
 ## Screenshot
 
-_(menyusul setelah tampilan utama selesai dibangun)_
+> Screenshot disimpan di folder `docs/screenshots/`. Tambahkan file gambar dengan nama berikut agar tampil di sini.
 
-## Catatan Keamanan
+### Halaman Utama
 
-- File `.env` dan backup-nya masuk `.gitignore` dan tidak di-commit ke repo ini.
-- Password pengguna disimpan dalam bentuk hash oleh Laravel.
+![Halaman utama Save Point PlayStation](docs/screenshots/beranda.png)
+
+### Katalog Unit
+
+![Katalog unit PS4 dan PS5](docs/screenshots/katalog.png)
+
+### Form Booking
+
+![Form booking PlayStation](docs/screenshots/booking.png)
+
+### Pembayaran
+
+![Pembayaran QRIS dan Midtrans](docs/screenshots/pembayaran.png)
+
+### Menu Makanan & Minuman
+
+![Menu dan pop-up keranjang](docs/screenshots/menu-keranjang.png)
+
+### Dashboard Pegawai
+
+![Dashboard pegawai](docs/screenshots/dashboard-pegawai.png)
+
+### Dashboard Admin
+
+![Dashboard admin](docs/screenshots/dashboard-admin.png)
+
+### Chatbot
+
+![Chatbot Save Point](docs/screenshots/chatbot.png)
